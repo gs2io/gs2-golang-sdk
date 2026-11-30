@@ -226,6 +226,12 @@ func (p Gs2MatchmakingRestClient) CreateNamespaceAsync(
 	if request.CollaborateSeasonRatingTtl != nil {
 		bodies["collaborateSeasonRatingTtl"] = *request.CollaborateSeasonRatingTtl
 	}
+	if request.EnableCollaborateChat != nil && *request.EnableCollaborateChat != "" {
+		bodies["enableCollaborateChat"] = *request.EnableCollaborateChat
+	}
+	if request.CollaborateChatNamespaceId != nil && *request.CollaborateChatNamespaceId != "" {
+		bodies["collaborateChatNamespaceId"] = *request.CollaborateChatNamespaceId
+	}
 	if request.ChangeRatingScript != nil {
 		bodies["changeRatingScript"] = request.ChangeRatingScript.ToDict()
 	}
@@ -561,6 +567,12 @@ func (p Gs2MatchmakingRestClient) UpdateNamespaceAsync(
 	}
 	if request.CollaborateSeasonRatingTtl != nil {
 		bodies["collaborateSeasonRatingTtl"] = *request.CollaborateSeasonRatingTtl
+	}
+	if request.EnableCollaborateChat != nil && *request.EnableCollaborateChat != "" {
+		bodies["enableCollaborateChat"] = *request.EnableCollaborateChat
+	}
+	if request.CollaborateChatNamespaceId != nil && *request.CollaborateChatNamespaceId != "" {
+		bodies["collaborateChatNamespaceId"] = *request.CollaborateChatNamespaceId
 	}
 	if request.ChangeRatingScript != nil {
 		bodies["changeRatingScript"] = request.ChangeRatingScript.ToDict()

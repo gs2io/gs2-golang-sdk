@@ -2360,16 +2360,17 @@ func (p CreateRoomRequest) Pointer() *CreateRoomRequest {
 }
 
 type CreateRoomFromBackendRequest struct {
-	ContextStack       *string   `json:"contextStack"`
-	DuplicationAvoider *string   `json:"duplicationAvoider"`
-	NamespaceName      *string   `json:"namespaceName"`
-	Name               *string   `json:"name"`
-	UserId             *string   `json:"userId"`
-	Metadata           *string   `json:"metadata"`
-	Password           *string   `json:"password"`
-	WhiteListUserIds   []*string `json:"whiteListUserIds"`
-	TimeOffsetToken    *string   `json:"timeOffsetToken"`
-	DryRun             *bool     `json:"dryRun"`
+	ContextStack       *string        `json:"contextStack"`
+	DuplicationAvoider *string        `json:"duplicationAvoider"`
+	NamespaceName      *string        `json:"namespaceName"`
+	Name               *string        `json:"name"`
+	UserId             *string        `json:"userId"`
+	Metadata           *string        `json:"metadata"`
+	Password           *string        `json:"password"`
+	WhiteListUserIds   []*string      `json:"whiteListUserIds"`
+	VerifyActions      []VerifyAction `json:"verifyActions"`
+	TimeOffsetToken    *string        `json:"timeOffsetToken"`
+	DryRun             *bool          `json:"dryRun"`
 }
 
 func (p *CreateRoomFromBackendRequest) UnmarshalJSON(data []byte) error {
@@ -2535,6 +2536,9 @@ func (p *CreateRoomFromBackendRequest) UnmarshalJSON(data []byte) error {
 				p.WhiteListUserIds = l
 			}
 		}
+		if v, ok := d["verifyActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.VerifyActions)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -2615,6 +2619,12 @@ func NewCreateRoomFromBackendRequestFromDict(data map[string]interface{}) Create
 			}
 			return core.CastStrings(core.CastArray(v))
 		}(),
+		VerifyActions: func() []VerifyAction {
+			if data["verifyActions"] == nil {
+				return nil
+			}
+			return CastVerifyActions(core.CastArray(data["verifyActions"]))
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -2634,6 +2644,9 @@ func (p CreateRoomFromBackendRequest) ToDict() map[string]interface{} {
 		"password":      p.Password,
 		"whiteListUserIds": core.CastStringsFromDict(
 			p.WhiteListUserIds,
+		),
+		"verifyActions": CastVerifyActionsFromDict(
+			p.VerifyActions,
 		),
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
@@ -3014,16 +3027,17 @@ func (p UpdateRoomRequest) Pointer() *UpdateRoomRequest {
 }
 
 type UpdateRoomFromBackendRequest struct {
-	ContextStack       *string   `json:"contextStack"`
-	DuplicationAvoider *string   `json:"duplicationAvoider"`
-	NamespaceName      *string   `json:"namespaceName"`
-	RoomName           *string   `json:"roomName"`
-	Metadata           *string   `json:"metadata"`
-	Password           *string   `json:"password"`
-	WhiteListUserIds   []*string `json:"whiteListUserIds"`
-	UserId             *string   `json:"userId"`
-	TimeOffsetToken    *string   `json:"timeOffsetToken"`
-	DryRun             *bool     `json:"dryRun"`
+	ContextStack       *string        `json:"contextStack"`
+	DuplicationAvoider *string        `json:"duplicationAvoider"`
+	NamespaceName      *string        `json:"namespaceName"`
+	RoomName           *string        `json:"roomName"`
+	Metadata           *string        `json:"metadata"`
+	Password           *string        `json:"password"`
+	WhiteListUserIds   []*string      `json:"whiteListUserIds"`
+	UserId             *string        `json:"userId"`
+	VerifyActions      []VerifyAction `json:"verifyActions"`
+	TimeOffsetToken    *string        `json:"timeOffsetToken"`
+	DryRun             *bool          `json:"dryRun"`
 }
 
 func (p *UpdateRoomFromBackendRequest) UnmarshalJSON(data []byte) error {
@@ -3189,6 +3203,9 @@ func (p *UpdateRoomFromBackendRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["verifyActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.VerifyActions)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -3269,6 +3286,12 @@ func NewUpdateRoomFromBackendRequestFromDict(data map[string]interface{}) Update
 			}
 			return core.CastString(data["userId"])
 		}(),
+		VerifyActions: func() []VerifyAction {
+			if data["verifyActions"] == nil {
+				return nil
+			}
+			return CastVerifyActions(core.CastArray(data["verifyActions"]))
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -3288,7 +3311,10 @@ func (p UpdateRoomFromBackendRequest) ToDict() map[string]interface{} {
 		"whiteListUserIds": core.CastStringsFromDict(
 			p.WhiteListUserIds,
 		),
-		"userId":          p.UserId,
+		"userId": p.UserId,
+		"verifyActions": CastVerifyActionsFromDict(
+			p.VerifyActions,
+		),
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }

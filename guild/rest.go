@@ -232,6 +232,12 @@ func (p Gs2GuildRestClient) CreateNamespaceAsync(
 	if request.DeleteGuildScript != nil {
 		bodies["deleteGuildScript"] = request.DeleteGuildScript.ToDict()
 	}
+	if request.EnableCollaborateChat != nil && *request.EnableCollaborateChat != "" {
+		bodies["enableCollaborateChat"] = *request.EnableCollaborateChat
+	}
+	if request.CollaborateChatNamespaceId != nil && *request.CollaborateChatNamespaceId != "" {
+		bodies["collaborateChatNamespaceId"] = *request.CollaborateChatNamespaceId
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -558,6 +564,12 @@ func (p Gs2GuildRestClient) UpdateNamespaceAsync(
 	}
 	if request.DeleteGuildScript != nil {
 		bodies["deleteGuildScript"] = request.DeleteGuildScript.ToDict()
+	}
+	if request.EnableCollaborateChat != nil && *request.EnableCollaborateChat != "" {
+		bodies["enableCollaborateChat"] = *request.EnableCollaborateChat
+	}
+	if request.CollaborateChatNamespaceId != nil && *request.CollaborateChatNamespaceId != "" {
+		bodies["collaborateChatNamespaceId"] = *request.CollaborateChatNamespaceId
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()

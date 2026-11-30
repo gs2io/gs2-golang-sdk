@@ -1698,6 +1698,13 @@ func (p Gs2ChatRestClient) CreateRoomFromBackendAsync(
 		}
 		bodies["whiteListUserIds"] = _whiteListUserIds
 	}
+	if request.VerifyActions != nil {
+		var _verifyActions []interface{}
+		for _, item := range request.VerifyActions {
+			_verifyActions = append(_verifyActions, item)
+		}
+		bodies["verifyActions"] = _verifyActions
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -2032,6 +2039,13 @@ func (p Gs2ChatRestClient) UpdateRoomFromBackendAsync(
 	}
 	if request.UserId != nil && *request.UserId != "" {
 		bodies["userId"] = *request.UserId
+	}
+	if request.VerifyActions != nil {
+		var _verifyActions []interface{}
+		for _, item := range request.VerifyActions {
+			_verifyActions = append(_verifyActions, item)
+		}
+		bodies["verifyActions"] = _verifyActions
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack

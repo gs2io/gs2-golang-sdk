@@ -1656,6 +1656,13 @@ func (p Gs2ChatWebSocketClient) CreateRoomFromBackendAsync(
 		}
 		bodies["whiteListUserIds"] = _whiteListUserIds
 	}
+	if request.VerifyActions != nil {
+		var _verifyActions []interface{}
+		for _, item := range request.VerifyActions {
+			_verifyActions = append(_verifyActions, item)
+		}
+		bodies["verifyActions"] = _verifyActions
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -1978,6 +1985,13 @@ func (p Gs2ChatWebSocketClient) UpdateRoomFromBackendAsync(
 	}
 	if request.UserId != nil && *request.UserId != "" {
 		bodies["userId"] = *request.UserId
+	}
+	if request.VerifyActions != nil {
+		var _verifyActions []interface{}
+		for _, item := range request.VerifyActions {
+			_verifyActions = append(_verifyActions, item)
+		}
+		bodies["verifyActions"] = _verifyActions
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken

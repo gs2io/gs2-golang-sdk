@@ -44,6 +44,8 @@ type Namespace struct {
 	LeaveGuildScript                             *ScriptSetting        `json:"leaveGuildScript"`
 	ChangeRoleScript                             *ScriptSetting        `json:"changeRoleScript"`
 	DeleteGuildScript                            *ScriptSetting        `json:"deleteGuildScript"`
+	EnableCollaborateChat                        *string               `json:"enableCollaborateChat"`
+	CollaborateChatNamespaceId                   *string               `json:"collaborateChatNamespaceId"`
 	LogSetting                                   *LogSetting           `json:"logSetting"`
 	CreatedAt                                    *int64                `json:"createdAt"`
 	UpdatedAt                                    *int64                `json:"updatedAt"`
@@ -188,6 +190,52 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 		}
 		if v, ok := d["deleteGuildScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.DeleteGuildScript)
+		}
+		if v, ok := d["enableCollaborateChat"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnableCollaborateChat = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnableCollaborateChat = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnableCollaborateChat = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableCollaborateChat = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableCollaborateChat = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnableCollaborateChat)
+				}
+			}
+		}
+		if v, ok := d["collaborateChatNamespaceId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.CollaborateChatNamespaceId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.CollaborateChatNamespaceId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.CollaborateChatNamespaceId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.CollaborateChatNamespaceId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.CollaborateChatNamespaceId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.CollaborateChatNamespaceId)
+				}
+			}
 		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
@@ -345,6 +393,20 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 				return nil
 			}
 			return NewScriptSettingFromDict(core.CastMap(data["deleteGuildScript"])).Pointer()
+		}(),
+		EnableCollaborateChat: func() *string {
+			v, ok := data["enableCollaborateChat"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enableCollaborateChat"])
+		}(),
+		CollaborateChatNamespaceId: func() *string {
+			v, ok := data["collaborateChatNamespaceId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["collaborateChatNamespaceId"])
 		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
@@ -510,6 +572,12 @@ func (p Namespace) ToDict() map[string]interface{} {
 			}
 			return p.DeleteGuildScript.ToDict()
 		}()
+	}
+	if p.EnableCollaborateChat != nil {
+		m["enableCollaborateChat"] = p.EnableCollaborateChat
+	}
+	if p.CollaborateChatNamespaceId != nil {
+		m["collaborateChatNamespaceId"] = p.CollaborateChatNamespaceId
 	}
 	if p.LogSetting != nil {
 		m["logSetting"] = func() map[string]interface{} {

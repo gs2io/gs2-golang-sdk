@@ -42,6 +42,8 @@ type Namespace struct {
 	EnableCollaborateSeasonRating                 *string               `json:"enableCollaborateSeasonRating"`
 	CollaborateSeasonRatingNamespaceId            *string               `json:"collaborateSeasonRatingNamespaceId"`
 	CollaborateSeasonRatingTtl                    *int32                `json:"collaborateSeasonRatingTtl"`
+	EnableCollaborateChat                         *string               `json:"enableCollaborateChat"`
+	CollaborateChatNamespaceId                    *string               `json:"collaborateChatNamespaceId"`
 	ChangeRatingScript                            *ScriptSetting        `json:"changeRatingScript"`
 	JoinNotification                              *NotificationSetting  `json:"joinNotification"`
 	LeaveNotification                             *NotificationSetting  `json:"leaveNotification"`
@@ -366,6 +368,52 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 		if v, ok := d["collaborateSeasonRatingTtl"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CollaborateSeasonRatingTtl)
 		}
+		if v, ok := d["enableCollaborateChat"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnableCollaborateChat = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnableCollaborateChat = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnableCollaborateChat = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableCollaborateChat = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableCollaborateChat = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnableCollaborateChat)
+				}
+			}
+		}
+		if v, ok := d["collaborateChatNamespaceId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.CollaborateChatNamespaceId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.CollaborateChatNamespaceId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.CollaborateChatNamespaceId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.CollaborateChatNamespaceId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.CollaborateChatNamespaceId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.CollaborateChatNamespaceId)
+				}
+			}
+		}
 		if v, ok := d["changeRatingScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ChangeRatingScript)
 		}
@@ -524,6 +572,20 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 			}
 			return core.CastInt32(data["collaborateSeasonRatingTtl"])
 		}(),
+		EnableCollaborateChat: func() *string {
+			v, ok := data["enableCollaborateChat"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enableCollaborateChat"])
+		}(),
+		CollaborateChatNamespaceId: func() *string {
+			v, ok := data["collaborateChatNamespaceId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["collaborateChatNamespaceId"])
+		}(),
 		ChangeRatingScript: func() *ScriptSetting {
 			v, ok := data["changeRatingScript"]
 			if !ok || v == nil {
@@ -652,6 +714,12 @@ func (p Namespace) ToDict() map[string]interface{} {
 	}
 	if p.CollaborateSeasonRatingTtl != nil {
 		m["collaborateSeasonRatingTtl"] = p.CollaborateSeasonRatingTtl
+	}
+	if p.EnableCollaborateChat != nil {
+		m["enableCollaborateChat"] = p.EnableCollaborateChat
+	}
+	if p.CollaborateChatNamespaceId != nil {
+		m["collaborateChatNamespaceId"] = p.CollaborateChatNamespaceId
 	}
 	if p.ChangeRatingScript != nil {
 		m["changeRatingScript"] = func() map[string]interface{} {

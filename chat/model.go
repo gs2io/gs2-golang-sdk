@@ -433,15 +433,16 @@ func CastNamespacesFromDict(data []Namespace) []interface{} {
 }
 
 type Room struct {
-	RoomId           *string   `json:"roomId"`
-	Name             *string   `json:"name"`
-	UserId           *string   `json:"userId"`
-	Metadata         *string   `json:"metadata"`
-	Password         *string   `json:"password"`
-	WhiteListUserIds []*string `json:"whiteListUserIds"`
-	CreatedAt        *int64    `json:"createdAt"`
-	UpdatedAt        *int64    `json:"updatedAt"`
-	Revision         *int64    `json:"revision"`
+	RoomId           *string        `json:"roomId"`
+	Name             *string        `json:"name"`
+	UserId           *string        `json:"userId"`
+	Metadata         *string        `json:"metadata"`
+	Password         *string        `json:"password"`
+	WhiteListUserIds []*string      `json:"whiteListUserIds"`
+	VerifyActions    []VerifyAction `json:"verifyActions"`
+	CreatedAt        *int64         `json:"createdAt"`
+	UpdatedAt        *int64         `json:"updatedAt"`
+	Revision         *int64         `json:"revision"`
 }
 
 func (p *Room) UnmarshalJSON(data []byte) error {
@@ -607,6 +608,9 @@ func (p *Room) UnmarshalJSON(data []byte) error {
 				p.WhiteListUserIds = l
 			}
 		}
+		if v, ok := d["verifyActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.VerifyActions)
+		}
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
@@ -670,6 +674,12 @@ func NewRoomFromDict(data map[string]interface{}) Room {
 			}
 			return core.CastStrings(core.CastArray(v))
 		}(),
+		VerifyActions: func() []VerifyAction {
+			if data["verifyActions"] == nil {
+				return nil
+			}
+			return CastVerifyActions(core.CastArray(data["verifyActions"]))
+		}(),
 		CreatedAt: func() *int64 {
 			v, ok := data["createdAt"]
 			if !ok || v == nil {
@@ -714,6 +724,11 @@ func (p Room) ToDict() map[string]interface{} {
 	if p.WhiteListUserIds != nil {
 		m["whiteListUserIds"] = core.CastStringsFromDict(
 			p.WhiteListUserIds,
+		)
+	}
+	if p.VerifyActions != nil {
+		m["verifyActions"] = CastVerifyActionsFromDict(
+			p.VerifyActions,
 		)
 	}
 	if p.CreatedAt != nil {
@@ -3155,6 +3170,139 @@ func CastGitHubCheckoutSettings(data []interface{}) []GitHubCheckoutSetting {
 }
 
 func CastGitHubCheckoutSettingsFromDict(data []GitHubCheckoutSetting) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type VerifyAction struct {
+	Action  *string `json:"action"`
+	Request *string `json:"request"`
+}
+
+func (p *VerifyAction) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = VerifyAction{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = VerifyAction{}
+	} else {
+		*p = VerifyAction{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["action"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Action = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Action = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Action = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Action = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Action = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Action)
+				}
+			}
+		}
+		if v, ok := d["request"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Request = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Request = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Request = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Request = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Request = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Request)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewVerifyActionFromJson(data string) VerifyAction {
+	req := VerifyAction{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewVerifyActionFromDict(data map[string]interface{}) VerifyAction {
+	return VerifyAction{
+		Action: func() *string {
+			v, ok := data["action"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["action"])
+		}(),
+		Request: func() *string {
+			v, ok := data["request"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["request"])
+		}(),
+	}
+}
+
+func (p VerifyAction) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Action != nil {
+		m["action"] = p.Action
+	}
+	if p.Request != nil {
+		m["request"] = p.Request
+	}
+	return m
+}
+
+func (p VerifyAction) Pointer() *VerifyAction {
+	return &p
+}
+
+func CastVerifyActions(data []interface{}) []VerifyAction {
+	v := make([]VerifyAction, 0)
+	for _, d := range data {
+		v = append(v, NewVerifyActionFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastVerifyActionsFromDict(data []VerifyAction) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())
