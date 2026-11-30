@@ -6215,6 +6215,126 @@ func (p Gs2FormationRestClient) SetFormWithSignature(
 	return asyncResult.result, asyncResult.err
 }
 
+func setFormWithVerifyAsyncHandler(
+	client Gs2FormationRestClient,
+	job *core.NetworkJob,
+	callback chan<- SetFormWithVerifyAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetFormWithVerifyAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetFormWithVerifyResult
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+		}
+		callback <- SetFormWithVerifyAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetFormWithVerifyAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SetFormWithVerifyAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2FormationRestClient) SetFormWithVerifyAsync(
+	request *SetFormWithVerifyRequest,
+	callback chan<- SetFormWithVerifyAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/mold/{moldModelName}/form/{index}/verify"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.MoldModelName != nil && *request.MoldModelName != "" {
+		path = strings.ReplaceAll(path, "{moldModelName}", core.ToString(*request.MoldModelName))
+	} else {
+		path = strings.ReplaceAll(path, "{moldModelName}", "null")
+	}
+	if request.Index != nil {
+		path = strings.ReplaceAll(path, "{index}", core.ToString(*request.Index))
+	} else {
+		path = strings.ReplaceAll(path, "{index}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Slots != nil {
+		var _slots []interface{}
+		for _, item := range request.Slots {
+			_slots = append(_slots, item)
+		}
+		bodies["slots"] = _slots
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go setFormWithVerifyAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("formation", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Put,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2FormationRestClient) SetFormWithVerify(
+	request *SetFormWithVerifyRequest,
+) (*SetFormWithVerifyResult, error) {
+	callback := make(chan SetFormWithVerifyAsyncResult, 1)
+	go p.SetFormWithVerifyAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func acquireActionsToFormPropertiesAsyncHandler(
 	client Gs2FormationRestClient,
 	job *core.NetworkJob,
@@ -8093,6 +8213,126 @@ func (p Gs2FormationRestClient) SetPropertyFormWithSignature(
 ) (*SetPropertyFormWithSignatureResult, error) {
 	callback := make(chan SetPropertyFormWithSignatureAsyncResult, 1)
 	go p.SetPropertyFormWithSignatureAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func setPropertyFormWithVerifyAsyncHandler(
+	client Gs2FormationRestClient,
+	job *core.NetworkJob,
+	callback chan<- SetPropertyFormWithVerifyAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetPropertyFormWithVerifyAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetPropertyFormWithVerifyResult
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+		}
+		callback <- SetPropertyFormWithVerifyAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetPropertyFormWithVerifyAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SetPropertyFormWithVerifyAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2FormationRestClient) SetPropertyFormWithVerifyAsync(
+	request *SetPropertyFormWithVerifyRequest,
+	callback chan<- SetPropertyFormWithVerifyAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/property/{propertyFormModelName}/form/{propertyId}/verify"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.PropertyFormModelName != nil && *request.PropertyFormModelName != "" {
+		path = strings.ReplaceAll(path, "{propertyFormModelName}", core.ToString(*request.PropertyFormModelName))
+	} else {
+		path = strings.ReplaceAll(path, "{propertyFormModelName}", "null")
+	}
+	if request.PropertyId != nil && *request.PropertyId != "" {
+		path = strings.ReplaceAll(path, "{propertyId}", core.ToString(*request.PropertyId))
+	} else {
+		path = strings.ReplaceAll(path, "{propertyId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Slots != nil {
+		var _slots []interface{}
+		for _, item := range request.Slots {
+			_slots = append(_slots, item)
+		}
+		bodies["slots"] = _slots
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go setPropertyFormWithVerifyAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("formation", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Put,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2FormationRestClient) SetPropertyFormWithVerify(
+	request *SetPropertyFormWithVerifyRequest,
+) (*SetPropertyFormWithVerifyResult, error) {
+	callback := make(chan SetPropertyFormWithVerifyAsyncResult, 1)
+	go p.SetPropertyFormWithVerifyAsync(
 		request,
 		callback,
 	)

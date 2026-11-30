@@ -5943,6 +5943,122 @@ func (p Gs2FormationWebSocketClient) SetFormWithSignature(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2FormationWebSocketClient) setFormWithVerifyAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SetFormWithVerifyAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetFormWithVerifyAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetFormWithVerifyResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetFormWithVerifyAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+		}
+	}
+	callback <- SetFormWithVerifyAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2FormationWebSocketClient) SetFormWithVerifyAsync(
+	request *SetFormWithVerifyRequest,
+	callback chan<- SetFormWithVerifyAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "formation",
+			"component":   "form",
+			"function":    "setFormWithVerify",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.MoldModelName != nil && *request.MoldModelName != "" {
+		bodies["moldModelName"] = *request.MoldModelName
+	}
+	if request.Index != nil {
+		bodies["index"] = *request.Index
+	}
+	if request.Slots != nil {
+		var _slots []interface{}
+		for _, item := range request.Slots {
+			_slots = append(_slots, item)
+		}
+		bodies["slots"] = _slots
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.setFormWithVerifyAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2FormationWebSocketClient) SetFormWithVerify(
+	request *SetFormWithVerifyRequest,
+) (*SetFormWithVerifyResult, error) {
+	callback := make(chan SetFormWithVerifyAsyncResult, 1)
+	go p.SetFormWithVerifyAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2FormationWebSocketClient) acquireActionsToFormPropertiesAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- AcquireActionsToFormPropertiesAsyncResult,
@@ -7727,6 +7843,122 @@ func (p Gs2FormationWebSocketClient) SetPropertyFormWithSignature(
 ) (*SetPropertyFormWithSignatureResult, error) {
 	callback := make(chan SetPropertyFormWithSignatureAsyncResult, 1)
 	go p.SetPropertyFormWithSignatureAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2FormationWebSocketClient) setPropertyFormWithVerifyAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SetPropertyFormWithVerifyAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetPropertyFormWithVerifyAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetPropertyFormWithVerifyResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetPropertyFormWithVerifyAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+		}
+	}
+	callback <- SetPropertyFormWithVerifyAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2FormationWebSocketClient) SetPropertyFormWithVerifyAsync(
+	request *SetPropertyFormWithVerifyRequest,
+	callback chan<- SetPropertyFormWithVerifyAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "formation",
+			"component":   "propertyForm",
+			"function":    "setPropertyFormWithVerify",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.PropertyFormModelName != nil && *request.PropertyFormModelName != "" {
+		bodies["propertyFormModelName"] = *request.PropertyFormModelName
+	}
+	if request.PropertyId != nil && *request.PropertyId != "" {
+		bodies["propertyId"] = *request.PropertyId
+	}
+	if request.Slots != nil {
+		var _slots []interface{}
+		for _, item := range request.Slots {
+			_slots = append(_slots, item)
+		}
+		bodies["slots"] = _slots
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.setPropertyFormWithVerifyAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2FormationWebSocketClient) SetPropertyFormWithVerify(
+	request *SetPropertyFormWithVerifyRequest,
+) (*SetPropertyFormWithVerifyResult, error) {
+	callback := make(chan SetPropertyFormWithVerifyAsyncResult, 1)
+	go p.SetPropertyFormWithVerifyAsync(
 		request,
 		callback,
 	)

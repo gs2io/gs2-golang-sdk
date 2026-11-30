@@ -3895,6 +3895,104 @@ func (p SetFormWithSignatureResult) Pointer() *SetFormWithSignatureResult {
 	return &p
 }
 
+type SetFormWithVerifyResult struct {
+	Item      *Form                `json:"item"`
+	Mold      *Mold                `json:"mold"`
+	MoldModel *MoldModel           `json:"moldModel"`
+	FormModel *FormModel           `json:"formModel"`
+	Metadata  *core.ResultMetadata `json:"metadata"`
+}
+
+type SetFormWithVerifyAsyncResult struct {
+	result *SetFormWithVerifyResult
+	err    error
+}
+
+func NewSetFormWithVerifyResultFromJson(data string) SetFormWithVerifyResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSetFormWithVerifyResultFromDict(dict)
+}
+
+func NewSetFormWithVerifyResultFromDict(data map[string]interface{}) SetFormWithVerifyResult {
+	return SetFormWithVerifyResult{
+		Item: func() *Form {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewFormFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Mold: func() *Mold {
+			v, ok := data["mold"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMoldFromDict(core.CastMap(data["mold"])).Pointer()
+		}(),
+		MoldModel: func() *MoldModel {
+			v, ok := data["moldModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMoldModelFromDict(core.CastMap(data["moldModel"])).Pointer()
+		}(),
+		FormModel: func() *FormModel {
+			v, ok := data["formModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewFormModelFromDict(core.CastMap(data["formModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SetFormWithVerifyResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"mold": func() map[string]interface{} {
+			if p.Mold == nil {
+				return nil
+			}
+			return p.Mold.ToDict()
+		}(),
+		"moldModel": func() map[string]interface{} {
+			if p.MoldModel == nil {
+				return nil
+			}
+			return p.MoldModel.ToDict()
+		}(),
+		"formModel": func() map[string]interface{} {
+			if p.FormModel == nil {
+				return nil
+			}
+			return p.FormModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SetFormWithVerifyResult) Pointer() *SetFormWithVerifyResult {
+	return &p
+}
+
 type AcquireActionsToFormPropertiesResult struct {
 	Item                      *Form                   `json:"item"`
 	Mold                      *Mold                   `json:"mold"`
@@ -5245,6 +5343,76 @@ func (p SetPropertyFormWithSignatureResult) ToDict() map[string]interface{} {
 }
 
 func (p SetPropertyFormWithSignatureResult) Pointer() *SetPropertyFormWithSignatureResult {
+	return &p
+}
+
+type SetPropertyFormWithVerifyResult struct {
+	Item              *PropertyForm        `json:"item"`
+	ProeprtyFormModel *PropertyFormModel   `json:"proeprtyFormModel"`
+	Metadata          *core.ResultMetadata `json:"metadata"`
+}
+
+type SetPropertyFormWithVerifyAsyncResult struct {
+	result *SetPropertyFormWithVerifyResult
+	err    error
+}
+
+func NewSetPropertyFormWithVerifyResultFromJson(data string) SetPropertyFormWithVerifyResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSetPropertyFormWithVerifyResultFromDict(dict)
+}
+
+func NewSetPropertyFormWithVerifyResultFromDict(data map[string]interface{}) SetPropertyFormWithVerifyResult {
+	return SetPropertyFormWithVerifyResult{
+		Item: func() *PropertyForm {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewPropertyFormFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ProeprtyFormModel: func() *PropertyFormModel {
+			v, ok := data["proeprtyFormModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewPropertyFormModelFromDict(core.CastMap(data["proeprtyFormModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SetPropertyFormWithVerifyResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"proeprtyFormModel": func() map[string]interface{} {
+			if p.ProeprtyFormModel == nil {
+				return nil
+			}
+			return p.ProeprtyFormModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SetPropertyFormWithVerifyResult) Pointer() *SetPropertyFormWithVerifyResult {
 	return &p
 }
 
