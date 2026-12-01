@@ -26,3 +26,14 @@ func (p PropertyIdNotMatchRegex) Type() string {
 func (p PropertyIdNotMatchRegex) Code() string {
 	return "formation.slot.propertyId.notMatchRegex"
 }
+
+type PropertyIdDuplicated struct {
+}
+
+func (p PropertyIdDuplicated) Type() string {
+	return "FormationPropertyIdDuplicated"
+}
+
+func (p PropertyIdDuplicated) Code() string {
+	return "formation.slot.propertyId.duplicated"
+}

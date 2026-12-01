@@ -1595,6 +1595,12 @@ func (p Gs2FormationWebSocketClient) CreateFormModelMasterAsync(
 		}
 		bodies["slots"] = _slots
 	}
+	if request.EnableUniquePropertyId != nil && *request.EnableUniquePropertyId != "" {
+		bodies["enableUniquePropertyId"] = *request.EnableUniquePropertyId
+	}
+	if request.UniquePropertyIdRegex != nil && *request.UniquePropertyIdRegex != "" {
+		bodies["uniquePropertyIdRegex"] = *request.UniquePropertyIdRegex
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -1789,6 +1795,12 @@ func (p Gs2FormationWebSocketClient) UpdateFormModelMasterAsync(
 			_slots = append(_slots, item)
 		}
 		bodies["slots"] = _slots
+	}
+	if request.EnableUniquePropertyId != nil && *request.EnableUniquePropertyId != "" {
+		bodies["enableUniquePropertyId"] = *request.EnableUniquePropertyId
+	}
+	if request.UniquePropertyIdRegex != nil && *request.UniquePropertyIdRegex != "" {
+		bodies["uniquePropertyIdRegex"] = *request.UniquePropertyIdRegex
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
@@ -2931,6 +2943,12 @@ func (p Gs2FormationWebSocketClient) CreatePropertyFormModelMasterAsync(
 		}
 		bodies["slots"] = _slots
 	}
+	if request.EnableUniquePropertyId != nil && *request.EnableUniquePropertyId != "" {
+		bodies["enableUniquePropertyId"] = *request.EnableUniquePropertyId
+	}
+	if request.UniquePropertyIdRegex != nil && *request.UniquePropertyIdRegex != "" {
+		bodies["uniquePropertyIdRegex"] = *request.UniquePropertyIdRegex
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -3125,6 +3143,12 @@ func (p Gs2FormationWebSocketClient) UpdatePropertyFormModelMasterAsync(
 			_slots = append(_slots, item)
 		}
 		bodies["slots"] = _slots
+	}
+	if request.EnableUniquePropertyId != nil && *request.EnableUniquePropertyId != "" {
+		bodies["enableUniquePropertyId"] = *request.EnableUniquePropertyId
+	}
+	if request.UniquePropertyIdRegex != nil && *request.UniquePropertyIdRegex != "" {
+		bodies["uniquePropertyIdRegex"] = *request.UniquePropertyIdRegex
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
@@ -5625,6 +5649,9 @@ func (p Gs2FormationWebSocketClient) setFormAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
+			}
 		}
 	}
 	callback <- SetFormAsyncResult{
@@ -5741,6 +5768,9 @@ func (p Gs2FormationWebSocketClient) setFormByUserIdAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
+			}
 		}
 	}
 	callback <- SetFormByUserIdAsyncResult{
@@ -5856,6 +5886,9 @@ func (p Gs2FormationWebSocketClient) setFormWithSignatureAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
 			}
 		}
 	}
@@ -5975,6 +6008,9 @@ func (p Gs2FormationWebSocketClient) setFormWithVerifyAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
 			}
 		}
 	}
@@ -7532,6 +7568,9 @@ func (p Gs2FormationWebSocketClient) setPropertyFormAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
+			}
 		}
 	}
 	callback <- SetPropertyFormAsyncResult{
@@ -7648,6 +7687,9 @@ func (p Gs2FormationWebSocketClient) setPropertyFormByUserIdAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
+			}
 		}
 	}
 	callback <- SetPropertyFormByUserIdAsyncResult{
@@ -7763,6 +7805,9 @@ func (p Gs2FormationWebSocketClient) setPropertyFormWithSignatureAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
 			}
 		}
 	}
@@ -7882,6 +7927,9 @@ func (p Gs2FormationWebSocketClient) setPropertyFormWithVerifyAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
 			}
 		}
 	}

@@ -1642,6 +1642,12 @@ func (p Gs2FormationRestClient) CreateFormModelMasterAsync(
 		}
 		bodies["slots"] = _slots
 	}
+	if request.EnableUniquePropertyId != nil && *request.EnableUniquePropertyId != "" {
+		bodies["enableUniquePropertyId"] = *request.EnableUniquePropertyId
+	}
+	if request.UniquePropertyIdRegex != nil && *request.UniquePropertyIdRegex != "" {
+		bodies["uniquePropertyIdRegex"] = *request.UniquePropertyIdRegex
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -1846,6 +1852,12 @@ func (p Gs2FormationRestClient) UpdateFormModelMasterAsync(
 			_slots = append(_slots, item)
 		}
 		bodies["slots"] = _slots
+	}
+	if request.EnableUniquePropertyId != nil && *request.EnableUniquePropertyId != "" {
+		bodies["enableUniquePropertyId"] = *request.EnableUniquePropertyId
+	}
+	if request.UniquePropertyIdRegex != nil && *request.UniquePropertyIdRegex != "" {
+		bodies["uniquePropertyIdRegex"] = *request.UniquePropertyIdRegex
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
@@ -3036,6 +3048,12 @@ func (p Gs2FormationRestClient) CreatePropertyFormModelMasterAsync(
 		}
 		bodies["slots"] = _slots
 	}
+	if request.EnableUniquePropertyId != nil && *request.EnableUniquePropertyId != "" {
+		bodies["enableUniquePropertyId"] = *request.EnableUniquePropertyId
+	}
+	if request.UniquePropertyIdRegex != nil && *request.UniquePropertyIdRegex != "" {
+		bodies["uniquePropertyIdRegex"] = *request.UniquePropertyIdRegex
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -3240,6 +3258,12 @@ func (p Gs2FormationRestClient) UpdatePropertyFormModelMasterAsync(
 			_slots = append(_slots, item)
 		}
 		bodies["slots"] = _slots
+	}
+	if request.EnableUniquePropertyId != nil && *request.EnableUniquePropertyId != "" {
+		bodies["enableUniquePropertyId"] = *request.EnableUniquePropertyId
+	}
+	if request.UniquePropertyIdRegex != nil && *request.UniquePropertyIdRegex != "" {
+		bodies["uniquePropertyIdRegex"] = *request.UniquePropertyIdRegex
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
@@ -5872,6 +5896,9 @@ func setFormAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
+			}
 		}
 		callback <- SetFormAsyncResult{
 			err: asyncResult.Err,
@@ -5991,6 +6018,9 @@ func setFormByUserIdAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
 			}
 		}
 		callback <- SetFormByUserIdAsyncResult{
@@ -6117,6 +6147,9 @@ func setFormWithSignatureAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
+			}
 		}
 		callback <- SetFormWithSignatureAsyncResult{
 			err: asyncResult.Err,
@@ -6239,6 +6272,9 @@ func setFormWithVerifyAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
 			}
 		}
 		callback <- SetFormWithVerifyAsyncResult{
@@ -7877,6 +7913,9 @@ func setPropertyFormAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
+			}
 		}
 		callback <- SetPropertyFormAsyncResult{
 			err: asyncResult.Err,
@@ -7996,6 +8035,9 @@ func setPropertyFormByUserIdAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
 			}
 		}
 		callback <- SetPropertyFormByUserIdAsyncResult{
@@ -8122,6 +8164,9 @@ func setPropertyFormWithSignatureAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
+			}
 		}
 		callback <- SetPropertyFormWithSignatureAsyncResult{
 			err: asyncResult.Err,
@@ -8244,6 +8289,9 @@ func setPropertyFormWithVerifyAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.notMatchRegex" {
 				asyncResult.Err = gs2err.SetClientError(PropertyIdNotMatchRegex{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "formation.slot.propertyId.duplicated" {
+				asyncResult.Err = gs2err.SetClientError(PropertyIdDuplicated{})
 			}
 		}
 		callback <- SetPropertyFormWithVerifyAsyncResult{

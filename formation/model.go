@@ -348,10 +348,12 @@ func CastNamespacesFromDict(data []Namespace) []interface{} {
 }
 
 type FormModel struct {
-	FormModelId *string     `json:"formModelId"`
-	Name        *string     `json:"name"`
-	Metadata    *string     `json:"metadata"`
-	Slots       []SlotModel `json:"slots"`
+	FormModelId            *string     `json:"formModelId"`
+	Name                   *string     `json:"name"`
+	Metadata               *string     `json:"metadata"`
+	Slots                  []SlotModel `json:"slots"`
+	EnableUniquePropertyId *string     `json:"enableUniquePropertyId"`
+	UniquePropertyIdRegex  *string     `json:"uniquePropertyIdRegex"`
 }
 
 func (p *FormModel) UnmarshalJSON(data []byte) error {
@@ -448,6 +450,52 @@ func (p *FormModel) UnmarshalJSON(data []byte) error {
 		if v, ok := d["slots"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Slots)
 		}
+		if v, ok := d["enableUniquePropertyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnableUniquePropertyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnableUniquePropertyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnableUniquePropertyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableUniquePropertyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableUniquePropertyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnableUniquePropertyId)
+				}
+			}
+		}
+		if v, ok := d["uniquePropertyIdRegex"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UniquePropertyIdRegex = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UniquePropertyIdRegex = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UniquePropertyIdRegex = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UniquePropertyIdRegex = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UniquePropertyIdRegex = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UniquePropertyIdRegex)
+				}
+			}
+		}
 	}
 	return nil
 }
@@ -487,6 +535,20 @@ func NewFormModelFromDict(data map[string]interface{}) FormModel {
 			}
 			return CastSlotModels(core.CastArray(data["slots"]))
 		}(),
+		EnableUniquePropertyId: func() *string {
+			v, ok := data["enableUniquePropertyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enableUniquePropertyId"])
+		}(),
+		UniquePropertyIdRegex: func() *string {
+			v, ok := data["uniquePropertyIdRegex"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["uniquePropertyIdRegex"])
+		}(),
 	}
 }
 
@@ -505,6 +567,12 @@ func (p FormModel) ToDict() map[string]interface{} {
 		m["slots"] = CastSlotModelsFromDict(
 			p.Slots,
 		)
+	}
+	if p.EnableUniquePropertyId != nil {
+		m["enableUniquePropertyId"] = p.EnableUniquePropertyId
+	}
+	if p.UniquePropertyIdRegex != nil {
+		m["uniquePropertyIdRegex"] = p.UniquePropertyIdRegex
 	}
 	return m
 }
@@ -530,14 +598,16 @@ func CastFormModelsFromDict(data []FormModel) []interface{} {
 }
 
 type FormModelMaster struct {
-	FormModelId *string     `json:"formModelId"`
-	Name        *string     `json:"name"`
-	Description *string     `json:"description"`
-	Metadata    *string     `json:"metadata"`
-	Slots       []SlotModel `json:"slots"`
-	CreatedAt   *int64      `json:"createdAt"`
-	UpdatedAt   *int64      `json:"updatedAt"`
-	Revision    *int64      `json:"revision"`
+	FormModelId            *string     `json:"formModelId"`
+	Name                   *string     `json:"name"`
+	Description            *string     `json:"description"`
+	Metadata               *string     `json:"metadata"`
+	Slots                  []SlotModel `json:"slots"`
+	EnableUniquePropertyId *string     `json:"enableUniquePropertyId"`
+	UniquePropertyIdRegex  *string     `json:"uniquePropertyIdRegex"`
+	CreatedAt              *int64      `json:"createdAt"`
+	UpdatedAt              *int64      `json:"updatedAt"`
+	Revision               *int64      `json:"revision"`
 }
 
 func (p *FormModelMaster) UnmarshalJSON(data []byte) error {
@@ -657,6 +727,52 @@ func (p *FormModelMaster) UnmarshalJSON(data []byte) error {
 		if v, ok := d["slots"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Slots)
 		}
+		if v, ok := d["enableUniquePropertyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnableUniquePropertyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnableUniquePropertyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnableUniquePropertyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableUniquePropertyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableUniquePropertyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnableUniquePropertyId)
+				}
+			}
+		}
+		if v, ok := d["uniquePropertyIdRegex"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UniquePropertyIdRegex = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UniquePropertyIdRegex = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UniquePropertyIdRegex = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UniquePropertyIdRegex = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UniquePropertyIdRegex = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UniquePropertyIdRegex)
+				}
+			}
+		}
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
@@ -712,6 +828,20 @@ func NewFormModelMasterFromDict(data map[string]interface{}) FormModelMaster {
 			}
 			return CastSlotModels(core.CastArray(data["slots"]))
 		}(),
+		EnableUniquePropertyId: func() *string {
+			v, ok := data["enableUniquePropertyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enableUniquePropertyId"])
+		}(),
+		UniquePropertyIdRegex: func() *string {
+			v, ok := data["uniquePropertyIdRegex"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["uniquePropertyIdRegex"])
+		}(),
 		CreatedAt: func() *int64 {
 			v, ok := data["createdAt"]
 			if !ok || v == nil {
@@ -754,6 +884,12 @@ func (p FormModelMaster) ToDict() map[string]interface{} {
 		m["slots"] = CastSlotModelsFromDict(
 			p.Slots,
 		)
+	}
+	if p.EnableUniquePropertyId != nil {
+		m["enableUniquePropertyId"] = p.EnableUniquePropertyId
+	}
+	if p.UniquePropertyIdRegex != nil {
+		m["uniquePropertyIdRegex"] = p.UniquePropertyIdRegex
 	}
 	if p.CreatedAt != nil {
 		m["createdAt"] = p.CreatedAt
@@ -1307,10 +1443,12 @@ func CastMoldModelMastersFromDict(data []MoldModelMaster) []interface{} {
 }
 
 type PropertyFormModel struct {
-	PropertyFormModelId *string     `json:"propertyFormModelId"`
-	Name                *string     `json:"name"`
-	Metadata            *string     `json:"metadata"`
-	Slots               []SlotModel `json:"slots"`
+	PropertyFormModelId    *string     `json:"propertyFormModelId"`
+	Name                   *string     `json:"name"`
+	Metadata               *string     `json:"metadata"`
+	Slots                  []SlotModel `json:"slots"`
+	EnableUniquePropertyId *string     `json:"enableUniquePropertyId"`
+	UniquePropertyIdRegex  *string     `json:"uniquePropertyIdRegex"`
 }
 
 func (p *PropertyFormModel) UnmarshalJSON(data []byte) error {
@@ -1407,6 +1545,52 @@ func (p *PropertyFormModel) UnmarshalJSON(data []byte) error {
 		if v, ok := d["slots"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Slots)
 		}
+		if v, ok := d["enableUniquePropertyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnableUniquePropertyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnableUniquePropertyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnableUniquePropertyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableUniquePropertyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableUniquePropertyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnableUniquePropertyId)
+				}
+			}
+		}
+		if v, ok := d["uniquePropertyIdRegex"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UniquePropertyIdRegex = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UniquePropertyIdRegex = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UniquePropertyIdRegex = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UniquePropertyIdRegex = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UniquePropertyIdRegex = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UniquePropertyIdRegex)
+				}
+			}
+		}
 	}
 	return nil
 }
@@ -1446,6 +1630,20 @@ func NewPropertyFormModelFromDict(data map[string]interface{}) PropertyFormModel
 			}
 			return CastSlotModels(core.CastArray(data["slots"]))
 		}(),
+		EnableUniquePropertyId: func() *string {
+			v, ok := data["enableUniquePropertyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enableUniquePropertyId"])
+		}(),
+		UniquePropertyIdRegex: func() *string {
+			v, ok := data["uniquePropertyIdRegex"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["uniquePropertyIdRegex"])
+		}(),
 	}
 }
 
@@ -1464,6 +1662,12 @@ func (p PropertyFormModel) ToDict() map[string]interface{} {
 		m["slots"] = CastSlotModelsFromDict(
 			p.Slots,
 		)
+	}
+	if p.EnableUniquePropertyId != nil {
+		m["enableUniquePropertyId"] = p.EnableUniquePropertyId
+	}
+	if p.UniquePropertyIdRegex != nil {
+		m["uniquePropertyIdRegex"] = p.UniquePropertyIdRegex
 	}
 	return m
 }
@@ -1489,14 +1693,16 @@ func CastPropertyFormModelsFromDict(data []PropertyFormModel) []interface{} {
 }
 
 type PropertyFormModelMaster struct {
-	PropertyFormModelId *string     `json:"propertyFormModelId"`
-	Name                *string     `json:"name"`
-	Description         *string     `json:"description"`
-	Metadata            *string     `json:"metadata"`
-	Slots               []SlotModel `json:"slots"`
-	CreatedAt           *int64      `json:"createdAt"`
-	UpdatedAt           *int64      `json:"updatedAt"`
-	Revision            *int64      `json:"revision"`
+	PropertyFormModelId    *string     `json:"propertyFormModelId"`
+	Name                   *string     `json:"name"`
+	Description            *string     `json:"description"`
+	Metadata               *string     `json:"metadata"`
+	Slots                  []SlotModel `json:"slots"`
+	EnableUniquePropertyId *string     `json:"enableUniquePropertyId"`
+	UniquePropertyIdRegex  *string     `json:"uniquePropertyIdRegex"`
+	CreatedAt              *int64      `json:"createdAt"`
+	UpdatedAt              *int64      `json:"updatedAt"`
+	Revision               *int64      `json:"revision"`
 }
 
 func (p *PropertyFormModelMaster) UnmarshalJSON(data []byte) error {
@@ -1616,6 +1822,52 @@ func (p *PropertyFormModelMaster) UnmarshalJSON(data []byte) error {
 		if v, ok := d["slots"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Slots)
 		}
+		if v, ok := d["enableUniquePropertyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnableUniquePropertyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnableUniquePropertyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnableUniquePropertyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableUniquePropertyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnableUniquePropertyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnableUniquePropertyId)
+				}
+			}
+		}
+		if v, ok := d["uniquePropertyIdRegex"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UniquePropertyIdRegex = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UniquePropertyIdRegex = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UniquePropertyIdRegex = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UniquePropertyIdRegex = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UniquePropertyIdRegex = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UniquePropertyIdRegex)
+				}
+			}
+		}
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
@@ -1671,6 +1923,20 @@ func NewPropertyFormModelMasterFromDict(data map[string]interface{}) PropertyFor
 			}
 			return CastSlotModels(core.CastArray(data["slots"]))
 		}(),
+		EnableUniquePropertyId: func() *string {
+			v, ok := data["enableUniquePropertyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enableUniquePropertyId"])
+		}(),
+		UniquePropertyIdRegex: func() *string {
+			v, ok := data["uniquePropertyIdRegex"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["uniquePropertyIdRegex"])
+		}(),
 		CreatedAt: func() *int64 {
 			v, ok := data["createdAt"]
 			if !ok || v == nil {
@@ -1713,6 +1979,12 @@ func (p PropertyFormModelMaster) ToDict() map[string]interface{} {
 		m["slots"] = CastSlotModelsFromDict(
 			p.Slots,
 		)
+	}
+	if p.EnableUniquePropertyId != nil {
+		m["enableUniquePropertyId"] = p.EnableUniquePropertyId
+	}
+	if p.UniquePropertyIdRegex != nil {
+		m["uniquePropertyIdRegex"] = p.UniquePropertyIdRegex
 	}
 	if p.CreatedAt != nil {
 		m["createdAt"] = p.CreatedAt
