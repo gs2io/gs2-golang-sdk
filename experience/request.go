@@ -2095,6 +2095,7 @@ type CreateExperienceModelMasterRequest struct {
 	DefaultRankCap     *int64              `json:"defaultRankCap"`
 	MaxRankCap         *int64              `json:"maxRankCap"`
 	RankThresholdName  *string             `json:"rankThresholdName"`
+	LevelSync          *LevelSyncSetting   `json:"levelSync"`
 	AcquireActionRates []AcquireActionRate `json:"acquireActionRates"`
 	DryRun             *bool               `json:"dryRun"`
 }
@@ -2245,6 +2246,9 @@ func (p *CreateExperienceModelMasterRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["levelSync"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.LevelSync)
+		}
 		if v, ok := d["acquireActionRates"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireActionRates)
 		}
@@ -2319,6 +2323,13 @@ func NewCreateExperienceModelMasterRequestFromDict(data map[string]interface{}) 
 			}
 			return core.CastString(data["rankThresholdName"])
 		}(),
+		LevelSync: func() *LevelSyncSetting {
+			v, ok := data["levelSync"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncSettingFromDict(core.CastMap(data["levelSync"])).Pointer()
+		}(),
 		AcquireActionRates: func() []AcquireActionRate {
 			if data["acquireActionRates"] == nil {
 				return nil
@@ -2338,6 +2349,12 @@ func (p CreateExperienceModelMasterRequest) ToDict() map[string]interface{} {
 		"defaultRankCap":    p.DefaultRankCap,
 		"maxRankCap":        p.MaxRankCap,
 		"rankThresholdName": p.RankThresholdName,
+		"levelSync": func() map[string]interface{} {
+			if p.LevelSync == nil {
+				return nil
+			}
+			return p.LevelSync.ToDict()
+		}(),
 		"acquireActionRates": CastAcquireActionRatesFromDict(
 			p.AcquireActionRates,
 		),
@@ -2476,6 +2493,7 @@ type UpdateExperienceModelMasterRequest struct {
 	DefaultRankCap     *int64              `json:"defaultRankCap"`
 	MaxRankCap         *int64              `json:"maxRankCap"`
 	RankThresholdName  *string             `json:"rankThresholdName"`
+	LevelSync          *LevelSyncSetting   `json:"levelSync"`
 	AcquireActionRates []AcquireActionRate `json:"acquireActionRates"`
 	DryRun             *bool               `json:"dryRun"`
 }
@@ -2626,6 +2644,9 @@ func (p *UpdateExperienceModelMasterRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["levelSync"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.LevelSync)
+		}
 		if v, ok := d["acquireActionRates"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireActionRates)
 		}
@@ -2700,6 +2721,13 @@ func NewUpdateExperienceModelMasterRequestFromDict(data map[string]interface{}) 
 			}
 			return core.CastString(data["rankThresholdName"])
 		}(),
+		LevelSync: func() *LevelSyncSetting {
+			v, ok := data["levelSync"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncSettingFromDict(core.CastMap(data["levelSync"])).Pointer()
+		}(),
 		AcquireActionRates: func() []AcquireActionRate {
 			if data["acquireActionRates"] == nil {
 				return nil
@@ -2719,6 +2747,12 @@ func (p UpdateExperienceModelMasterRequest) ToDict() map[string]interface{} {
 		"defaultRankCap":    p.DefaultRankCap,
 		"maxRankCap":        p.MaxRankCap,
 		"rankThresholdName": p.RankThresholdName,
+		"levelSync": func() map[string]interface{} {
+			if p.LevelSync == nil {
+				return nil
+			}
+			return p.LevelSync.ToDict()
+		}(),
 		"acquireActionRates": CastAcquireActionRatesFromDict(
 			p.AcquireActionRates,
 		),
@@ -7649,6 +7683,7 @@ type VerifyRankRequest struct {
 	PropertyId                      *string `json:"propertyId"`
 	RankValue                       *int64  `json:"rankValue"`
 	MultiplyValueSpecifyingQuantity *bool   `json:"multiplyValueSpecifyingQuantity"`
+	UseEffectiveRank                *bool   `json:"useEffectiveRank"`
 	DryRun                          *bool   `json:"dryRun"`
 }
 
@@ -7795,6 +7830,9 @@ func (p *VerifyRankRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["multiplyValueSpecifyingQuantity"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.MultiplyValueSpecifyingQuantity)
 		}
+		if v, ok := d["useEffectiveRank"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.UseEffectiveRank)
+		}
 	}
 	return nil
 }
@@ -7859,6 +7897,13 @@ func NewVerifyRankRequestFromDict(data map[string]interface{}) VerifyRankRequest
 			}
 			return core.CastBool(data["multiplyValueSpecifyingQuantity"])
 		}(),
+		UseEffectiveRank: func() *bool {
+			v, ok := data["useEffectiveRank"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["useEffectiveRank"])
+		}(),
 	}
 }
 
@@ -7871,6 +7916,7 @@ func (p VerifyRankRequest) ToDict() map[string]interface{} {
 		"propertyId":                      p.PropertyId,
 		"rankValue":                       p.RankValue,
 		"multiplyValueSpecifyingQuantity": p.MultiplyValueSpecifyingQuantity,
+		"useEffectiveRank":                p.UseEffectiveRank,
 	}
 }
 
@@ -7888,6 +7934,7 @@ type VerifyRankByUserIdRequest struct {
 	PropertyId                      *string `json:"propertyId"`
 	RankValue                       *int64  `json:"rankValue"`
 	MultiplyValueSpecifyingQuantity *bool   `json:"multiplyValueSpecifyingQuantity"`
+	UseEffectiveRank                *bool   `json:"useEffectiveRank"`
 	TimeOffsetToken                 *string `json:"timeOffsetToken"`
 	DryRun                          *bool   `json:"dryRun"`
 }
@@ -8035,6 +8082,9 @@ func (p *VerifyRankByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["multiplyValueSpecifyingQuantity"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.MultiplyValueSpecifyingQuantity)
 		}
+		if v, ok := d["useEffectiveRank"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.UseEffectiveRank)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -8122,6 +8172,13 @@ func NewVerifyRankByUserIdRequestFromDict(data map[string]interface{}) VerifyRan
 			}
 			return core.CastBool(data["multiplyValueSpecifyingQuantity"])
 		}(),
+		UseEffectiveRank: func() *bool {
+			v, ok := data["useEffectiveRank"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["useEffectiveRank"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -8141,6 +8198,7 @@ func (p VerifyRankByUserIdRequest) ToDict() map[string]interface{} {
 		"propertyId":                      p.PropertyId,
 		"rankValue":                       p.RankValue,
 		"multiplyValueSpecifyingQuantity": p.MultiplyValueSpecifyingQuantity,
+		"useEffectiveRank":                p.UseEffectiveRank,
 		"timeOffsetToken":                 p.TimeOffsetToken,
 	}
 }
@@ -9377,6 +9435,7 @@ type MultiplyAcquireActionsByUserIdRequest struct {
 	RateName           *string         `json:"rateName"`
 	AcquireActions     []AcquireAction `json:"acquireActions"`
 	BaseRate           *float32        `json:"baseRate"`
+	UseEffectiveRank   *bool           `json:"useEffectiveRank"`
 	TimeOffsetToken    *string         `json:"timeOffsetToken"`
 	DryRun             *bool           `json:"dryRun"`
 }
@@ -9524,6 +9583,9 @@ func (p *MultiplyAcquireActionsByUserIdRequest) UnmarshalJSON(data []byte) error
 		if v, ok := d["baseRate"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.BaseRate)
 		}
+		if v, ok := d["useEffectiveRank"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.UseEffectiveRank)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -9610,6 +9672,13 @@ func NewMultiplyAcquireActionsByUserIdRequestFromDict(data map[string]interface{
 			}
 			return core.CastFloat32(data["baseRate"])
 		}(),
+		UseEffectiveRank: func() *bool {
+			v, ok := data["useEffectiveRank"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["useEffectiveRank"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -9630,8 +9699,9 @@ func (p MultiplyAcquireActionsByUserIdRequest) ToDict() map[string]interface{} {
 		"acquireActions": CastAcquireActionsFromDict(
 			p.AcquireActions,
 		),
-		"baseRate":        p.BaseRate,
-		"timeOffsetToken": p.TimeOffsetToken,
+		"baseRate":         p.BaseRate,
+		"useEffectiveRank": p.UseEffectiveRank,
+		"timeOffsetToken":  p.TimeOffsetToken,
 	}
 }
 
@@ -9990,5 +10060,2030 @@ func (p VerifyRankCapByStampTaskRequest) ToDict() map[string]interface{} {
 }
 
 func (p VerifyRankCapByStampTaskRequest) Pointer() *VerifyRankCapByStampTaskRequest {
+	return &p
+}
+
+type GetLevelSyncRequest struct {
+	ContextStack   *string `json:"contextStack"`
+	NamespaceName  *string `json:"namespaceName"`
+	AccessToken    *string `json:"accessToken"`
+	ExperienceName *string `json:"experienceName"`
+	DryRun         *bool   `json:"dryRun"`
+}
+
+func (p *GetLevelSyncRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = GetLevelSyncRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = GetLevelSyncRequest{}
+	} else {
+		*p = GetLevelSyncRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["accessToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AccessToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AccessToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AccessToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AccessToken)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewGetLevelSyncRequestFromJson(data string) (GetLevelSyncRequest, error) {
+	req := GetLevelSyncRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return GetLevelSyncRequest{}, err
+	}
+	return req, nil
+}
+
+func NewGetLevelSyncRequestFromDict(data map[string]interface{}) GetLevelSyncRequest {
+	return GetLevelSyncRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		AccessToken: func() *string {
+			v, ok := data["accessToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["accessToken"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+	}
+}
+
+func (p GetLevelSyncRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":  p.NamespaceName,
+		"accessToken":    p.AccessToken,
+		"experienceName": p.ExperienceName,
+	}
+}
+
+func (p GetLevelSyncRequest) Pointer() *GetLevelSyncRequest {
+	return &p
+}
+
+type GetLevelSyncByUserIdRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	UserId          *string `json:"userId"`
+	ExperienceName  *string `json:"experienceName"`
+	TimeOffsetToken *string `json:"timeOffsetToken"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *GetLevelSyncByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = GetLevelSyncByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = GetLevelSyncByUserIdRequest{}
+	} else {
+		*p = GetLevelSyncByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewGetLevelSyncByUserIdRequestFromJson(data string) (GetLevelSyncByUserIdRequest, error) {
+	req := GetLevelSyncByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return GetLevelSyncByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewGetLevelSyncByUserIdRequestFromDict(data map[string]interface{}) GetLevelSyncByUserIdRequest {
+	return GetLevelSyncByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p GetLevelSyncByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"experienceName":  p.ExperienceName,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p GetLevelSyncByUserIdRequest) Pointer() *GetLevelSyncByUserIdRequest {
+	return &p
+}
+
+type SetLevelSyncRequest struct {
+	ContextStack       *string   `json:"contextStack"`
+	DuplicationAvoider *string   `json:"duplicationAvoider"`
+	NamespaceName      *string   `json:"namespaceName"`
+	AccessToken        *string   `json:"accessToken"`
+	ExperienceName     *string   `json:"experienceName"`
+	PropertyIds        []*string `json:"propertyIds"`
+	DryRun             *bool     `json:"dryRun"`
+}
+
+func (p *SetLevelSyncRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = SetLevelSyncRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = SetLevelSyncRequest{}
+	} else {
+		*p = SetLevelSyncRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["accessToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AccessToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AccessToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AccessToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AccessToken)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["propertyIds"]; ok && v != nil {
+			var v2 []interface{}
+			if err := json.Unmarshal(*v, &v2); err == nil {
+				l := make([]*string, len(v2))
+				for i, v3 := range v2 {
+					switch v4 := v3.(type) {
+					case string:
+						l[i] = &v4
+					case float64:
+						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
+						l[i] = &strValue
+					case int:
+						strValue := strconv.Itoa(v4)
+						l[i] = &strValue
+					case int32:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					case int64:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					default:
+					}
+				}
+				p.PropertyIds = l
+			}
+		}
+	}
+	return nil
+}
+
+func NewSetLevelSyncRequestFromJson(data string) (SetLevelSyncRequest, error) {
+	req := SetLevelSyncRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return SetLevelSyncRequest{}, err
+	}
+	return req, nil
+}
+
+func NewSetLevelSyncRequestFromDict(data map[string]interface{}) SetLevelSyncRequest {
+	return SetLevelSyncRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		AccessToken: func() *string {
+			v, ok := data["accessToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["accessToken"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		PropertyIds: func() []*string {
+			v, ok := data["propertyIds"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastStrings(core.CastArray(v))
+		}(),
+	}
+}
+
+func (p SetLevelSyncRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":  p.NamespaceName,
+		"accessToken":    p.AccessToken,
+		"experienceName": p.ExperienceName,
+		"propertyIds": core.CastStringsFromDict(
+			p.PropertyIds,
+		),
+	}
+}
+
+func (p SetLevelSyncRequest) Pointer() *SetLevelSyncRequest {
+	return &p
+}
+
+type SetLevelSyncByUserIdRequest struct {
+	ContextStack       *string   `json:"contextStack"`
+	DuplicationAvoider *string   `json:"duplicationAvoider"`
+	NamespaceName      *string   `json:"namespaceName"`
+	UserId             *string   `json:"userId"`
+	ExperienceName     *string   `json:"experienceName"`
+	PropertyIds        []*string `json:"propertyIds"`
+	TimeOffsetToken    *string   `json:"timeOffsetToken"`
+	DryRun             *bool     `json:"dryRun"`
+}
+
+func (p *SetLevelSyncByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = SetLevelSyncByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = SetLevelSyncByUserIdRequest{}
+	} else {
+		*p = SetLevelSyncByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["propertyIds"]; ok && v != nil {
+			var v2 []interface{}
+			if err := json.Unmarshal(*v, &v2); err == nil {
+				l := make([]*string, len(v2))
+				for i, v3 := range v2 {
+					switch v4 := v3.(type) {
+					case string:
+						l[i] = &v4
+					case float64:
+						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
+						l[i] = &strValue
+					case int:
+						strValue := strconv.Itoa(v4)
+						l[i] = &strValue
+					case int32:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					case int64:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					default:
+					}
+				}
+				p.PropertyIds = l
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewSetLevelSyncByUserIdRequestFromJson(data string) (SetLevelSyncByUserIdRequest, error) {
+	req := SetLevelSyncByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return SetLevelSyncByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewSetLevelSyncByUserIdRequestFromDict(data map[string]interface{}) SetLevelSyncByUserIdRequest {
+	return SetLevelSyncByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		PropertyIds: func() []*string {
+			v, ok := data["propertyIds"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastStrings(core.CastArray(v))
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p SetLevelSyncByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":  p.NamespaceName,
+		"userId":         p.UserId,
+		"experienceName": p.ExperienceName,
+		"propertyIds": core.CastStringsFromDict(
+			p.PropertyIds,
+		),
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p SetLevelSyncByUserIdRequest) Pointer() *SetLevelSyncByUserIdRequest {
+	return &p
+}
+
+type SetLevelSyncCapacityByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	ExperienceName     *string `json:"experienceName"`
+	Capacity           *int32  `json:"capacity"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *SetLevelSyncCapacityByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = SetLevelSyncCapacityByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = SetLevelSyncCapacityByUserIdRequest{}
+	} else {
+		*p = SetLevelSyncCapacityByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["capacity"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Capacity)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewSetLevelSyncCapacityByUserIdRequestFromJson(data string) (SetLevelSyncCapacityByUserIdRequest, error) {
+	req := SetLevelSyncCapacityByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return SetLevelSyncCapacityByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewSetLevelSyncCapacityByUserIdRequestFromDict(data map[string]interface{}) SetLevelSyncCapacityByUserIdRequest {
+	return SetLevelSyncCapacityByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		Capacity: func() *int32 {
+			v, ok := data["capacity"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["capacity"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p SetLevelSyncCapacityByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"experienceName":  p.ExperienceName,
+		"capacity":        p.Capacity,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p SetLevelSyncCapacityByUserIdRequest) Pointer() *SetLevelSyncCapacityByUserIdRequest {
+	return &p
+}
+
+type AddLevelSyncCapacityByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	ExperienceName     *string `json:"experienceName"`
+	Capacity           *int32  `json:"capacity"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *AddLevelSyncCapacityByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = AddLevelSyncCapacityByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = AddLevelSyncCapacityByUserIdRequest{}
+	} else {
+		*p = AddLevelSyncCapacityByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["capacity"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Capacity)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewAddLevelSyncCapacityByUserIdRequestFromJson(data string) (AddLevelSyncCapacityByUserIdRequest, error) {
+	req := AddLevelSyncCapacityByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return AddLevelSyncCapacityByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewAddLevelSyncCapacityByUserIdRequestFromDict(data map[string]interface{}) AddLevelSyncCapacityByUserIdRequest {
+	return AddLevelSyncCapacityByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		Capacity: func() *int32 {
+			v, ok := data["capacity"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["capacity"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p AddLevelSyncCapacityByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"experienceName":  p.ExperienceName,
+		"capacity":        p.Capacity,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p AddLevelSyncCapacityByUserIdRequest) Pointer() *AddLevelSyncCapacityByUserIdRequest {
+	return &p
+}
+
+type SubLevelSyncCapacityRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	AccessToken        *string `json:"accessToken"`
+	ExperienceName     *string `json:"experienceName"`
+	Capacity           *int32  `json:"capacity"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *SubLevelSyncCapacityRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = SubLevelSyncCapacityRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = SubLevelSyncCapacityRequest{}
+	} else {
+		*p = SubLevelSyncCapacityRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["accessToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AccessToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AccessToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AccessToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AccessToken)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["capacity"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Capacity)
+		}
+	}
+	return nil
+}
+
+func NewSubLevelSyncCapacityRequestFromJson(data string) (SubLevelSyncCapacityRequest, error) {
+	req := SubLevelSyncCapacityRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return SubLevelSyncCapacityRequest{}, err
+	}
+	return req, nil
+}
+
+func NewSubLevelSyncCapacityRequestFromDict(data map[string]interface{}) SubLevelSyncCapacityRequest {
+	return SubLevelSyncCapacityRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		AccessToken: func() *string {
+			v, ok := data["accessToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["accessToken"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		Capacity: func() *int32 {
+			v, ok := data["capacity"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["capacity"])
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":  p.NamespaceName,
+		"accessToken":    p.AccessToken,
+		"experienceName": p.ExperienceName,
+		"capacity":       p.Capacity,
+	}
+}
+
+func (p SubLevelSyncCapacityRequest) Pointer() *SubLevelSyncCapacityRequest {
+	return &p
+}
+
+type SubLevelSyncCapacityByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	ExperienceName     *string `json:"experienceName"`
+	Capacity           *int32  `json:"capacity"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *SubLevelSyncCapacityByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = SubLevelSyncCapacityByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = SubLevelSyncCapacityByUserIdRequest{}
+	} else {
+		*p = SubLevelSyncCapacityByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["capacity"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Capacity)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewSubLevelSyncCapacityByUserIdRequestFromJson(data string) (SubLevelSyncCapacityByUserIdRequest, error) {
+	req := SubLevelSyncCapacityByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return SubLevelSyncCapacityByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewSubLevelSyncCapacityByUserIdRequestFromDict(data map[string]interface{}) SubLevelSyncCapacityByUserIdRequest {
+	return SubLevelSyncCapacityByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		Capacity: func() *int32 {
+			v, ok := data["capacity"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["capacity"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"experienceName":  p.ExperienceName,
+		"capacity":        p.Capacity,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p SubLevelSyncCapacityByUserIdRequest) Pointer() *SubLevelSyncCapacityByUserIdRequest {
+	return &p
+}
+
+type DeleteLevelSyncByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	ExperienceName     *string `json:"experienceName"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *DeleteLevelSyncByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DeleteLevelSyncByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DeleteLevelSyncByUserIdRequest{}
+	} else {
+		*p = DeleteLevelSyncByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewDeleteLevelSyncByUserIdRequestFromJson(data string) (DeleteLevelSyncByUserIdRequest, error) {
+	req := DeleteLevelSyncByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DeleteLevelSyncByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDeleteLevelSyncByUserIdRequestFromDict(data map[string]interface{}) DeleteLevelSyncByUserIdRequest {
+	return DeleteLevelSyncByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p DeleteLevelSyncByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"experienceName":  p.ExperienceName,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p DeleteLevelSyncByUserIdRequest) Pointer() *DeleteLevelSyncByUserIdRequest {
+	return &p
+}
+
+type AddLevelSyncCapacityByStampSheetRequest struct {
+	ContextStack *string `json:"contextStack"`
+	StampSheet   *string `json:"stampSheet"`
+	KeyId        *string `json:"keyId"`
+	DryRun       *bool   `json:"dryRun"`
+}
+
+func (p *AddLevelSyncCapacityByStampSheetRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = AddLevelSyncCapacityByStampSheetRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = AddLevelSyncCapacityByStampSheetRequest{}
+	} else {
+		*p = AddLevelSyncCapacityByStampSheetRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["stampSheet"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.StampSheet = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.StampSheet = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.StampSheet = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.StampSheet)
+				}
+			}
+		}
+		if v, ok := d["keyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.KeyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.KeyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.KeyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.KeyId)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewAddLevelSyncCapacityByStampSheetRequestFromJson(data string) (AddLevelSyncCapacityByStampSheetRequest, error) {
+	req := AddLevelSyncCapacityByStampSheetRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return AddLevelSyncCapacityByStampSheetRequest{}, err
+	}
+	return req, nil
+}
+
+func NewAddLevelSyncCapacityByStampSheetRequestFromDict(data map[string]interface{}) AddLevelSyncCapacityByStampSheetRequest {
+	return AddLevelSyncCapacityByStampSheetRequest{
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		KeyId: func() *string {
+			v, ok := data["keyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["keyId"])
+		}(),
+	}
+}
+
+func (p AddLevelSyncCapacityByStampSheetRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"stampSheet": p.StampSheet,
+		"keyId":      p.KeyId,
+	}
+}
+
+func (p AddLevelSyncCapacityByStampSheetRequest) Pointer() *AddLevelSyncCapacityByStampSheetRequest {
+	return &p
+}
+
+type SubLevelSyncCapacityByStampTaskRequest struct {
+	ContextStack *string `json:"contextStack"`
+	StampTask    *string `json:"stampTask"`
+	KeyId        *string `json:"keyId"`
+	DryRun       *bool   `json:"dryRun"`
+}
+
+func (p *SubLevelSyncCapacityByStampTaskRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = SubLevelSyncCapacityByStampTaskRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = SubLevelSyncCapacityByStampTaskRequest{}
+	} else {
+		*p = SubLevelSyncCapacityByStampTaskRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["stampTask"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.StampTask = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.StampTask = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.StampTask = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.StampTask = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.StampTask = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.StampTask)
+				}
+			}
+		}
+		if v, ok := d["keyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.KeyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.KeyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.KeyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.KeyId)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewSubLevelSyncCapacityByStampTaskRequestFromJson(data string) (SubLevelSyncCapacityByStampTaskRequest, error) {
+	req := SubLevelSyncCapacityByStampTaskRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return SubLevelSyncCapacityByStampTaskRequest{}, err
+	}
+	return req, nil
+}
+
+func NewSubLevelSyncCapacityByStampTaskRequestFromDict(data map[string]interface{}) SubLevelSyncCapacityByStampTaskRequest {
+	return SubLevelSyncCapacityByStampTaskRequest{
+		StampTask: func() *string {
+			v, ok := data["stampTask"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampTask"])
+		}(),
+		KeyId: func() *string {
+			v, ok := data["keyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["keyId"])
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityByStampTaskRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"stampTask": p.StampTask,
+		"keyId":     p.KeyId,
+	}
+}
+
+func (p SubLevelSyncCapacityByStampTaskRequest) Pointer() *SubLevelSyncCapacityByStampTaskRequest {
+	return &p
+}
+
+type SetLevelSyncCapacityByStampSheetRequest struct {
+	ContextStack *string `json:"contextStack"`
+	StampSheet   *string `json:"stampSheet"`
+	KeyId        *string `json:"keyId"`
+	DryRun       *bool   `json:"dryRun"`
+}
+
+func (p *SetLevelSyncCapacityByStampSheetRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = SetLevelSyncCapacityByStampSheetRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = SetLevelSyncCapacityByStampSheetRequest{}
+	} else {
+		*p = SetLevelSyncCapacityByStampSheetRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["stampSheet"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.StampSheet = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.StampSheet = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.StampSheet = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.StampSheet)
+				}
+			}
+		}
+		if v, ok := d["keyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.KeyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.KeyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.KeyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.KeyId)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewSetLevelSyncCapacityByStampSheetRequestFromJson(data string) (SetLevelSyncCapacityByStampSheetRequest, error) {
+	req := SetLevelSyncCapacityByStampSheetRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return SetLevelSyncCapacityByStampSheetRequest{}, err
+	}
+	return req, nil
+}
+
+func NewSetLevelSyncCapacityByStampSheetRequestFromDict(data map[string]interface{}) SetLevelSyncCapacityByStampSheetRequest {
+	return SetLevelSyncCapacityByStampSheetRequest{
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		KeyId: func() *string {
+			v, ok := data["keyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["keyId"])
+		}(),
+	}
+}
+
+func (p SetLevelSyncCapacityByStampSheetRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"stampSheet": p.StampSheet,
+		"keyId":      p.KeyId,
+	}
+}
+
+func (p SetLevelSyncCapacityByStampSheetRequest) Pointer() *SetLevelSyncCapacityByStampSheetRequest {
 	return &p
 }

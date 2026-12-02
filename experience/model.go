@@ -424,6 +424,7 @@ type ExperienceModelMaster struct {
 	DefaultRankCap     *int64              `json:"defaultRankCap"`
 	MaxRankCap         *int64              `json:"maxRankCap"`
 	RankThresholdName  *string             `json:"rankThresholdName"`
+	LevelSync          *LevelSyncSetting   `json:"levelSync"`
 	AcquireActionRates []AcquireActionRate `json:"acquireActionRates"`
 	CreatedAt          *int64              `json:"createdAt"`
 	UpdatedAt          *int64              `json:"updatedAt"`
@@ -576,6 +577,9 @@ func (p *ExperienceModelMaster) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["levelSync"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.LevelSync)
+		}
 		if v, ok := d["acquireActionRates"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireActionRates)
 		}
@@ -656,6 +660,13 @@ func NewExperienceModelMasterFromDict(data map[string]interface{}) ExperienceMod
 			}
 			return core.CastString(data["rankThresholdName"])
 		}(),
+		LevelSync: func() *LevelSyncSetting {
+			v, ok := data["levelSync"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncSettingFromDict(core.CastMap(data["levelSync"])).Pointer()
+		}(),
 		AcquireActionRates: func() []AcquireActionRate {
 			if data["acquireActionRates"] == nil {
 				return nil
@@ -712,6 +723,14 @@ func (p ExperienceModelMaster) ToDict() map[string]interface{} {
 	if p.RankThresholdName != nil {
 		m["rankThresholdName"] = p.RankThresholdName
 	}
+	if p.LevelSync != nil {
+		m["levelSync"] = func() map[string]interface{} {
+			if p.LevelSync == nil {
+				return nil
+			}
+			return p.LevelSync.ToDict()
+		}()
+	}
 	if p.AcquireActionRates != nil {
 		m["acquireActionRates"] = CastAcquireActionRatesFromDict(
 			p.AcquireActionRates,
@@ -757,6 +776,7 @@ type ExperienceModel struct {
 	DefaultRankCap     *int64              `json:"defaultRankCap"`
 	MaxRankCap         *int64              `json:"maxRankCap"`
 	RankThreshold      *Threshold          `json:"rankThreshold"`
+	LevelSync          *LevelSyncSetting   `json:"levelSync"`
 	AcquireActionRates []AcquireActionRate `json:"acquireActionRates"`
 }
 
@@ -863,6 +883,9 @@ func (p *ExperienceModel) UnmarshalJSON(data []byte) error {
 		if v, ok := d["rankThreshold"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.RankThreshold)
 		}
+		if v, ok := d["levelSync"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.LevelSync)
+		}
 		if v, ok := d["acquireActionRates"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireActionRates)
 		}
@@ -927,6 +950,13 @@ func NewExperienceModelFromDict(data map[string]interface{}) ExperienceModel {
 			}
 			return NewThresholdFromDict(core.CastMap(data["rankThreshold"])).Pointer()
 		}(),
+		LevelSync: func() *LevelSyncSetting {
+			v, ok := data["levelSync"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncSettingFromDict(core.CastMap(data["levelSync"])).Pointer()
+		}(),
 		AcquireActionRates: func() []AcquireActionRate {
 			if data["acquireActionRates"] == nil {
 				return nil
@@ -962,6 +992,14 @@ func (p ExperienceModel) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.RankThreshold.ToDict()
+		}()
+	}
+	if p.LevelSync != nil {
+		m["levelSync"] = func() map[string]interface{} {
+			if p.LevelSync == nil {
+				return nil
+			}
+			return p.LevelSync.ToDict()
 		}()
 	}
 	if p.AcquireActionRates != nil {
@@ -1554,6 +1592,147 @@ func CastAcquireActionRatesFromDict(data []AcquireActionRate) []interface{} {
 	return v
 }
 
+type LevelSyncSetting struct {
+	SourceCount     *int32  `json:"sourceCount"`
+	InitialCapacity *int32  `json:"initialCapacity"`
+	MaxCapacity     *int32  `json:"maxCapacity"`
+	ExceedRankCap   *string `json:"exceedRankCap"`
+}
+
+func (p *LevelSyncSetting) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = LevelSyncSetting{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = LevelSyncSetting{}
+	} else {
+		*p = LevelSyncSetting{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["sourceCount"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.SourceCount)
+		}
+		if v, ok := d["initialCapacity"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.InitialCapacity)
+		}
+		if v, ok := d["maxCapacity"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.MaxCapacity)
+		}
+		if v, ok := d["exceedRankCap"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExceedRankCap = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExceedRankCap = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExceedRankCap = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExceedRankCap = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExceedRankCap = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExceedRankCap)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewLevelSyncSettingFromJson(data string) LevelSyncSetting {
+	req := LevelSyncSetting{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewLevelSyncSettingFromDict(data map[string]interface{}) LevelSyncSetting {
+	return LevelSyncSetting{
+		SourceCount: func() *int32 {
+			v, ok := data["sourceCount"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["sourceCount"])
+		}(),
+		InitialCapacity: func() *int32 {
+			v, ok := data["initialCapacity"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["initialCapacity"])
+		}(),
+		MaxCapacity: func() *int32 {
+			v, ok := data["maxCapacity"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["maxCapacity"])
+		}(),
+		ExceedRankCap: func() *string {
+			v, ok := data["exceedRankCap"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["exceedRankCap"])
+		}(),
+	}
+}
+
+func (p LevelSyncSetting) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.SourceCount != nil {
+		m["sourceCount"] = p.SourceCount
+	}
+	if p.InitialCapacity != nil {
+		m["initialCapacity"] = p.InitialCapacity
+	}
+	if p.MaxCapacity != nil {
+		m["maxCapacity"] = p.MaxCapacity
+	}
+	if p.ExceedRankCap != nil {
+		m["exceedRankCap"] = p.ExceedRankCap
+	}
+	return m
+}
+
+func (p LevelSyncSetting) Pointer() *LevelSyncSetting {
+	return &p
+}
+
+func CastLevelSyncSettings(data []interface{}) []LevelSyncSetting {
+	v := make([]LevelSyncSetting, 0)
+	for _, d := range data {
+		v = append(v, NewLevelSyncSettingFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastLevelSyncSettingsFromDict(data []LevelSyncSetting) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
 type CurrentExperienceMaster struct {
 	NamespaceId *string `json:"namespaceId"`
 	Settings    *string `json:"settings"`
@@ -1695,6 +1874,7 @@ type Status struct {
 	ExperienceValue           *int64  `json:"experienceValue"`
 	RankValue                 *int64  `json:"rankValue"`
 	RankCapValue              *int64  `json:"rankCapValue"`
+	EffectiveRankValue        *int64  `json:"effectiveRankValue"`
 	NextRankUpExperienceValue *int64  `json:"nextRankUpExperienceValue"`
 	CreatedAt                 *int64  `json:"createdAt"`
 	UpdatedAt                 *int64  `json:"updatedAt"`
@@ -1824,6 +2004,9 @@ func (p *Status) UnmarshalJSON(data []byte) error {
 		if v, ok := d["rankCapValue"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.RankCapValue)
 		}
+		if v, ok := d["effectiveRankValue"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EffectiveRankValue)
+		}
 		if v, ok := d["nextRankUpExperienceValue"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.NextRankUpExperienceValue)
 		}
@@ -1897,6 +2080,13 @@ func NewStatusFromDict(data map[string]interface{}) Status {
 			}
 			return core.CastInt64(data["rankCapValue"])
 		}(),
+		EffectiveRankValue: func() *int64 {
+			v, ok := data["effectiveRankValue"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["effectiveRankValue"])
+		}(),
 		NextRankUpExperienceValue: func() *int64 {
 			v, ok := data["nextRankUpExperienceValue"]
 			if !ok || v == nil {
@@ -1951,6 +2141,9 @@ func (p Status) ToDict() map[string]interface{} {
 	if p.RankCapValue != nil {
 		m["rankCapValue"] = p.RankCapValue
 	}
+	if p.EffectiveRankValue != nil {
+		m["effectiveRankValue"] = p.EffectiveRankValue
+	}
 	if p.NextRankUpExperienceValue != nil {
 		m["nextRankUpExperienceValue"] = p.NextRankUpExperienceValue
 	}
@@ -1979,6 +2172,282 @@ func CastStatuses(data []interface{}) []Status {
 }
 
 func CastStatusesFromDict(data []Status) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type LevelSync struct {
+	LevelSyncId    *string   `json:"levelSyncId"`
+	ExperienceName *string   `json:"experienceName"`
+	UserId         *string   `json:"userId"`
+	PropertyIds    []*string `json:"propertyIds"`
+	Capacity       *int32    `json:"capacity"`
+	SyncRankValue  *int64    `json:"syncRankValue"`
+	CreatedAt      *int64    `json:"createdAt"`
+	UpdatedAt      *int64    `json:"updatedAt"`
+	Revision       *int64    `json:"revision"`
+}
+
+func (p *LevelSync) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = LevelSync{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = LevelSync{}
+	} else {
+		*p = LevelSync{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["levelSyncId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.LevelSyncId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.LevelSyncId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.LevelSyncId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.LevelSyncId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.LevelSyncId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.LevelSyncId)
+				}
+			}
+		}
+		if v, ok := d["experienceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ExperienceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ExperienceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ExperienceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ExperienceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ExperienceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["propertyIds"]; ok && v != nil {
+			var v2 []interface{}
+			if err := json.Unmarshal(*v, &v2); err == nil {
+				l := make([]*string, len(v2))
+				for i, v3 := range v2 {
+					switch v4 := v3.(type) {
+					case string:
+						l[i] = &v4
+					case float64:
+						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
+						l[i] = &strValue
+					case int:
+						strValue := strconv.Itoa(v4)
+						l[i] = &strValue
+					case int32:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					case int64:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					default:
+					}
+				}
+				p.PropertyIds = l
+			}
+		}
+		if v, ok := d["capacity"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Capacity)
+		}
+		if v, ok := d["syncRankValue"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.SyncRankValue)
+		}
+		if v, ok := d["createdAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CreatedAt)
+		}
+		if v, ok := d["updatedAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.UpdatedAt)
+		}
+		if v, ok := d["revision"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Revision)
+		}
+	}
+	return nil
+}
+
+func NewLevelSyncFromJson(data string) LevelSync {
+	req := LevelSync{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewLevelSyncFromDict(data map[string]interface{}) LevelSync {
+	return LevelSync{
+		LevelSyncId: func() *string {
+			v, ok := data["levelSyncId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["levelSyncId"])
+		}(),
+		ExperienceName: func() *string {
+			v, ok := data["experienceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["experienceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		PropertyIds: func() []*string {
+			v, ok := data["propertyIds"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastStrings(core.CastArray(v))
+		}(),
+		Capacity: func() *int32 {
+			v, ok := data["capacity"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["capacity"])
+		}(),
+		SyncRankValue: func() *int64 {
+			v, ok := data["syncRankValue"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["syncRankValue"])
+		}(),
+		CreatedAt: func() *int64 {
+			v, ok := data["createdAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["createdAt"])
+		}(),
+		UpdatedAt: func() *int64 {
+			v, ok := data["updatedAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["updatedAt"])
+		}(),
+		Revision: func() *int64 {
+			v, ok := data["revision"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["revision"])
+		}(),
+	}
+}
+
+func (p LevelSync) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.LevelSyncId != nil {
+		m["levelSyncId"] = p.LevelSyncId
+	}
+	if p.ExperienceName != nil {
+		m["experienceName"] = p.ExperienceName
+	}
+	if p.UserId != nil {
+		m["userId"] = p.UserId
+	}
+	if p.PropertyIds != nil {
+		m["propertyIds"] = core.CastStringsFromDict(
+			p.PropertyIds,
+		)
+	}
+	if p.Capacity != nil {
+		m["capacity"] = p.Capacity
+	}
+	if p.SyncRankValue != nil {
+		m["syncRankValue"] = p.SyncRankValue
+	}
+	if p.CreatedAt != nil {
+		m["createdAt"] = p.CreatedAt
+	}
+	if p.UpdatedAt != nil {
+		m["updatedAt"] = p.UpdatedAt
+	}
+	if p.Revision != nil {
+		m["revision"] = p.Revision
+	}
+	return m
+}
+
+func (p LevelSync) Pointer() *LevelSync {
+	return &p
+}
+
+func CastLevelSyncs(data []interface{}) []LevelSync {
+	v := make([]LevelSync, 0)
+	for _, d := range data {
+		v = append(v, NewLevelSyncFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastLevelSyncsFromDict(data []LevelSync) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())

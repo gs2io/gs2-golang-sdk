@@ -1521,6 +1521,9 @@ func (p Gs2ExperienceWebSocketClient) CreateExperienceModelMasterAsync(
 	if request.RankThresholdName != nil && *request.RankThresholdName != "" {
 		bodies["rankThresholdName"] = *request.RankThresholdName
 	}
+	if request.LevelSync != nil {
+		bodies["levelSync"] = request.LevelSync.ToDict()
+	}
 	if request.AcquireActionRates != nil {
 		var _acquireActionRates []interface{}
 		for _, item := range request.AcquireActionRates {
@@ -1727,6 +1730,9 @@ func (p Gs2ExperienceWebSocketClient) UpdateExperienceModelMasterAsync(
 	}
 	if request.RankThresholdName != nil && *request.RankThresholdName != "" {
 		bodies["rankThresholdName"] = *request.RankThresholdName
+	}
+	if request.LevelSync != nil {
+		bodies["levelSync"] = request.LevelSync.ToDict()
 	}
 	if request.AcquireActionRates != nil {
 		var _acquireActionRates []interface{}
@@ -4616,6 +4622,9 @@ func (p Gs2ExperienceWebSocketClient) VerifyRankAsync(
 	if request.MultiplyValueSpecifyingQuantity != nil {
 		bodies["multiplyValueSpecifyingQuantity"] = *request.MultiplyValueSpecifyingQuantity
 	}
+	if request.UseEffectiveRank != nil {
+		bodies["useEffectiveRank"] = *request.UseEffectiveRank
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -4727,6 +4736,9 @@ func (p Gs2ExperienceWebSocketClient) VerifyRankByUserIdAsync(
 	}
 	if request.MultiplyValueSpecifyingQuantity != nil {
 		bodies["multiplyValueSpecifyingQuantity"] = *request.MultiplyValueSpecifyingQuantity
+	}
+	if request.UseEffectiveRank != nil {
+		bodies["useEffectiveRank"] = *request.UseEffectiveRank
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
@@ -5614,6 +5626,9 @@ func (p Gs2ExperienceWebSocketClient) MultiplyAcquireActionsByUserIdAsync(
 	if request.BaseRate != nil {
 		bodies["baseRate"] = *request.BaseRate
 	}
+	if request.UseEffectiveRank != nil {
+		bodies["useEffectiveRank"] = *request.UseEffectiveRank
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -5918,6 +5933,1199 @@ func (p Gs2ExperienceWebSocketClient) VerifyRankCapByStampTask(
 ) (*VerifyRankCapByStampTaskResult, error) {
 	callback := make(chan VerifyRankCapByStampTaskAsyncResult, 1)
 	go p.VerifyRankCapByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) getLevelSyncAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- GetLevelSyncAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetLevelSyncAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetLevelSyncResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetLevelSyncAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- GetLevelSyncAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) GetLevelSyncAsync(
+	request *GetLevelSyncRequest,
+	callback chan<- GetLevelSyncAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "getLevelSync",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.getLevelSyncAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) GetLevelSync(
+	request *GetLevelSyncRequest,
+) (*GetLevelSyncResult, error) {
+	callback := make(chan GetLevelSyncAsyncResult, 1)
+	go p.GetLevelSyncAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) getLevelSyncByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- GetLevelSyncByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetLevelSyncByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetLevelSyncByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetLevelSyncByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- GetLevelSyncByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) GetLevelSyncByUserIdAsync(
+	request *GetLevelSyncByUserIdRequest,
+	callback chan<- GetLevelSyncByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "getLevelSyncByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.getLevelSyncByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) GetLevelSyncByUserId(
+	request *GetLevelSyncByUserIdRequest,
+) (*GetLevelSyncByUserIdResult, error) {
+	callback := make(chan GetLevelSyncByUserIdAsyncResult, 1)
+	go p.GetLevelSyncByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) setLevelSyncAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SetLevelSyncAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetLevelSyncAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetLevelSyncResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetLevelSyncAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- SetLevelSyncAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) SetLevelSyncAsync(
+	request *SetLevelSyncRequest,
+	callback chan<- SetLevelSyncAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "setLevelSync",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.PropertyIds != nil {
+		var _propertyIds []interface{}
+		for _, item := range request.PropertyIds {
+			_propertyIds = append(_propertyIds, item)
+		}
+		bodies["propertyIds"] = _propertyIds
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.setLevelSyncAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) SetLevelSync(
+	request *SetLevelSyncRequest,
+) (*SetLevelSyncResult, error) {
+	callback := make(chan SetLevelSyncAsyncResult, 1)
+	go p.SetLevelSyncAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) setLevelSyncByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SetLevelSyncByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetLevelSyncByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetLevelSyncByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetLevelSyncByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- SetLevelSyncByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) SetLevelSyncByUserIdAsync(
+	request *SetLevelSyncByUserIdRequest,
+	callback chan<- SetLevelSyncByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "setLevelSyncByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.PropertyIds != nil {
+		var _propertyIds []interface{}
+		for _, item := range request.PropertyIds {
+			_propertyIds = append(_propertyIds, item)
+		}
+		bodies["propertyIds"] = _propertyIds
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.setLevelSyncByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) SetLevelSyncByUserId(
+	request *SetLevelSyncByUserIdRequest,
+) (*SetLevelSyncByUserIdResult, error) {
+	callback := make(chan SetLevelSyncByUserIdAsyncResult, 1)
+	go p.SetLevelSyncByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) setLevelSyncCapacityByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SetLevelSyncCapacityByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetLevelSyncCapacityByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetLevelSyncCapacityByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetLevelSyncCapacityByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- SetLevelSyncCapacityByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) SetLevelSyncCapacityByUserIdAsync(
+	request *SetLevelSyncCapacityByUserIdRequest,
+	callback chan<- SetLevelSyncCapacityByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "setLevelSyncCapacityByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.Capacity != nil {
+		bodies["capacity"] = *request.Capacity
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.setLevelSyncCapacityByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) SetLevelSyncCapacityByUserId(
+	request *SetLevelSyncCapacityByUserIdRequest,
+) (*SetLevelSyncCapacityByUserIdResult, error) {
+	callback := make(chan SetLevelSyncCapacityByUserIdAsyncResult, 1)
+	go p.SetLevelSyncCapacityByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) addLevelSyncCapacityByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- AddLevelSyncCapacityByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AddLevelSyncCapacityByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AddLevelSyncCapacityByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AddLevelSyncCapacityByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- AddLevelSyncCapacityByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) AddLevelSyncCapacityByUserIdAsync(
+	request *AddLevelSyncCapacityByUserIdRequest,
+	callback chan<- AddLevelSyncCapacityByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "addLevelSyncCapacityByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.Capacity != nil {
+		bodies["capacity"] = *request.Capacity
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.addLevelSyncCapacityByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) AddLevelSyncCapacityByUserId(
+	request *AddLevelSyncCapacityByUserIdRequest,
+) (*AddLevelSyncCapacityByUserIdResult, error) {
+	callback := make(chan AddLevelSyncCapacityByUserIdAsyncResult, 1)
+	go p.AddLevelSyncCapacityByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) subLevelSyncCapacityAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SubLevelSyncCapacityAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SubLevelSyncCapacityAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SubLevelSyncCapacityResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SubLevelSyncCapacityAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- SubLevelSyncCapacityAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) SubLevelSyncCapacityAsync(
+	request *SubLevelSyncCapacityRequest,
+	callback chan<- SubLevelSyncCapacityAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "subLevelSyncCapacity",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.Capacity != nil {
+		bodies["capacity"] = *request.Capacity
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.subLevelSyncCapacityAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) SubLevelSyncCapacity(
+	request *SubLevelSyncCapacityRequest,
+) (*SubLevelSyncCapacityResult, error) {
+	callback := make(chan SubLevelSyncCapacityAsyncResult, 1)
+	go p.SubLevelSyncCapacityAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) subLevelSyncCapacityByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SubLevelSyncCapacityByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SubLevelSyncCapacityByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SubLevelSyncCapacityByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SubLevelSyncCapacityByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- SubLevelSyncCapacityByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) SubLevelSyncCapacityByUserIdAsync(
+	request *SubLevelSyncCapacityByUserIdRequest,
+	callback chan<- SubLevelSyncCapacityByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "subLevelSyncCapacityByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.Capacity != nil {
+		bodies["capacity"] = *request.Capacity
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.subLevelSyncCapacityByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) SubLevelSyncCapacityByUserId(
+	request *SubLevelSyncCapacityByUserIdRequest,
+) (*SubLevelSyncCapacityByUserIdResult, error) {
+	callback := make(chan SubLevelSyncCapacityByUserIdAsyncResult, 1)
+	go p.SubLevelSyncCapacityByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) deleteLevelSyncByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DeleteLevelSyncByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteLevelSyncByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteLevelSyncByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteLevelSyncByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DeleteLevelSyncByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) DeleteLevelSyncByUserIdAsync(
+	request *DeleteLevelSyncByUserIdRequest,
+	callback chan<- DeleteLevelSyncByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "deleteLevelSyncByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		bodies["experienceName"] = *request.ExperienceName
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.deleteLevelSyncByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) DeleteLevelSyncByUserId(
+	request *DeleteLevelSyncByUserIdRequest,
+) (*DeleteLevelSyncByUserIdResult, error) {
+	callback := make(chan DeleteLevelSyncByUserIdAsyncResult, 1)
+	go p.DeleteLevelSyncByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) addLevelSyncCapacityByStampSheetAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- AddLevelSyncCapacityByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AddLevelSyncCapacityByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AddLevelSyncCapacityByStampSheetResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AddLevelSyncCapacityByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- AddLevelSyncCapacityByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) AddLevelSyncCapacityByStampSheetAsync(
+	request *AddLevelSyncCapacityByStampSheetRequest,
+	callback chan<- AddLevelSyncCapacityByStampSheetAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "addLevelSyncCapacityByStampSheet",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.addLevelSyncCapacityByStampSheetAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) AddLevelSyncCapacityByStampSheet(
+	request *AddLevelSyncCapacityByStampSheetRequest,
+) (*AddLevelSyncCapacityByStampSheetResult, error) {
+	callback := make(chan AddLevelSyncCapacityByStampSheetAsyncResult, 1)
+	go p.AddLevelSyncCapacityByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) subLevelSyncCapacityByStampTaskAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SubLevelSyncCapacityByStampTaskAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SubLevelSyncCapacityByStampTaskAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SubLevelSyncCapacityByStampTaskResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SubLevelSyncCapacityByStampTaskAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- SubLevelSyncCapacityByStampTaskAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) SubLevelSyncCapacityByStampTaskAsync(
+	request *SubLevelSyncCapacityByStampTaskRequest,
+	callback chan<- SubLevelSyncCapacityByStampTaskAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "subLevelSyncCapacityByStampTask",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampTask != nil && *request.StampTask != "" {
+		bodies["stampTask"] = *request.StampTask
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.subLevelSyncCapacityByStampTaskAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) SubLevelSyncCapacityByStampTask(
+	request *SubLevelSyncCapacityByStampTaskRequest,
+) (*SubLevelSyncCapacityByStampTaskResult, error) {
+	callback := make(chan SubLevelSyncCapacityByStampTaskAsyncResult, 1)
+	go p.SubLevelSyncCapacityByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExperienceWebSocketClient) setLevelSyncCapacityByStampSheetAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- SetLevelSyncCapacityByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetLevelSyncCapacityByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetLevelSyncCapacityByStampSheetResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetLevelSyncCapacityByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- SetLevelSyncCapacityByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) SetLevelSyncCapacityByStampSheetAsync(
+	request *SetLevelSyncCapacityByStampSheetRequest,
+	callback chan<- SetLevelSyncCapacityByStampSheetAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "levelSync",
+			"function":    "setLevelSyncCapacityByStampSheet",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.setLevelSyncCapacityByStampSheetAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) SetLevelSyncCapacityByStampSheet(
+	request *SetLevelSyncCapacityByStampSheetRequest,
+) (*SetLevelSyncCapacityByStampSheetResult, error) {
+	callback := make(chan SetLevelSyncCapacityByStampSheetAsyncResult, 1)
+	go p.SetLevelSyncCapacityByStampSheetAsync(
 		request,
 		callback,
 	)

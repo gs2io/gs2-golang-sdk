@@ -3576,3 +3576,866 @@ func (p VerifyRankCapByStampTaskResult) ToDict() map[string]interface{} {
 func (p VerifyRankCapByStampTaskResult) Pointer() *VerifyRankCapByStampTaskResult {
 	return &p
 }
+
+type GetLevelSyncResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type GetLevelSyncAsyncResult struct {
+	result *GetLevelSyncResult
+	err    error
+}
+
+func NewGetLevelSyncResultFromJson(data string) GetLevelSyncResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetLevelSyncResultFromDict(dict)
+}
+
+func NewGetLevelSyncResultFromDict(data map[string]interface{}) GetLevelSyncResult {
+	return GetLevelSyncResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetLevelSyncResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetLevelSyncResult) Pointer() *GetLevelSyncResult {
+	return &p
+}
+
+type GetLevelSyncByUserIdResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type GetLevelSyncByUserIdAsyncResult struct {
+	result *GetLevelSyncByUserIdResult
+	err    error
+}
+
+func NewGetLevelSyncByUserIdResultFromJson(data string) GetLevelSyncByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetLevelSyncByUserIdResultFromDict(dict)
+}
+
+func NewGetLevelSyncByUserIdResultFromDict(data map[string]interface{}) GetLevelSyncByUserIdResult {
+	return GetLevelSyncByUserIdResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetLevelSyncByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetLevelSyncByUserIdResult) Pointer() *GetLevelSyncByUserIdResult {
+	return &p
+}
+
+type SetLevelSyncResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type SetLevelSyncAsyncResult struct {
+	result *SetLevelSyncResult
+	err    error
+}
+
+func NewSetLevelSyncResultFromJson(data string) SetLevelSyncResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSetLevelSyncResultFromDict(dict)
+}
+
+func NewSetLevelSyncResultFromDict(data map[string]interface{}) SetLevelSyncResult {
+	return SetLevelSyncResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SetLevelSyncResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SetLevelSyncResult) Pointer() *SetLevelSyncResult {
+	return &p
+}
+
+type SetLevelSyncByUserIdResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type SetLevelSyncByUserIdAsyncResult struct {
+	result *SetLevelSyncByUserIdResult
+	err    error
+}
+
+func NewSetLevelSyncByUserIdResultFromJson(data string) SetLevelSyncByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSetLevelSyncByUserIdResultFromDict(dict)
+}
+
+func NewSetLevelSyncByUserIdResultFromDict(data map[string]interface{}) SetLevelSyncByUserIdResult {
+	return SetLevelSyncByUserIdResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SetLevelSyncByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SetLevelSyncByUserIdResult) Pointer() *SetLevelSyncByUserIdResult {
+	return &p
+}
+
+type SetLevelSyncCapacityByUserIdResult struct {
+	Item            *LevelSync           `json:"item"`
+	Old             *LevelSync           `json:"old"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type SetLevelSyncCapacityByUserIdAsyncResult struct {
+	result *SetLevelSyncCapacityByUserIdResult
+	err    error
+}
+
+func NewSetLevelSyncCapacityByUserIdResultFromJson(data string) SetLevelSyncCapacityByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSetLevelSyncCapacityByUserIdResultFromDict(dict)
+}
+
+func NewSetLevelSyncCapacityByUserIdResultFromDict(data map[string]interface{}) SetLevelSyncCapacityByUserIdResult {
+	return SetLevelSyncCapacityByUserIdResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Old: func() *LevelSync {
+			v, ok := data["old"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["old"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SetLevelSyncCapacityByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"old": func() map[string]interface{} {
+			if p.Old == nil {
+				return nil
+			}
+			return p.Old.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SetLevelSyncCapacityByUserIdResult) Pointer() *SetLevelSyncCapacityByUserIdResult {
+	return &p
+}
+
+type AddLevelSyncCapacityByUserIdResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type AddLevelSyncCapacityByUserIdAsyncResult struct {
+	result *AddLevelSyncCapacityByUserIdResult
+	err    error
+}
+
+func NewAddLevelSyncCapacityByUserIdResultFromJson(data string) AddLevelSyncCapacityByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewAddLevelSyncCapacityByUserIdResultFromDict(dict)
+}
+
+func NewAddLevelSyncCapacityByUserIdResultFromDict(data map[string]interface{}) AddLevelSyncCapacityByUserIdResult {
+	return AddLevelSyncCapacityByUserIdResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p AddLevelSyncCapacityByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p AddLevelSyncCapacityByUserIdResult) Pointer() *AddLevelSyncCapacityByUserIdResult {
+	return &p
+}
+
+type SubLevelSyncCapacityResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type SubLevelSyncCapacityAsyncResult struct {
+	result *SubLevelSyncCapacityResult
+	err    error
+}
+
+func NewSubLevelSyncCapacityResultFromJson(data string) SubLevelSyncCapacityResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSubLevelSyncCapacityResultFromDict(dict)
+}
+
+func NewSubLevelSyncCapacityResultFromDict(data map[string]interface{}) SubLevelSyncCapacityResult {
+	return SubLevelSyncCapacityResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityResult) Pointer() *SubLevelSyncCapacityResult {
+	return &p
+}
+
+type SubLevelSyncCapacityByUserIdResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type SubLevelSyncCapacityByUserIdAsyncResult struct {
+	result *SubLevelSyncCapacityByUserIdResult
+	err    error
+}
+
+func NewSubLevelSyncCapacityByUserIdResultFromJson(data string) SubLevelSyncCapacityByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSubLevelSyncCapacityByUserIdResultFromDict(dict)
+}
+
+func NewSubLevelSyncCapacityByUserIdResultFromDict(data map[string]interface{}) SubLevelSyncCapacityByUserIdResult {
+	return SubLevelSyncCapacityByUserIdResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityByUserIdResult) Pointer() *SubLevelSyncCapacityByUserIdResult {
+	return &p
+}
+
+type DeleteLevelSyncByUserIdResult struct {
+	Item     *LevelSync           `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type DeleteLevelSyncByUserIdAsyncResult struct {
+	result *DeleteLevelSyncByUserIdResult
+	err    error
+}
+
+func NewDeleteLevelSyncByUserIdResultFromJson(data string) DeleteLevelSyncByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDeleteLevelSyncByUserIdResultFromDict(dict)
+}
+
+func NewDeleteLevelSyncByUserIdResultFromDict(data map[string]interface{}) DeleteLevelSyncByUserIdResult {
+	return DeleteLevelSyncByUserIdResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DeleteLevelSyncByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DeleteLevelSyncByUserIdResult) Pointer() *DeleteLevelSyncByUserIdResult {
+	return &p
+}
+
+type AddLevelSyncCapacityByStampSheetResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type AddLevelSyncCapacityByStampSheetAsyncResult struct {
+	result *AddLevelSyncCapacityByStampSheetResult
+	err    error
+}
+
+func NewAddLevelSyncCapacityByStampSheetResultFromJson(data string) AddLevelSyncCapacityByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewAddLevelSyncCapacityByStampSheetResultFromDict(dict)
+}
+
+func NewAddLevelSyncCapacityByStampSheetResultFromDict(data map[string]interface{}) AddLevelSyncCapacityByStampSheetResult {
+	return AddLevelSyncCapacityByStampSheetResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p AddLevelSyncCapacityByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p AddLevelSyncCapacityByStampSheetResult) Pointer() *AddLevelSyncCapacityByStampSheetResult {
+	return &p
+}
+
+type SubLevelSyncCapacityByStampTaskResult struct {
+	Item            *LevelSync           `json:"item"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type SubLevelSyncCapacityByStampTaskAsyncResult struct {
+	result *SubLevelSyncCapacityByStampTaskResult
+	err    error
+}
+
+func NewSubLevelSyncCapacityByStampTaskResultFromJson(data string) SubLevelSyncCapacityByStampTaskResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSubLevelSyncCapacityByStampTaskResultFromDict(dict)
+}
+
+func NewSubLevelSyncCapacityByStampTaskResultFromDict(data map[string]interface{}) SubLevelSyncCapacityByStampTaskResult {
+	return SubLevelSyncCapacityByStampTaskResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityByStampTaskResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"newContextStack": p.NewContextStack,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SubLevelSyncCapacityByStampTaskResult) Pointer() *SubLevelSyncCapacityByStampTaskResult {
+	return &p
+}
+
+type SetLevelSyncCapacityByStampSheetResult struct {
+	Item            *LevelSync           `json:"item"`
+	Old             *LevelSync           `json:"old"`
+	ExperienceModel *ExperienceModel     `json:"experienceModel"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type SetLevelSyncCapacityByStampSheetAsyncResult struct {
+	result *SetLevelSyncCapacityByStampSheetResult
+	err    error
+}
+
+func NewSetLevelSyncCapacityByStampSheetResultFromJson(data string) SetLevelSyncCapacityByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewSetLevelSyncCapacityByStampSheetResultFromDict(dict)
+}
+
+func NewSetLevelSyncCapacityByStampSheetResultFromDict(data map[string]interface{}) SetLevelSyncCapacityByStampSheetResult {
+	return SetLevelSyncCapacityByStampSheetResult{
+		Item: func() *LevelSync {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Old: func() *LevelSync {
+			v, ok := data["old"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLevelSyncFromDict(core.CastMap(data["old"])).Pointer()
+		}(),
+		ExperienceModel: func() *ExperienceModel {
+			v, ok := data["experienceModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p SetLevelSyncCapacityByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"old": func() map[string]interface{} {
+			if p.Old == nil {
+				return nil
+			}
+			return p.Old.ToDict()
+		}(),
+		"experienceModel": func() map[string]interface{} {
+			if p.ExperienceModel == nil {
+				return nil
+			}
+			return p.ExperienceModel.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p SetLevelSyncCapacityByStampSheetResult) Pointer() *SetLevelSyncCapacityByStampSheetResult {
+	return &p
+}

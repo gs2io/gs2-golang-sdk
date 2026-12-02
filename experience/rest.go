@@ -1563,6 +1563,9 @@ func (p Gs2ExperienceRestClient) CreateExperienceModelMasterAsync(
 	if request.RankThresholdName != nil && *request.RankThresholdName != "" {
 		bodies["rankThresholdName"] = *request.RankThresholdName
 	}
+	if request.LevelSync != nil {
+		bodies["levelSync"] = request.LevelSync.ToDict()
+	}
 	if request.AcquireActionRates != nil {
 		var _acquireActionRates []interface{}
 		for _, item := range request.AcquireActionRates {
@@ -1779,6 +1782,9 @@ func (p Gs2ExperienceRestClient) UpdateExperienceModelMasterAsync(
 	}
 	if request.RankThresholdName != nil && *request.RankThresholdName != "" {
 		bodies["rankThresholdName"] = *request.RankThresholdName
+	}
+	if request.LevelSync != nil {
+		bodies["levelSync"] = request.LevelSync.ToDict()
 	}
 	if request.AcquireActionRates != nil {
 		var _acquireActionRates []interface{}
@@ -4854,6 +4860,9 @@ func (p Gs2ExperienceRestClient) VerifyRankAsync(
 	if request.MultiplyValueSpecifyingQuantity != nil {
 		bodies["multiplyValueSpecifyingQuantity"] = *request.MultiplyValueSpecifyingQuantity
 	}
+	if request.UseEffectiveRank != nil {
+		bodies["useEffectiveRank"] = *request.UseEffectiveRank
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -4974,6 +4983,9 @@ func (p Gs2ExperienceRestClient) VerifyRankByUserIdAsync(
 	}
 	if request.MultiplyValueSpecifyingQuantity != nil {
 		bodies["multiplyValueSpecifyingQuantity"] = *request.MultiplyValueSpecifyingQuantity
+	}
+	if request.UseEffectiveRank != nil {
+		bodies["useEffectiveRank"] = *request.UseEffectiveRank
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
@@ -5891,6 +5903,9 @@ func (p Gs2ExperienceRestClient) MultiplyAcquireActionsByUserIdAsync(
 	if request.BaseRate != nil {
 		bodies["baseRate"] = *request.BaseRate
 	}
+	if request.UseEffectiveRank != nil {
+		bodies["useEffectiveRank"] = *request.UseEffectiveRank
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -6203,6 +6218,1250 @@ func (p Gs2ExperienceRestClient) VerifyRankCapByStampTask(
 ) (*VerifyRankCapByStampTaskResult, error) {
 	callback := make(chan VerifyRankCapByStampTaskAsyncResult, 1)
 	go p.VerifyRankCapByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getLevelSyncAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- GetLevelSyncAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetLevelSyncAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetLevelSyncResult
+	if asyncResult.Err != nil {
+		callback <- GetLevelSyncAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetLevelSyncAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetLevelSyncAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) GetLevelSyncAsync(
+	request *GetLevelSyncRequest,
+	callback chan<- GetLevelSyncAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/levelSync/{experienceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getLevelSyncAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) GetLevelSync(
+	request *GetLevelSyncRequest,
+) (*GetLevelSyncResult, error) {
+	callback := make(chan GetLevelSyncAsyncResult, 1)
+	go p.GetLevelSyncAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getLevelSyncByUserIdAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- GetLevelSyncByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetLevelSyncByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetLevelSyncByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- GetLevelSyncByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetLevelSyncByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetLevelSyncByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) GetLevelSyncByUserIdAsync(
+	request *GetLevelSyncByUserIdRequest,
+	callback chan<- GetLevelSyncByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/levelSync/{experienceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getLevelSyncByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) GetLevelSyncByUserId(
+	request *GetLevelSyncByUserIdRequest,
+) (*GetLevelSyncByUserIdResult, error) {
+	callback := make(chan GetLevelSyncByUserIdAsyncResult, 1)
+	go p.GetLevelSyncByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func setLevelSyncAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- SetLevelSyncAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetLevelSyncAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetLevelSyncResult
+	if asyncResult.Err != nil {
+		callback <- SetLevelSyncAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetLevelSyncAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SetLevelSyncAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) SetLevelSyncAsync(
+	request *SetLevelSyncRequest,
+	callback chan<- SetLevelSyncAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/levelSync/{experienceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.PropertyIds != nil {
+		var _propertyIds []interface{}
+		for _, item := range request.PropertyIds {
+			_propertyIds = append(_propertyIds, item)
+		}
+		bodies["propertyIds"] = _propertyIds
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go setLevelSyncAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Put,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) SetLevelSync(
+	request *SetLevelSyncRequest,
+) (*SetLevelSyncResult, error) {
+	callback := make(chan SetLevelSyncAsyncResult, 1)
+	go p.SetLevelSyncAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func setLevelSyncByUserIdAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- SetLevelSyncByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetLevelSyncByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetLevelSyncByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- SetLevelSyncByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetLevelSyncByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SetLevelSyncByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) SetLevelSyncByUserIdAsync(
+	request *SetLevelSyncByUserIdRequest,
+	callback chan<- SetLevelSyncByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/levelSync/{experienceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.PropertyIds != nil {
+		var _propertyIds []interface{}
+		for _, item := range request.PropertyIds {
+			_propertyIds = append(_propertyIds, item)
+		}
+		bodies["propertyIds"] = _propertyIds
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go setLevelSyncByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Put,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) SetLevelSyncByUserId(
+	request *SetLevelSyncByUserIdRequest,
+) (*SetLevelSyncByUserIdResult, error) {
+	callback := make(chan SetLevelSyncByUserIdAsyncResult, 1)
+	go p.SetLevelSyncByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func setLevelSyncCapacityByUserIdAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- SetLevelSyncCapacityByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetLevelSyncCapacityByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetLevelSyncCapacityByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- SetLevelSyncCapacityByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetLevelSyncCapacityByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SetLevelSyncCapacityByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) SetLevelSyncCapacityByUserIdAsync(
+	request *SetLevelSyncCapacityByUserIdRequest,
+	callback chan<- SetLevelSyncCapacityByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Capacity != nil {
+		bodies["capacity"] = *request.Capacity
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go setLevelSyncCapacityByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Put,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) SetLevelSyncCapacityByUserId(
+	request *SetLevelSyncCapacityByUserIdRequest,
+) (*SetLevelSyncCapacityByUserIdResult, error) {
+	callback := make(chan SetLevelSyncCapacityByUserIdAsyncResult, 1)
+	go p.SetLevelSyncCapacityByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func addLevelSyncCapacityByUserIdAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- AddLevelSyncCapacityByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AddLevelSyncCapacityByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AddLevelSyncCapacityByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- AddLevelSyncCapacityByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AddLevelSyncCapacityByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- AddLevelSyncCapacityByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) AddLevelSyncCapacityByUserIdAsync(
+	request *AddLevelSyncCapacityByUserIdRequest,
+	callback chan<- AddLevelSyncCapacityByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Capacity != nil {
+		bodies["capacity"] = *request.Capacity
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go addLevelSyncCapacityByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) AddLevelSyncCapacityByUserId(
+	request *AddLevelSyncCapacityByUserIdRequest,
+) (*AddLevelSyncCapacityByUserIdResult, error) {
+	callback := make(chan AddLevelSyncCapacityByUserIdAsyncResult, 1)
+	go p.AddLevelSyncCapacityByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func subLevelSyncCapacityAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- SubLevelSyncCapacityAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SubLevelSyncCapacityAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SubLevelSyncCapacityResult
+	if asyncResult.Err != nil {
+		callback <- SubLevelSyncCapacityAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SubLevelSyncCapacityAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SubLevelSyncCapacityAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) SubLevelSyncCapacityAsync(
+	request *SubLevelSyncCapacityRequest,
+	callback chan<- SubLevelSyncCapacityAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/levelSync/{experienceName}/capacity/sub"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Capacity != nil {
+		bodies["capacity"] = *request.Capacity
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go subLevelSyncCapacityAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) SubLevelSyncCapacity(
+	request *SubLevelSyncCapacityRequest,
+) (*SubLevelSyncCapacityResult, error) {
+	callback := make(chan SubLevelSyncCapacityAsyncResult, 1)
+	go p.SubLevelSyncCapacityAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func subLevelSyncCapacityByUserIdAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- SubLevelSyncCapacityByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SubLevelSyncCapacityByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SubLevelSyncCapacityByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- SubLevelSyncCapacityByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SubLevelSyncCapacityByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SubLevelSyncCapacityByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) SubLevelSyncCapacityByUserIdAsync(
+	request *SubLevelSyncCapacityByUserIdRequest,
+	callback chan<- SubLevelSyncCapacityByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/levelSync/{experienceName}/capacity/sub"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Capacity != nil {
+		bodies["capacity"] = *request.Capacity
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go subLevelSyncCapacityByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) SubLevelSyncCapacityByUserId(
+	request *SubLevelSyncCapacityByUserIdRequest,
+) (*SubLevelSyncCapacityByUserIdResult, error) {
+	callback := make(chan SubLevelSyncCapacityByUserIdAsyncResult, 1)
+	go p.SubLevelSyncCapacityByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func deleteLevelSyncByUserIdAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- DeleteLevelSyncByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteLevelSyncByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteLevelSyncByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- DeleteLevelSyncByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteLevelSyncByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeleteLevelSyncByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) DeleteLevelSyncByUserIdAsync(
+	request *DeleteLevelSyncByUserIdRequest,
+	callback chan<- DeleteLevelSyncByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/levelSync/{experienceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.ExperienceName != nil && *request.ExperienceName != "" {
+		path = strings.ReplaceAll(path, "{experienceName}", core.ToString(*request.ExperienceName))
+	} else {
+		path = strings.ReplaceAll(path, "{experienceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deleteLevelSyncByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Delete,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) DeleteLevelSyncByUserId(
+	request *DeleteLevelSyncByUserIdRequest,
+) (*DeleteLevelSyncByUserIdResult, error) {
+	callback := make(chan DeleteLevelSyncByUserIdAsyncResult, 1)
+	go p.DeleteLevelSyncByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func addLevelSyncCapacityByStampSheetAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- AddLevelSyncCapacityByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AddLevelSyncCapacityByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AddLevelSyncCapacityByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- AddLevelSyncCapacityByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AddLevelSyncCapacityByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- AddLevelSyncCapacityByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) AddLevelSyncCapacityByStampSheetAsync(
+	request *AddLevelSyncCapacityByStampSheetRequest,
+	callback chan<- AddLevelSyncCapacityByStampSheetAsyncResult,
+) {
+	path := "/stamp/levelSync/capacity/add"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go addLevelSyncCapacityByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) AddLevelSyncCapacityByStampSheet(
+	request *AddLevelSyncCapacityByStampSheetRequest,
+) (*AddLevelSyncCapacityByStampSheetResult, error) {
+	callback := make(chan AddLevelSyncCapacityByStampSheetAsyncResult, 1)
+	go p.AddLevelSyncCapacityByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func subLevelSyncCapacityByStampTaskAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- SubLevelSyncCapacityByStampTaskAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SubLevelSyncCapacityByStampTaskAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SubLevelSyncCapacityByStampTaskResult
+	if asyncResult.Err != nil {
+		callback <- SubLevelSyncCapacityByStampTaskAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SubLevelSyncCapacityByStampTaskAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SubLevelSyncCapacityByStampTaskAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) SubLevelSyncCapacityByStampTaskAsync(
+	request *SubLevelSyncCapacityByStampTaskRequest,
+	callback chan<- SubLevelSyncCapacityByStampTaskAsyncResult,
+) {
+	path := "/stamp/levelSync/capacity/sub"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampTask != nil && *request.StampTask != "" {
+		bodies["stampTask"] = *request.StampTask
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go subLevelSyncCapacityByStampTaskAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) SubLevelSyncCapacityByStampTask(
+	request *SubLevelSyncCapacityByStampTaskRequest,
+) (*SubLevelSyncCapacityByStampTaskResult, error) {
+	callback := make(chan SubLevelSyncCapacityByStampTaskAsyncResult, 1)
+	go p.SubLevelSyncCapacityByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func setLevelSyncCapacityByStampSheetAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- SetLevelSyncCapacityByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- SetLevelSyncCapacityByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result SetLevelSyncCapacityByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- SetLevelSyncCapacityByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- SetLevelSyncCapacityByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- SetLevelSyncCapacityByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) SetLevelSyncCapacityByStampSheetAsync(
+	request *SetLevelSyncCapacityByStampSheetRequest,
+	callback chan<- SetLevelSyncCapacityByStampSheetAsyncResult,
+) {
+	path := "/stamp/levelSync/capacity/set"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go setLevelSyncCapacityByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) SetLevelSyncCapacityByStampSheet(
+	request *SetLevelSyncCapacityByStampSheetRequest,
+) (*SetLevelSyncCapacityByStampSheetResult, error) {
+	callback := make(chan SetLevelSyncCapacityByStampSheetAsyncResult, 1)
+	go p.SetLevelSyncCapacityByStampSheetAsync(
 		request,
 		callback,
 	)
