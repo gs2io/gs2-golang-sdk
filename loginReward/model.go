@@ -1323,14 +1323,16 @@ func CastRewardsFromDict(data []Reward) []interface{} {
 }
 
 type ReceiveStatus struct {
-	ReceiveStatusId *string `json:"receiveStatusId"`
-	BonusModelName  *string `json:"bonusModelName"`
-	UserId          *string `json:"userId"`
-	ReceivedSteps   []*bool `json:"receivedSteps"`
-	LastReceivedAt  *int64  `json:"lastReceivedAt"`
-	CreatedAt       *int64  `json:"createdAt"`
-	UpdatedAt       *int64  `json:"updatedAt"`
-	Revision        *int64  `json:"revision"`
+	ReceiveStatusId  *string `json:"receiveStatusId"`
+	BonusModelName   *string `json:"bonusModelName"`
+	UserId           *string `json:"userId"`
+	ReceivedSteps    []*bool `json:"receivedSteps"`
+	LastReceivedAt   *int64  `json:"lastReceivedAt"`
+	Receivable       *bool   `json:"receivable"`
+	NextReceivableAt *int64  `json:"nextReceivableAt"`
+	CreatedAt        *int64  `json:"createdAt"`
+	UpdatedAt        *int64  `json:"updatedAt"`
+	Revision         *int64  `json:"revision"`
 }
 
 func (p *ReceiveStatus) UnmarshalJSON(data []byte) error {
@@ -1430,6 +1432,12 @@ func (p *ReceiveStatus) UnmarshalJSON(data []byte) error {
 		if v, ok := d["lastReceivedAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LastReceivedAt)
 		}
+		if v, ok := d["receivable"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Receivable)
+		}
+		if v, ok := d["nextReceivableAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.NextReceivableAt)
+		}
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
@@ -1486,6 +1494,20 @@ func NewReceiveStatusFromDict(data map[string]interface{}) ReceiveStatus {
 			}
 			return core.CastInt64(data["lastReceivedAt"])
 		}(),
+		Receivable: func() *bool {
+			v, ok := data["receivable"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["receivable"])
+		}(),
+		NextReceivableAt: func() *int64 {
+			v, ok := data["nextReceivableAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["nextReceivableAt"])
+		}(),
 		CreatedAt: func() *int64 {
 			v, ok := data["createdAt"]
 			if !ok || v == nil {
@@ -1528,6 +1550,12 @@ func (p ReceiveStatus) ToDict() map[string]interface{} {
 	}
 	if p.LastReceivedAt != nil {
 		m["lastReceivedAt"] = p.LastReceivedAt
+	}
+	if p.Receivable != nil {
+		m["receivable"] = p.Receivable
+	}
+	if p.NextReceivableAt != nil {
+		m["nextReceivableAt"] = p.NextReceivableAt
 	}
 	if p.CreatedAt != nil {
 		m["createdAt"] = p.CreatedAt
