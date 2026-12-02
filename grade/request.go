@@ -1890,16 +1890,17 @@ func (p DescribeGradeModelMastersRequest) Pointer() *DescribeGradeModelMastersRe
 }
 
 type CreateGradeModelMasterRequest struct {
-	ContextStack       *string             `json:"contextStack"`
-	NamespaceName      *string             `json:"namespaceName"`
-	Name               *string             `json:"name"`
-	Description        *string             `json:"description"`
-	Metadata           *string             `json:"metadata"`
-	DefaultGrades      []DefaultGradeModel `json:"defaultGrades"`
-	ExperienceModelId  *string             `json:"experienceModelId"`
-	GradeEntries       []GradeEntryModel   `json:"gradeEntries"`
-	AcquireActionRates []AcquireActionRate `json:"acquireActionRates"`
-	DryRun             *bool               `json:"dryRun"`
+	ContextStack            *string             `json:"contextStack"`
+	NamespaceName           *string             `json:"namespaceName"`
+	Name                    *string             `json:"name"`
+	Description             *string             `json:"description"`
+	Metadata                *string             `json:"metadata"`
+	DefaultGrades           []DefaultGradeModel `json:"defaultGrades"`
+	ExperienceModelId       *string             `json:"experienceModelId"`
+	AcquireExperienceSuffix *string             `json:"acquireExperienceSuffix"`
+	GradeEntries            []GradeEntryModel   `json:"gradeEntries"`
+	AcquireActionRates      []AcquireActionRate `json:"acquireActionRates"`
+	DryRun                  *bool               `json:"dryRun"`
 }
 
 func (p *CreateGradeModelMasterRequest) UnmarshalJSON(data []byte) error {
@@ -2042,6 +2043,29 @@ func (p *CreateGradeModelMasterRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["acquireExperienceSuffix"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AcquireExperienceSuffix = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AcquireExperienceSuffix = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AcquireExperienceSuffix = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AcquireExperienceSuffix = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AcquireExperienceSuffix = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AcquireExperienceSuffix)
+				}
+			}
+		}
 		if v, ok := d["gradeEntries"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.GradeEntries)
 		}
@@ -2104,6 +2128,13 @@ func NewCreateGradeModelMasterRequestFromDict(data map[string]interface{}) Creat
 			}
 			return core.CastString(data["experienceModelId"])
 		}(),
+		AcquireExperienceSuffix: func() *string {
+			v, ok := data["acquireExperienceSuffix"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["acquireExperienceSuffix"])
+		}(),
 		GradeEntries: func() []GradeEntryModel {
 			if data["gradeEntries"] == nil {
 				return nil
@@ -2128,7 +2159,8 @@ func (p CreateGradeModelMasterRequest) ToDict() map[string]interface{} {
 		"defaultGrades": CastDefaultGradeModelsFromDict(
 			p.DefaultGrades,
 		),
-		"experienceModelId": p.ExperienceModelId,
+		"experienceModelId":       p.ExperienceModelId,
+		"acquireExperienceSuffix": p.AcquireExperienceSuffix,
 		"gradeEntries": CastGradeEntryModelsFromDict(
 			p.GradeEntries,
 		),
@@ -2261,16 +2293,17 @@ func (p GetGradeModelMasterRequest) Pointer() *GetGradeModelMasterRequest {
 }
 
 type UpdateGradeModelMasterRequest struct {
-	ContextStack       *string             `json:"contextStack"`
-	NamespaceName      *string             `json:"namespaceName"`
-	GradeName          *string             `json:"gradeName"`
-	Description        *string             `json:"description"`
-	Metadata           *string             `json:"metadata"`
-	DefaultGrades      []DefaultGradeModel `json:"defaultGrades"`
-	ExperienceModelId  *string             `json:"experienceModelId"`
-	GradeEntries       []GradeEntryModel   `json:"gradeEntries"`
-	AcquireActionRates []AcquireActionRate `json:"acquireActionRates"`
-	DryRun             *bool               `json:"dryRun"`
+	ContextStack            *string             `json:"contextStack"`
+	NamespaceName           *string             `json:"namespaceName"`
+	GradeName               *string             `json:"gradeName"`
+	Description             *string             `json:"description"`
+	Metadata                *string             `json:"metadata"`
+	DefaultGrades           []DefaultGradeModel `json:"defaultGrades"`
+	ExperienceModelId       *string             `json:"experienceModelId"`
+	AcquireExperienceSuffix *string             `json:"acquireExperienceSuffix"`
+	GradeEntries            []GradeEntryModel   `json:"gradeEntries"`
+	AcquireActionRates      []AcquireActionRate `json:"acquireActionRates"`
+	DryRun                  *bool               `json:"dryRun"`
 }
 
 func (p *UpdateGradeModelMasterRequest) UnmarshalJSON(data []byte) error {
@@ -2413,6 +2446,29 @@ func (p *UpdateGradeModelMasterRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["acquireExperienceSuffix"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AcquireExperienceSuffix = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AcquireExperienceSuffix = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AcquireExperienceSuffix = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AcquireExperienceSuffix = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AcquireExperienceSuffix = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AcquireExperienceSuffix)
+				}
+			}
+		}
 		if v, ok := d["gradeEntries"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.GradeEntries)
 		}
@@ -2475,6 +2531,13 @@ func NewUpdateGradeModelMasterRequestFromDict(data map[string]interface{}) Updat
 			}
 			return core.CastString(data["experienceModelId"])
 		}(),
+		AcquireExperienceSuffix: func() *string {
+			v, ok := data["acquireExperienceSuffix"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["acquireExperienceSuffix"])
+		}(),
 		GradeEntries: func() []GradeEntryModel {
 			if data["gradeEntries"] == nil {
 				return nil
@@ -2499,7 +2562,8 @@ func (p UpdateGradeModelMasterRequest) ToDict() map[string]interface{} {
 		"defaultGrades": CastDefaultGradeModelsFromDict(
 			p.DefaultGrades,
 		),
-		"experienceModelId": p.ExperienceModelId,
+		"experienceModelId":       p.ExperienceModelId,
+		"acquireExperienceSuffix": p.AcquireExperienceSuffix,
 		"gradeEntries": CastGradeEntryModelsFromDict(
 			p.GradeEntries,
 		),

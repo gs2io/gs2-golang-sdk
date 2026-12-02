@@ -310,17 +310,18 @@ func CastNamespacesFromDict(data []Namespace) []interface{} {
 }
 
 type GradeModelMaster struct {
-	GradeModelId       *string             `json:"gradeModelId"`
-	Name               *string             `json:"name"`
-	Description        *string             `json:"description"`
-	Metadata           *string             `json:"metadata"`
-	DefaultGrades      []DefaultGradeModel `json:"defaultGrades"`
-	ExperienceModelId  *string             `json:"experienceModelId"`
-	GradeEntries       []GradeEntryModel   `json:"gradeEntries"`
-	AcquireActionRates []AcquireActionRate `json:"acquireActionRates"`
-	CreatedAt          *int64              `json:"createdAt"`
-	UpdatedAt          *int64              `json:"updatedAt"`
-	Revision           *int64              `json:"revision"`
+	GradeModelId            *string             `json:"gradeModelId"`
+	Name                    *string             `json:"name"`
+	Description             *string             `json:"description"`
+	Metadata                *string             `json:"metadata"`
+	DefaultGrades           []DefaultGradeModel `json:"defaultGrades"`
+	ExperienceModelId       *string             `json:"experienceModelId"`
+	AcquireExperienceSuffix *string             `json:"acquireExperienceSuffix"`
+	GradeEntries            []GradeEntryModel   `json:"gradeEntries"`
+	AcquireActionRates      []AcquireActionRate `json:"acquireActionRates"`
+	CreatedAt               *int64              `json:"createdAt"`
+	UpdatedAt               *int64              `json:"updatedAt"`
+	Revision                *int64              `json:"revision"`
 }
 
 func (p *GradeModelMaster) UnmarshalJSON(data []byte) error {
@@ -463,6 +464,29 @@ func (p *GradeModelMaster) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["acquireExperienceSuffix"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AcquireExperienceSuffix = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AcquireExperienceSuffix = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AcquireExperienceSuffix = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AcquireExperienceSuffix = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AcquireExperienceSuffix = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AcquireExperienceSuffix)
+				}
+			}
+		}
 		if v, ok := d["gradeEntries"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.GradeEntries)
 		}
@@ -531,6 +555,13 @@ func NewGradeModelMasterFromDict(data map[string]interface{}) GradeModelMaster {
 			}
 			return core.CastString(data["experienceModelId"])
 		}(),
+		AcquireExperienceSuffix: func() *string {
+			v, ok := data["acquireExperienceSuffix"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["acquireExperienceSuffix"])
+		}(),
 		GradeEntries: func() []GradeEntryModel {
 			if data["gradeEntries"] == nil {
 				return nil
@@ -589,6 +620,9 @@ func (p GradeModelMaster) ToDict() map[string]interface{} {
 	if p.ExperienceModelId != nil {
 		m["experienceModelId"] = p.ExperienceModelId
 	}
+	if p.AcquireExperienceSuffix != nil {
+		m["acquireExperienceSuffix"] = p.AcquireExperienceSuffix
+	}
 	if p.GradeEntries != nil {
 		m["gradeEntries"] = CastGradeEntryModelsFromDict(
 			p.GradeEntries,
@@ -632,13 +666,14 @@ func CastGradeModelMastersFromDict(data []GradeModelMaster) []interface{} {
 }
 
 type GradeModel struct {
-	GradeModelId       *string             `json:"gradeModelId"`
-	Name               *string             `json:"name"`
-	Metadata           *string             `json:"metadata"`
-	DefaultGrades      []DefaultGradeModel `json:"defaultGrades"`
-	ExperienceModelId  *string             `json:"experienceModelId"`
-	GradeEntries       []GradeEntryModel   `json:"gradeEntries"`
-	AcquireActionRates []AcquireActionRate `json:"acquireActionRates"`
+	GradeModelId            *string             `json:"gradeModelId"`
+	Name                    *string             `json:"name"`
+	Metadata                *string             `json:"metadata"`
+	DefaultGrades           []DefaultGradeModel `json:"defaultGrades"`
+	ExperienceModelId       *string             `json:"experienceModelId"`
+	AcquireExperienceSuffix *string             `json:"acquireExperienceSuffix"`
+	GradeEntries            []GradeEntryModel   `json:"gradeEntries"`
+	AcquireActionRates      []AcquireActionRate `json:"acquireActionRates"`
 }
 
 func (p *GradeModel) UnmarshalJSON(data []byte) error {
@@ -758,6 +793,29 @@ func (p *GradeModel) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["acquireExperienceSuffix"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AcquireExperienceSuffix = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AcquireExperienceSuffix = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AcquireExperienceSuffix = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AcquireExperienceSuffix = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AcquireExperienceSuffix = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AcquireExperienceSuffix)
+				}
+			}
+		}
 		if v, ok := d["gradeEntries"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.GradeEntries)
 		}
@@ -810,6 +868,13 @@ func NewGradeModelFromDict(data map[string]interface{}) GradeModel {
 			}
 			return core.CastString(data["experienceModelId"])
 		}(),
+		AcquireExperienceSuffix: func() *string {
+			v, ok := data["acquireExperienceSuffix"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["acquireExperienceSuffix"])
+		}(),
 		GradeEntries: func() []GradeEntryModel {
 			if data["gradeEntries"] == nil {
 				return nil
@@ -843,6 +908,9 @@ func (p GradeModel) ToDict() map[string]interface{} {
 	}
 	if p.ExperienceModelId != nil {
 		m["experienceModelId"] = p.ExperienceModelId
+	}
+	if p.AcquireExperienceSuffix != nil {
+		m["acquireExperienceSuffix"] = p.AcquireExperienceSuffix
 	}
 	if p.GradeEntries != nil {
 		m["gradeEntries"] = CastGradeEntryModelsFromDict(

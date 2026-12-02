@@ -1495,6 +1495,9 @@ func (p Gs2GradeWebSocketClient) CreateGradeModelMasterAsync(
 	if request.ExperienceModelId != nil && *request.ExperienceModelId != "" {
 		bodies["experienceModelId"] = *request.ExperienceModelId
 	}
+	if request.AcquireExperienceSuffix != nil && *request.AcquireExperienceSuffix != "" {
+		bodies["acquireExperienceSuffix"] = *request.AcquireExperienceSuffix
+	}
 	if request.GradeEntries != nil {
 		var _gradeEntries []interface{}
 		for _, item := range request.GradeEntries {
@@ -1706,6 +1709,9 @@ func (p Gs2GradeWebSocketClient) UpdateGradeModelMasterAsync(
 	}
 	if request.ExperienceModelId != nil && *request.ExperienceModelId != "" {
 		bodies["experienceModelId"] = *request.ExperienceModelId
+	}
+	if request.AcquireExperienceSuffix != nil && *request.AcquireExperienceSuffix != "" {
+		bodies["acquireExperienceSuffix"] = *request.AcquireExperienceSuffix
 	}
 	if request.GradeEntries != nil {
 		var _gradeEntries []interface{}
