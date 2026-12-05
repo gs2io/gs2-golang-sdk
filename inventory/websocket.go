@@ -7717,6 +7717,9 @@ func (p Gs2InventoryWebSocketClient) AcquireItemSetByUserIdAsync(
 	if request.ItemSetName != nil && *request.ItemSetName != "" {
 		bodies["itemSetName"] = *request.ItemSetName
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -8067,6 +8070,9 @@ func (p Gs2InventoryWebSocketClient) ConsumeItemSetByUserIdAsync(
 	}
 	if request.ItemSetName != nil && *request.ItemSetName != "" {
 		bodies["itemSetName"] = *request.ItemSetName
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
@@ -10844,6 +10850,9 @@ func (p Gs2InventoryWebSocketClient) AcquireSimpleItemsByUserIdAsync(
 		}
 		bodies["acquireCounts"] = _acquireCounts
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -11075,6 +11084,9 @@ func (p Gs2InventoryWebSocketClient) ConsumeSimpleItemsByUserIdAsync(
 			_consumeCounts = append(_consumeCounts, item)
 		}
 		bodies["consumeCounts"] = _consumeCounts
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
@@ -12395,6 +12407,9 @@ func (p Gs2InventoryWebSocketClient) AcquireBigItemByUserIdAsync(
 	if request.AcquireCount != nil && *request.AcquireCount != "" {
 		bodies["acquireCount"] = *request.AcquireCount
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -12624,6 +12639,9 @@ func (p Gs2InventoryWebSocketClient) ConsumeBigItemByUserIdAsync(
 	}
 	if request.ConsumeCount != nil && *request.ConsumeCount != "" {
 		bodies["consumeCount"] = *request.ConsumeCount
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken

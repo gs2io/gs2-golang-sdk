@@ -2604,9 +2604,10 @@ func (p UpdateStaminaByUserIdResult) Pointer() *UpdateStaminaByUserIdResult {
 }
 
 type ConsumeStaminaResult struct {
-	Item         *Stamina             `json:"item"`
-	StaminaModel *StaminaModel        `json:"staminaModel"`
-	Metadata     *core.ResultMetadata `json:"metadata"`
+	Item                 *Stamina             `json:"item"`
+	StaminaModel         *StaminaModel        `json:"staminaModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumeStaminaAsyncResult struct {
@@ -2636,6 +2637,12 @@ func NewConsumeStaminaResultFromDict(data map[string]interface{}) ConsumeStamina
 			}
 			return NewStaminaModelFromDict(core.CastMap(data["staminaModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2660,6 +2667,9 @@ func (p ConsumeStaminaResult) ToDict() map[string]interface{} {
 			}
 			return p.StaminaModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2674,9 +2684,10 @@ func (p ConsumeStaminaResult) Pointer() *ConsumeStaminaResult {
 }
 
 type ConsumeStaminaByUserIdResult struct {
-	Item         *Stamina             `json:"item"`
-	StaminaModel *StaminaModel        `json:"staminaModel"`
-	Metadata     *core.ResultMetadata `json:"metadata"`
+	Item                 *Stamina             `json:"item"`
+	StaminaModel         *StaminaModel        `json:"staminaModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumeStaminaByUserIdAsyncResult struct {
@@ -2706,6 +2717,12 @@ func NewConsumeStaminaByUserIdResultFromDict(data map[string]interface{}) Consum
 			}
 			return NewStaminaModelFromDict(core.CastMap(data["staminaModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2730,6 +2747,9 @@ func (p ConsumeStaminaByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.StaminaModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3033,9 +3053,10 @@ func (p RaiseMaxValueByUserIdResult) Pointer() *RaiseMaxValueByUserIdResult {
 }
 
 type DecreaseMaxValueResult struct {
-	Item         *Stamina             `json:"item"`
-	StaminaModel *StaminaModel        `json:"staminaModel"`
-	Metadata     *core.ResultMetadata `json:"metadata"`
+	Item                 *Stamina             `json:"item"`
+	StaminaModel         *StaminaModel        `json:"staminaModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DecreaseMaxValueAsyncResult struct {
@@ -3065,6 +3086,12 @@ func NewDecreaseMaxValueResultFromDict(data map[string]interface{}) DecreaseMaxV
 			}
 			return NewStaminaModelFromDict(core.CastMap(data["staminaModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3089,6 +3116,9 @@ func (p DecreaseMaxValueResult) ToDict() map[string]interface{} {
 			}
 			return p.StaminaModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3103,9 +3133,10 @@ func (p DecreaseMaxValueResult) Pointer() *DecreaseMaxValueResult {
 }
 
 type DecreaseMaxValueByUserIdResult struct {
-	Item         *Stamina             `json:"item"`
-	StaminaModel *StaminaModel        `json:"staminaModel"`
-	Metadata     *core.ResultMetadata `json:"metadata"`
+	Item                 *Stamina             `json:"item"`
+	StaminaModel         *StaminaModel        `json:"staminaModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DecreaseMaxValueByUserIdAsyncResult struct {
@@ -3135,6 +3166,12 @@ func NewDecreaseMaxValueByUserIdResultFromDict(data map[string]interface{}) Decr
 			}
 			return NewStaminaModelFromDict(core.CastMap(data["staminaModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3159,6 +3196,9 @@ func (p DecreaseMaxValueByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.StaminaModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

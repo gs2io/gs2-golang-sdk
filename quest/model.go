@@ -705,6 +705,7 @@ type QuestModelMaster struct {
 	FirstCompleteAcquireActions []AcquireAction `json:"firstCompleteAcquireActions"`
 	VerifyActions               []VerifyAction  `json:"verifyActions"`
 	ConsumeActions              []ConsumeAction `json:"consumeActions"`
+	FailedAcquireActionsMode    *string         `json:"failedAcquireActionsMode"`
 	FailedAcquireActions        []AcquireAction `json:"failedAcquireActions"`
 	PremiseQuestNames           []*string       `json:"premiseQuestNames"`
 	CreatedAt                   *int64          `json:"createdAt"`
@@ -884,6 +885,29 @@ func (p *QuestModelMaster) UnmarshalJSON(data []byte) error {
 		if v, ok := d["consumeActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ConsumeActions)
 		}
+		if v, ok := d["failedAcquireActionsMode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.FailedAcquireActionsMode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.FailedAcquireActionsMode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.FailedAcquireActionsMode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.FailedAcquireActionsMode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.FailedAcquireActionsMode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.FailedAcquireActionsMode)
+				}
+			}
+		}
 		if v, ok := d["failedAcquireActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.FailedAcquireActions)
 		}
@@ -1000,6 +1024,13 @@ func NewQuestModelMasterFromDict(data map[string]interface{}) QuestModelMaster {
 			}
 			return CastConsumeActions(core.CastArray(data["consumeActions"]))
 		}(),
+		FailedAcquireActionsMode: func() *string {
+			v, ok := data["failedAcquireActionsMode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["failedAcquireActionsMode"])
+		}(),
 		FailedAcquireActions: func() []AcquireAction {
 			if data["failedAcquireActions"] == nil {
 				return nil
@@ -1076,6 +1107,9 @@ func (p QuestModelMaster) ToDict() map[string]interface{} {
 		m["consumeActions"] = CastConsumeActionsFromDict(
 			p.ConsumeActions,
 		)
+	}
+	if p.FailedAcquireActionsMode != nil {
+		m["failedAcquireActionsMode"] = p.FailedAcquireActionsMode
 	}
 	if p.FailedAcquireActions != nil {
 		m["failedAcquireActions"] = CastAcquireActionsFromDict(
@@ -2355,6 +2389,7 @@ type QuestModel struct {
 	FirstCompleteAcquireActions []AcquireAction `json:"firstCompleteAcquireActions"`
 	VerifyActions               []VerifyAction  `json:"verifyActions"`
 	ConsumeActions              []ConsumeAction `json:"consumeActions"`
+	FailedAcquireActionsMode    *string         `json:"failedAcquireActionsMode"`
 	FailedAcquireActions        []AcquireAction `json:"failedAcquireActions"`
 	PremiseQuestNames           []*string       `json:"premiseQuestNames"`
 }
@@ -2485,6 +2520,29 @@ func (p *QuestModel) UnmarshalJSON(data []byte) error {
 		if v, ok := d["consumeActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ConsumeActions)
 		}
+		if v, ok := d["failedAcquireActionsMode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.FailedAcquireActionsMode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.FailedAcquireActionsMode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.FailedAcquireActionsMode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.FailedAcquireActionsMode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.FailedAcquireActionsMode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.FailedAcquireActionsMode)
+				}
+			}
+		}
 		if v, ok := d["failedAcquireActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.FailedAcquireActions)
 		}
@@ -2578,6 +2636,13 @@ func NewQuestModelFromDict(data map[string]interface{}) QuestModel {
 			}
 			return CastConsumeActions(core.CastArray(data["consumeActions"]))
 		}(),
+		FailedAcquireActionsMode: func() *string {
+			v, ok := data["failedAcquireActionsMode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["failedAcquireActionsMode"])
+		}(),
 		FailedAcquireActions: func() []AcquireAction {
 			if data["failedAcquireActions"] == nil {
 				return nil
@@ -2627,6 +2692,9 @@ func (p QuestModel) ToDict() map[string]interface{} {
 		m["consumeActions"] = CastConsumeActionsFromDict(
 			p.ConsumeActions,
 		)
+	}
+	if p.FailedAcquireActionsMode != nil {
+		m["failedAcquireActionsMode"] = p.FailedAcquireActionsMode
 	}
 	if p.FailedAcquireActions != nil {
 		m["failedAcquireActions"] = CastAcquireActionsFromDict(

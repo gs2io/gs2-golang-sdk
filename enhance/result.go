@@ -2995,9 +2995,66 @@ func (p EndByUserIdResult) Pointer() *EndByUserIdResult {
 	return &p
 }
 
-type DeleteProgressResult struct {
+type RestoreProgressByUserIdResult struct {
 	Item     *Progress            `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreProgressByUserIdAsyncResult struct {
+	result *RestoreProgressByUserIdResult
+	err    error
+}
+
+func NewRestoreProgressByUserIdResultFromJson(data string) RestoreProgressByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreProgressByUserIdResultFromDict(dict)
+}
+
+func NewRestoreProgressByUserIdResultFromDict(data map[string]interface{}) RestoreProgressByUserIdResult {
+	return RestoreProgressByUserIdResult{
+		Item: func() *Progress {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewProgressFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreProgressByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreProgressByUserIdResult) Pointer() *RestoreProgressByUserIdResult {
+	return &p
+}
+
+type DeleteProgressResult struct {
+	Item                 *Progress            `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteProgressAsyncResult struct {
@@ -3020,6 +3077,12 @@ func NewDeleteProgressResultFromDict(data map[string]interface{}) DeleteProgress
 			}
 			return NewProgressFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3038,6 +3101,9 @@ func (p DeleteProgressResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3052,8 +3118,9 @@ func (p DeleteProgressResult) Pointer() *DeleteProgressResult {
 }
 
 type DeleteProgressByUserIdResult struct {
-	Item     *Progress            `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Progress            `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteProgressByUserIdAsyncResult struct {
@@ -3076,6 +3143,12 @@ func NewDeleteProgressByUserIdResultFromDict(data map[string]interface{}) Delete
 			}
 			return NewProgressFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3094,6 +3167,9 @@ func (p DeleteProgressByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3160,6 +3236,62 @@ func (p CreateProgressByStampSheetResult) ToDict() map[string]interface{} {
 }
 
 func (p CreateProgressByStampSheetResult) Pointer() *CreateProgressByStampSheetResult {
+	return &p
+}
+
+type RestoreProgressByStampSheetResult struct {
+	Item     *Progress            `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreProgressByStampSheetAsyncResult struct {
+	result *RestoreProgressByStampSheetResult
+	err    error
+}
+
+func NewRestoreProgressByStampSheetResultFromJson(data string) RestoreProgressByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreProgressByStampSheetResultFromDict(dict)
+}
+
+func NewRestoreProgressByStampSheetResultFromDict(data map[string]interface{}) RestoreProgressByStampSheetResult {
+	return RestoreProgressByStampSheetResult{
+		Item: func() *Progress {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewProgressFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreProgressByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreProgressByStampSheetResult) Pointer() *RestoreProgressByStampSheetResult {
 	return &p
 }
 

@@ -2342,17 +2342,19 @@ func (p DescribeRateModelMastersRequest) Pointer() *DescribeRateModelMastersRequ
 }
 
 type CreateRateModelMasterRequest struct {
-	ContextStack   *string         `json:"contextStack"`
-	NamespaceName  *string         `json:"namespaceName"`
-	Name           *string         `json:"name"`
-	Description    *string         `json:"description"`
-	Metadata       *string         `json:"metadata"`
-	TimingType     *string         `json:"timingType"`
-	LockTime       *int32          `json:"lockTime"`
-	AcquireActions []AcquireAction `json:"acquireActions"`
-	VerifyActions  []VerifyAction  `json:"verifyActions"`
-	ConsumeActions []ConsumeAction `json:"consumeActions"`
-	DryRun         *bool           `json:"dryRun"`
+	ContextStack         *string         `json:"contextStack"`
+	NamespaceName        *string         `json:"namespaceName"`
+	Name                 *string         `json:"name"`
+	Description          *string         `json:"description"`
+	Metadata             *string         `json:"metadata"`
+	TimingType           *string         `json:"timingType"`
+	LockTime             *int32          `json:"lockTime"`
+	AcquireActions       []AcquireAction `json:"acquireActions"`
+	CancelMode           *string         `json:"cancelMode"`
+	CancelAcquireActions []AcquireAction `json:"cancelAcquireActions"`
+	VerifyActions        []VerifyAction  `json:"verifyActions"`
+	ConsumeActions       []ConsumeAction `json:"consumeActions"`
+	DryRun               *bool           `json:"dryRun"`
 }
 
 func (p *CreateRateModelMasterRequest) UnmarshalJSON(data []byte) error {
@@ -2498,6 +2500,32 @@ func (p *CreateRateModelMasterRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["acquireActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireActions)
 		}
+		if v, ok := d["cancelMode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.CancelMode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.CancelMode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.CancelMode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.CancelMode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.CancelMode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.CancelMode)
+				}
+			}
+		}
+		if v, ok := d["cancelAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CancelAcquireActions)
+		}
 		if v, ok := d["verifyActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.VerifyActions)
 		}
@@ -2567,6 +2595,19 @@ func NewCreateRateModelMasterRequestFromDict(data map[string]interface{}) Create
 			}
 			return CastAcquireActions(core.CastArray(data["acquireActions"]))
 		}(),
+		CancelMode: func() *string {
+			v, ok := data["cancelMode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["cancelMode"])
+		}(),
+		CancelAcquireActions: func() []AcquireAction {
+			if data["cancelAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["cancelAcquireActions"]))
+		}(),
 		VerifyActions: func() []VerifyAction {
 			if data["verifyActions"] == nil {
 				return nil
@@ -2592,6 +2633,10 @@ func (p CreateRateModelMasterRequest) ToDict() map[string]interface{} {
 		"lockTime":      p.LockTime,
 		"acquireActions": CastAcquireActionsFromDict(
 			p.AcquireActions,
+		),
+		"cancelMode": p.CancelMode,
+		"cancelAcquireActions": CastAcquireActionsFromDict(
+			p.CancelAcquireActions,
 		),
 		"verifyActions": CastVerifyActionsFromDict(
 			p.VerifyActions,
@@ -2725,17 +2770,19 @@ func (p GetRateModelMasterRequest) Pointer() *GetRateModelMasterRequest {
 }
 
 type UpdateRateModelMasterRequest struct {
-	ContextStack   *string         `json:"contextStack"`
-	NamespaceName  *string         `json:"namespaceName"`
-	RateName       *string         `json:"rateName"`
-	Description    *string         `json:"description"`
-	Metadata       *string         `json:"metadata"`
-	TimingType     *string         `json:"timingType"`
-	LockTime       *int32          `json:"lockTime"`
-	AcquireActions []AcquireAction `json:"acquireActions"`
-	VerifyActions  []VerifyAction  `json:"verifyActions"`
-	ConsumeActions []ConsumeAction `json:"consumeActions"`
-	DryRun         *bool           `json:"dryRun"`
+	ContextStack         *string         `json:"contextStack"`
+	NamespaceName        *string         `json:"namespaceName"`
+	RateName             *string         `json:"rateName"`
+	Description          *string         `json:"description"`
+	Metadata             *string         `json:"metadata"`
+	TimingType           *string         `json:"timingType"`
+	LockTime             *int32          `json:"lockTime"`
+	AcquireActions       []AcquireAction `json:"acquireActions"`
+	CancelMode           *string         `json:"cancelMode"`
+	CancelAcquireActions []AcquireAction `json:"cancelAcquireActions"`
+	VerifyActions        []VerifyAction  `json:"verifyActions"`
+	ConsumeActions       []ConsumeAction `json:"consumeActions"`
+	DryRun               *bool           `json:"dryRun"`
 }
 
 func (p *UpdateRateModelMasterRequest) UnmarshalJSON(data []byte) error {
@@ -2881,6 +2928,32 @@ func (p *UpdateRateModelMasterRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["acquireActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireActions)
 		}
+		if v, ok := d["cancelMode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.CancelMode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.CancelMode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.CancelMode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.CancelMode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.CancelMode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.CancelMode)
+				}
+			}
+		}
+		if v, ok := d["cancelAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CancelAcquireActions)
+		}
 		if v, ok := d["verifyActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.VerifyActions)
 		}
@@ -2950,6 +3023,19 @@ func NewUpdateRateModelMasterRequestFromDict(data map[string]interface{}) Update
 			}
 			return CastAcquireActions(core.CastArray(data["acquireActions"]))
 		}(),
+		CancelMode: func() *string {
+			v, ok := data["cancelMode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["cancelMode"])
+		}(),
+		CancelAcquireActions: func() []AcquireAction {
+			if data["cancelAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["cancelAcquireActions"]))
+		}(),
 		VerifyActions: func() []VerifyAction {
 			if data["verifyActions"] == nil {
 				return nil
@@ -2975,6 +3061,10 @@ func (p UpdateRateModelMasterRequest) ToDict() map[string]interface{} {
 		"lockTime":      p.LockTime,
 		"acquireActions": CastAcquireActionsFromDict(
 			p.AcquireActions,
+		),
+		"cancelMode": p.CancelMode,
+		"cancelAcquireActions": CastAcquireActionsFromDict(
+			p.CancelAcquireActions,
 		),
 		"verifyActions": CastVerifyActionsFromDict(
 			p.VerifyActions,
@@ -5945,15 +6035,16 @@ func (p UpdateCurrentRateMasterFromGitHubRequest) Pointer() *UpdateCurrentRateMa
 }
 
 type CreateAwaitByUserIdRequest struct {
-	ContextStack       *string  `json:"contextStack"`
-	DuplicationAvoider *string  `json:"duplicationAvoider"`
-	NamespaceName      *string  `json:"namespaceName"`
-	UserId             *string  `json:"userId"`
-	RateName           *string  `json:"rateName"`
-	Count              *int32   `json:"count"`
-	Config             []Config `json:"config"`
-	TimeOffsetToken    *string  `json:"timeOffsetToken"`
-	DryRun             *bool    `json:"dryRun"`
+	ContextStack         *string         `json:"contextStack"`
+	DuplicationAvoider   *string         `json:"duplicationAvoider"`
+	NamespaceName        *string         `json:"namespaceName"`
+	UserId               *string         `json:"userId"`
+	RateName             *string         `json:"rateName"`
+	Count                *int32          `json:"count"`
+	Config               []Config        `json:"config"`
+	RevertAcquireActions []AcquireAction `json:"revertAcquireActions"`
+	TimeOffsetToken      *string         `json:"timeOffsetToken"`
+	DryRun               *bool           `json:"dryRun"`
 }
 
 func (p *CreateAwaitByUserIdRequest) UnmarshalJSON(data []byte) error {
@@ -6053,6 +6144,9 @@ func (p *CreateAwaitByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["config"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Config)
 		}
+		if v, ok := d["revertAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevertAcquireActions)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -6125,6 +6219,12 @@ func NewCreateAwaitByUserIdRequestFromDict(data map[string]interface{}) CreateAw
 			}
 			return CastConfigs(core.CastArray(data["config"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -6143,6 +6243,9 @@ func (p CreateAwaitByUserIdRequest) ToDict() map[string]interface{} {
 		"count":         p.Count,
 		"config": CastConfigsFromDict(
 			p.Config,
+		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
 		),
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
@@ -7264,6 +7367,366 @@ func (p AcquireByUserIdRequest) Pointer() *AcquireByUserIdRequest {
 	return &p
 }
 
+type CancelAwaitRequest struct {
+	ContextStack       *string  `json:"contextStack"`
+	DuplicationAvoider *string  `json:"duplicationAvoider"`
+	NamespaceName      *string  `json:"namespaceName"`
+	AccessToken        *string  `json:"accessToken"`
+	AwaitName          *string  `json:"awaitName"`
+	Config             []Config `json:"config"`
+	DryRun             *bool    `json:"dryRun"`
+}
+
+func (p *CancelAwaitRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = CancelAwaitRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = CancelAwaitRequest{}
+	} else {
+		*p = CancelAwaitRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["accessToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AccessToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AccessToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AccessToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AccessToken)
+				}
+			}
+		}
+		if v, ok := d["awaitName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AwaitName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AwaitName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AwaitName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AwaitName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AwaitName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AwaitName)
+				}
+			}
+		}
+		if v, ok := d["config"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Config)
+		}
+	}
+	return nil
+}
+
+func NewCancelAwaitRequestFromJson(data string) (CancelAwaitRequest, error) {
+	req := CancelAwaitRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return CancelAwaitRequest{}, err
+	}
+	return req, nil
+}
+
+func NewCancelAwaitRequestFromDict(data map[string]interface{}) CancelAwaitRequest {
+	return CancelAwaitRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		AccessToken: func() *string {
+			v, ok := data["accessToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["accessToken"])
+		}(),
+		AwaitName: func() *string {
+			v, ok := data["awaitName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["awaitName"])
+		}(),
+		Config: func() []Config {
+			if data["config"] == nil {
+				return nil
+			}
+			return CastConfigs(core.CastArray(data["config"]))
+		}(),
+	}
+}
+
+func (p CancelAwaitRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"accessToken":   p.AccessToken,
+		"awaitName":     p.AwaitName,
+		"config": CastConfigsFromDict(
+			p.Config,
+		),
+	}
+}
+
+func (p CancelAwaitRequest) Pointer() *CancelAwaitRequest {
+	return &p
+}
+
+type CancelAwaitByUserIdRequest struct {
+	ContextStack       *string  `json:"contextStack"`
+	DuplicationAvoider *string  `json:"duplicationAvoider"`
+	NamespaceName      *string  `json:"namespaceName"`
+	UserId             *string  `json:"userId"`
+	AwaitName          *string  `json:"awaitName"`
+	Config             []Config `json:"config"`
+	TimeOffsetToken    *string  `json:"timeOffsetToken"`
+	DryRun             *bool    `json:"dryRun"`
+}
+
+func (p *CancelAwaitByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = CancelAwaitByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = CancelAwaitByUserIdRequest{}
+	} else {
+		*p = CancelAwaitByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["awaitName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AwaitName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AwaitName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AwaitName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AwaitName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AwaitName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AwaitName)
+				}
+			}
+		}
+		if v, ok := d["config"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Config)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewCancelAwaitByUserIdRequestFromJson(data string) (CancelAwaitByUserIdRequest, error) {
+	req := CancelAwaitByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return CancelAwaitByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewCancelAwaitByUserIdRequestFromDict(data map[string]interface{}) CancelAwaitByUserIdRequest {
+	return CancelAwaitByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		AwaitName: func() *string {
+			v, ok := data["awaitName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["awaitName"])
+		}(),
+		Config: func() []Config {
+			if data["config"] == nil {
+				return nil
+			}
+			return CastConfigs(core.CastArray(data["config"]))
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p CancelAwaitByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"userId":        p.UserId,
+		"awaitName":     p.AwaitName,
+		"config": CastConfigsFromDict(
+			p.Config,
+		),
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p CancelAwaitByUserIdRequest) Pointer() *CancelAwaitByUserIdRequest {
+	return &p
+}
+
 type AcquireForceByUserIdRequest struct {
 	ContextStack       *string  `json:"contextStack"`
 	DuplicationAvoider *string  `json:"duplicationAvoider"`
@@ -7696,6 +8159,174 @@ func (p SkipByUserIdRequest) ToDict() map[string]interface{} {
 }
 
 func (p SkipByUserIdRequest) Pointer() *SkipByUserIdRequest {
+	return &p
+}
+
+type RestoreAwaitByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	ExchangeAwait      *Await  `json:"exchangeAwait"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *RestoreAwaitByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = RestoreAwaitByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = RestoreAwaitByUserIdRequest{}
+	} else {
+		*p = RestoreAwaitByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["exchangeAwait"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ExchangeAwait)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewRestoreAwaitByUserIdRequestFromJson(data string) (RestoreAwaitByUserIdRequest, error) {
+	req := RestoreAwaitByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return RestoreAwaitByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewRestoreAwaitByUserIdRequestFromDict(data map[string]interface{}) RestoreAwaitByUserIdRequest {
+	return RestoreAwaitByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		ExchangeAwait: func() *Await {
+			v, ok := data["exchangeAwait"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewAwaitFromDict(core.CastMap(data["exchangeAwait"])).Pointer()
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p RestoreAwaitByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"userId":        p.UserId,
+		"exchangeAwait": func() map[string]interface{} {
+			if p.ExchangeAwait == nil {
+				return nil
+			}
+			return p.ExchangeAwait.ToDict()
+		}(),
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p RestoreAwaitByUserIdRequest) Pointer() *RestoreAwaitByUserIdRequest {
 	return &p
 }
 
@@ -8148,6 +8779,124 @@ func (p CreateAwaitByStampSheetRequest) ToDict() map[string]interface{} {
 }
 
 func (p CreateAwaitByStampSheetRequest) Pointer() *CreateAwaitByStampSheetRequest {
+	return &p
+}
+
+type RestoreAwaitByStampSheetRequest struct {
+	ContextStack *string `json:"contextStack"`
+	StampSheet   *string `json:"stampSheet"`
+	KeyId        *string `json:"keyId"`
+	DryRun       *bool   `json:"dryRun"`
+}
+
+func (p *RestoreAwaitByStampSheetRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = RestoreAwaitByStampSheetRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = RestoreAwaitByStampSheetRequest{}
+	} else {
+		*p = RestoreAwaitByStampSheetRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["stampSheet"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.StampSheet = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.StampSheet = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.StampSheet = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.StampSheet)
+				}
+			}
+		}
+		if v, ok := d["keyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.KeyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.KeyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.KeyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.KeyId)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewRestoreAwaitByStampSheetRequestFromJson(data string) (RestoreAwaitByStampSheetRequest, error) {
+	req := RestoreAwaitByStampSheetRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return RestoreAwaitByStampSheetRequest{}, err
+	}
+	return req, nil
+}
+
+func NewRestoreAwaitByStampSheetRequestFromDict(data map[string]interface{}) RestoreAwaitByStampSheetRequest {
+	return RestoreAwaitByStampSheetRequest{
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		KeyId: func() *string {
+			v, ok := data["keyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["keyId"])
+		}(),
+	}
+}
+
+func (p RestoreAwaitByStampSheetRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"stampSheet": p.StampSheet,
+		"keyId":      p.KeyId,
+	}
+}
+
+func (p RestoreAwaitByStampSheetRequest) Pointer() *RestoreAwaitByStampSheetRequest {
 	return &p
 }
 

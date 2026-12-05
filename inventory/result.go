@@ -4762,10 +4762,11 @@ func (p AcquireItemSetWithGradeByUserIdResult) Pointer() *AcquireItemSetWithGrad
 }
 
 type ConsumeItemSetResult struct {
-	Items     []ItemSet            `json:"items"`
-	ItemModel *ItemModel           `json:"itemModel"`
-	Inventory *Inventory           `json:"inventory"`
-	Metadata  *core.ResultMetadata `json:"metadata"`
+	Items                []ItemSet            `json:"items"`
+	ItemModel            *ItemModel           `json:"itemModel"`
+	Inventory            *Inventory           `json:"inventory"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumeItemSetAsyncResult struct {
@@ -4801,6 +4802,12 @@ func NewConsumeItemSetResultFromDict(data map[string]interface{}) ConsumeItemSet
 			}
 			return NewInventoryFromDict(core.CastMap(data["inventory"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -4828,6 +4835,9 @@ func (p ConsumeItemSetResult) ToDict() map[string]interface{} {
 			}
 			return p.Inventory.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -4842,10 +4852,11 @@ func (p ConsumeItemSetResult) Pointer() *ConsumeItemSetResult {
 }
 
 type ConsumeItemSetByUserIdResult struct {
-	Items     []ItemSet            `json:"items"`
-	ItemModel *ItemModel           `json:"itemModel"`
-	Inventory *Inventory           `json:"inventory"`
-	Metadata  *core.ResultMetadata `json:"metadata"`
+	Items                []ItemSet            `json:"items"`
+	ItemModel            *ItemModel           `json:"itemModel"`
+	Inventory            *Inventory           `json:"inventory"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumeItemSetByUserIdAsyncResult struct {
@@ -4881,6 +4892,12 @@ func NewConsumeItemSetByUserIdResultFromDict(data map[string]interface{}) Consum
 			}
 			return NewInventoryFromDict(core.CastMap(data["inventory"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -4908,6 +4925,9 @@ func (p ConsumeItemSetByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Inventory.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -7164,8 +7184,9 @@ func (p AcquireSimpleItemsByUserIdResult) Pointer() *AcquireSimpleItemsByUserIdR
 }
 
 type ConsumeSimpleItemsResult struct {
-	Items    []SimpleItem         `json:"items"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Items                []SimpleItem         `json:"items"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumeSimpleItemsAsyncResult struct {
@@ -7187,6 +7208,12 @@ func NewConsumeSimpleItemsResultFromDict(data map[string]interface{}) ConsumeSim
 			}
 			return CastSimpleItems(core.CastArray(data["items"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -7202,6 +7229,9 @@ func (p ConsumeSimpleItemsResult) ToDict() map[string]interface{} {
 		"items": CastSimpleItemsFromDict(
 			p.Items,
 		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -7216,8 +7246,9 @@ func (p ConsumeSimpleItemsResult) Pointer() *ConsumeSimpleItemsResult {
 }
 
 type ConsumeSimpleItemsByUserIdResult struct {
-	Items    []SimpleItem         `json:"items"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Items                []SimpleItem         `json:"items"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumeSimpleItemsByUserIdAsyncResult struct {
@@ -7239,6 +7270,12 @@ func NewConsumeSimpleItemsByUserIdResultFromDict(data map[string]interface{}) Co
 			}
 			return CastSimpleItems(core.CastArray(data["items"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -7253,6 +7290,9 @@ func (p ConsumeSimpleItemsByUserIdResult) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"items": CastSimpleItemsFromDict(
 			p.Items,
+		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
 		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
@@ -8022,8 +8062,9 @@ func (p AcquireBigItemByUserIdResult) Pointer() *AcquireBigItemByUserIdResult {
 }
 
 type ConsumeBigItemResult struct {
-	Item     *BigItem             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *BigItem             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumeBigItemAsyncResult struct {
@@ -8046,6 +8087,12 @@ func NewConsumeBigItemResultFromDict(data map[string]interface{}) ConsumeBigItem
 			}
 			return NewBigItemFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -8064,6 +8111,9 @@ func (p ConsumeBigItemResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -8078,8 +8128,9 @@ func (p ConsumeBigItemResult) Pointer() *ConsumeBigItemResult {
 }
 
 type ConsumeBigItemByUserIdResult struct {
-	Item     *BigItem             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *BigItem             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumeBigItemByUserIdAsyncResult struct {
@@ -8102,6 +8153,12 @@ func NewConsumeBigItemByUserIdResultFromDict(data map[string]interface{}) Consum
 			}
 			return NewBigItemFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -8120,6 +8177,9 @@ func (p ConsumeBigItemByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

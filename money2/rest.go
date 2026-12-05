@@ -1906,6 +1906,9 @@ func (p Gs2Money2RestClient) DepositByUserIdAsync(
 		}
 		bodies["depositTransactions"] = _depositTransactions
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -2144,6 +2147,9 @@ func (p Gs2Money2RestClient) WithdrawByUserIdAsync(
 	}
 	if request.PaidOnly != nil {
 		bodies["paidOnly"] = *request.PaidOnly
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack

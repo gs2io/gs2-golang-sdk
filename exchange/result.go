@@ -3091,6 +3091,254 @@ func (p AcquireByUserIdResult) Pointer() *AcquireByUserIdResult {
 	return &p
 }
 
+type CancelAwaitResult struct {
+	Item                      *Await                  `json:"item"`
+	TransactionId             *string                 `json:"transactionId"`
+	StampSheet                *string                 `json:"stampSheet"`
+	StampSheetEncryptionKeyId *string                 `json:"stampSheetEncryptionKeyId"`
+	AutoRunStampSheet         *bool                   `json:"autoRunStampSheet"`
+	AtomicCommit              *bool                   `json:"atomicCommit"`
+	Transaction               *string                 `json:"transaction"`
+	TransactionResult         *core.TransactionResult `json:"transactionResult"`
+	Metadata                  *core.ResultMetadata    `json:"metadata"`
+}
+
+type CancelAwaitAsyncResult struct {
+	result *CancelAwaitResult
+	err    error
+}
+
+func NewCancelAwaitResultFromJson(data string) CancelAwaitResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewCancelAwaitResultFromDict(dict)
+}
+
+func NewCancelAwaitResultFromDict(data map[string]interface{}) CancelAwaitResult {
+	return CancelAwaitResult{
+		Item: func() *Await {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewAwaitFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		TransactionId: func() *string {
+			v, ok := data["transactionId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transactionId"])
+		}(),
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		StampSheetEncryptionKeyId: func() *string {
+			v, ok := data["stampSheetEncryptionKeyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheetEncryptionKeyId"])
+		}(),
+		AutoRunStampSheet: func() *bool {
+			v, ok := data["autoRunStampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["autoRunStampSheet"])
+		}(),
+		AtomicCommit: func() *bool {
+			v, ok := data["atomicCommit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["atomicCommit"])
+		}(),
+		Transaction: func() *string {
+			v, ok := data["transaction"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transaction"])
+		}(),
+		TransactionResult: func() *core.TransactionResult {
+			v, ok := data["transactionResult"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.NewTransactionResultFromDict(core.CastMap(data["transactionResult"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p CancelAwaitResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"transactionId":             p.TransactionId,
+		"stampSheet":                p.StampSheet,
+		"stampSheetEncryptionKeyId": p.StampSheetEncryptionKeyId,
+		"autoRunStampSheet":         p.AutoRunStampSheet,
+		"atomicCommit":              p.AtomicCommit,
+		"transaction":               p.Transaction,
+		"transactionResult": func() map[string]interface{} {
+			if p.TransactionResult == nil {
+				return nil
+			}
+			return p.TransactionResult.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p CancelAwaitResult) Pointer() *CancelAwaitResult {
+	return &p
+}
+
+type CancelAwaitByUserIdResult struct {
+	Item                      *Await                  `json:"item"`
+	TransactionId             *string                 `json:"transactionId"`
+	StampSheet                *string                 `json:"stampSheet"`
+	StampSheetEncryptionKeyId *string                 `json:"stampSheetEncryptionKeyId"`
+	AutoRunStampSheet         *bool                   `json:"autoRunStampSheet"`
+	AtomicCommit              *bool                   `json:"atomicCommit"`
+	Transaction               *string                 `json:"transaction"`
+	TransactionResult         *core.TransactionResult `json:"transactionResult"`
+	Metadata                  *core.ResultMetadata    `json:"metadata"`
+}
+
+type CancelAwaitByUserIdAsyncResult struct {
+	result *CancelAwaitByUserIdResult
+	err    error
+}
+
+func NewCancelAwaitByUserIdResultFromJson(data string) CancelAwaitByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewCancelAwaitByUserIdResultFromDict(dict)
+}
+
+func NewCancelAwaitByUserIdResultFromDict(data map[string]interface{}) CancelAwaitByUserIdResult {
+	return CancelAwaitByUserIdResult{
+		Item: func() *Await {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewAwaitFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		TransactionId: func() *string {
+			v, ok := data["transactionId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transactionId"])
+		}(),
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		StampSheetEncryptionKeyId: func() *string {
+			v, ok := data["stampSheetEncryptionKeyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheetEncryptionKeyId"])
+		}(),
+		AutoRunStampSheet: func() *bool {
+			v, ok := data["autoRunStampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["autoRunStampSheet"])
+		}(),
+		AtomicCommit: func() *bool {
+			v, ok := data["atomicCommit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["atomicCommit"])
+		}(),
+		Transaction: func() *string {
+			v, ok := data["transaction"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transaction"])
+		}(),
+		TransactionResult: func() *core.TransactionResult {
+			v, ok := data["transactionResult"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.NewTransactionResultFromDict(core.CastMap(data["transactionResult"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p CancelAwaitByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"transactionId":             p.TransactionId,
+		"stampSheet":                p.StampSheet,
+		"stampSheetEncryptionKeyId": p.StampSheetEncryptionKeyId,
+		"autoRunStampSheet":         p.AutoRunStampSheet,
+		"atomicCommit":              p.AtomicCommit,
+		"transaction":               p.Transaction,
+		"transactionResult": func() map[string]interface{} {
+			if p.TransactionResult == nil {
+				return nil
+			}
+			return p.TransactionResult.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p CancelAwaitByUserIdResult) Pointer() *CancelAwaitByUserIdResult {
+	return &p
+}
+
 type AcquireForceByUserIdResult struct {
 	Item                      *Await                  `json:"item"`
 	TransactionId             *string                 `json:"transactionId"`
@@ -3271,9 +3519,66 @@ func (p SkipByUserIdResult) Pointer() *SkipByUserIdResult {
 	return &p
 }
 
-type DeleteAwaitResult struct {
+type RestoreAwaitByUserIdResult struct {
 	Item     *Await               `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreAwaitByUserIdAsyncResult struct {
+	result *RestoreAwaitByUserIdResult
+	err    error
+}
+
+func NewRestoreAwaitByUserIdResultFromJson(data string) RestoreAwaitByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreAwaitByUserIdResultFromDict(dict)
+}
+
+func NewRestoreAwaitByUserIdResultFromDict(data map[string]interface{}) RestoreAwaitByUserIdResult {
+	return RestoreAwaitByUserIdResult{
+		Item: func() *Await {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewAwaitFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreAwaitByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreAwaitByUserIdResult) Pointer() *RestoreAwaitByUserIdResult {
+	return &p
+}
+
+type DeleteAwaitResult struct {
+	Item                 *Await               `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteAwaitAsyncResult struct {
@@ -3296,6 +3601,12 @@ func NewDeleteAwaitResultFromDict(data map[string]interface{}) DeleteAwaitResult
 			}
 			return NewAwaitFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3314,6 +3625,9 @@ func (p DeleteAwaitResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3328,8 +3642,9 @@ func (p DeleteAwaitResult) Pointer() *DeleteAwaitResult {
 }
 
 type DeleteAwaitByUserIdResult struct {
-	Item     *Await               `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Await               `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteAwaitByUserIdAsyncResult struct {
@@ -3352,6 +3667,12 @@ func NewDeleteAwaitByUserIdResultFromDict(data map[string]interface{}) DeleteAwa
 			}
 			return NewAwaitFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3370,6 +3691,9 @@ func (p DeleteAwaitByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3436,6 +3760,62 @@ func (p CreateAwaitByStampSheetResult) ToDict() map[string]interface{} {
 }
 
 func (p CreateAwaitByStampSheetResult) Pointer() *CreateAwaitByStampSheetResult {
+	return &p
+}
+
+type RestoreAwaitByStampSheetResult struct {
+	Item     *Await               `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreAwaitByStampSheetAsyncResult struct {
+	result *RestoreAwaitByStampSheetResult
+	err    error
+}
+
+func NewRestoreAwaitByStampSheetResultFromJson(data string) RestoreAwaitByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreAwaitByStampSheetResultFromDict(dict)
+}
+
+func NewRestoreAwaitByStampSheetResultFromDict(data map[string]interface{}) RestoreAwaitByStampSheetResult {
+	return RestoreAwaitByStampSheetResult{
+		Item: func() *Await {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewAwaitFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreAwaitByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreAwaitByStampSheetResult) Pointer() *RestoreAwaitByStampSheetResult {
 	return &p
 }
 

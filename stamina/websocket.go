@@ -4637,6 +4637,9 @@ func (p Gs2StaminaWebSocketClient) ConsumeStaminaByUserIdAsync(
 	if request.ConsumeValue != nil {
 		bodies["consumeValue"] = *request.ConsumeValue
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -4939,6 +4942,9 @@ func (p Gs2StaminaWebSocketClient) RecoverStaminaByUserIdAsync(
 	}
 	if request.RecoverValue != nil {
 		bodies["recoverValue"] = *request.RecoverValue
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken

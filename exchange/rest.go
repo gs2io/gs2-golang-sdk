@@ -1763,6 +1763,16 @@ func (p Gs2ExchangeRestClient) CreateRateModelMasterAsync(
 		}
 		bodies["acquireActions"] = _acquireActions
 	}
+	if request.CancelMode != nil && *request.CancelMode != "" {
+		bodies["cancelMode"] = *request.CancelMode
+	}
+	if request.CancelAcquireActions != nil {
+		var _cancelAcquireActions []interface{}
+		for _, item := range request.CancelAcquireActions {
+			_cancelAcquireActions = append(_cancelAcquireActions, item)
+		}
+		bodies["cancelAcquireActions"] = _cancelAcquireActions
+	}
 	if request.VerifyActions != nil {
 		var _verifyActions []interface{}
 		for _, item := range request.VerifyActions {
@@ -1987,6 +1997,16 @@ func (p Gs2ExchangeRestClient) UpdateRateModelMasterAsync(
 			_acquireActions = append(_acquireActions, item)
 		}
 		bodies["acquireActions"] = _acquireActions
+	}
+	if request.CancelMode != nil && *request.CancelMode != "" {
+		bodies["cancelMode"] = *request.CancelMode
+	}
+	if request.CancelAcquireActions != nil {
+		var _cancelAcquireActions []interface{}
+		for _, item := range request.CancelAcquireActions {
+			_cancelAcquireActions = append(_cancelAcquireActions, item)
+		}
+		bodies["cancelAcquireActions"] = _cancelAcquireActions
 	}
 	if request.VerifyActions != nil {
 		var _verifyActions []interface{}
@@ -4086,6 +4106,13 @@ func (p Gs2ExchangeRestClient) CreateAwaitByUserIdAsync(
 		}
 		bodies["config"] = _config
 	}
+	if request.RevertAcquireActions != nil {
+		var _revertAcquireActions []interface{}
+		for _, item := range request.RevertAcquireActions {
+			_revertAcquireActions = append(_revertAcquireActions, item)
+		}
+		bodies["revertAcquireActions"] = _revertAcquireActions
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -4778,6 +4805,229 @@ func (p Gs2ExchangeRestClient) AcquireByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func cancelAwaitAsyncHandler(
+	client Gs2ExchangeRestClient,
+	job *core.NetworkJob,
+	callback chan<- CancelAwaitAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- CancelAwaitAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result CancelAwaitResult
+	if asyncResult.Err != nil {
+		callback <- CancelAwaitAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- CancelAwaitAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- CancelAwaitAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExchangeRestClient) CancelAwaitAsync(
+	request *CancelAwaitRequest,
+	callback chan<- CancelAwaitAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/exchange/await/{awaitName}/cancel"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.AwaitName != nil && *request.AwaitName != "" {
+		path = strings.ReplaceAll(path, "{awaitName}", core.ToString(*request.AwaitName))
+	} else {
+		path = strings.ReplaceAll(path, "{awaitName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Config != nil {
+		var _config []interface{}
+		for _, item := range request.Config {
+			_config = append(_config, item)
+		}
+		bodies["config"] = _config
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go cancelAwaitAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("exchange", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExchangeRestClient) CancelAwait(
+	request *CancelAwaitRequest,
+) (*CancelAwaitResult, error) {
+	callback := make(chan CancelAwaitAsyncResult, 1)
+	go p.CancelAwaitAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func cancelAwaitByUserIdAsyncHandler(
+	client Gs2ExchangeRestClient,
+	job *core.NetworkJob,
+	callback chan<- CancelAwaitByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- CancelAwaitByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result CancelAwaitByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- CancelAwaitByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- CancelAwaitByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- CancelAwaitByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExchangeRestClient) CancelAwaitByUserIdAsync(
+	request *CancelAwaitByUserIdRequest,
+	callback chan<- CancelAwaitByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/exchange/await/{awaitName}/cancel"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.AwaitName != nil && *request.AwaitName != "" {
+		path = strings.ReplaceAll(path, "{awaitName}", core.ToString(*request.AwaitName))
+	} else {
+		path = strings.ReplaceAll(path, "{awaitName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Config != nil {
+		var _config []interface{}
+		for _, item := range request.Config {
+			_config = append(_config, item)
+		}
+		bodies["config"] = _config
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go cancelAwaitByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("exchange", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExchangeRestClient) CancelAwaitByUserId(
+	request *CancelAwaitByUserIdRequest,
+) (*CancelAwaitByUserIdResult, error) {
+	callback := make(chan CancelAwaitByUserIdAsyncResult, 1)
+	go p.CancelAwaitByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func acquireForceByUserIdAsyncHandler(
 	client Gs2ExchangeRestClient,
 	job *core.NetworkJob,
@@ -5001,6 +5251,111 @@ func (p Gs2ExchangeRestClient) SkipByUserId(
 ) (*SkipByUserIdResult, error) {
 	callback := make(chan SkipByUserIdAsyncResult, 1)
 	go p.SkipByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func restoreAwaitByUserIdAsyncHandler(
+	client Gs2ExchangeRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreAwaitByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreAwaitByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreAwaitByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- RestoreAwaitByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreAwaitByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreAwaitByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExchangeRestClient) RestoreAwaitByUserIdAsync(
+	request *RestoreAwaitByUserIdRequest,
+	callback chan<- RestoreAwaitByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/exchange/await/restore"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.ExchangeAwait != nil {
+		bodies["exchangeAwait"] = request.ExchangeAwait.ToDict()
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreAwaitByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("exchange", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExchangeRestClient) RestoreAwaitByUserId(
+	request *RestoreAwaitByUserIdRequest,
+) (*RestoreAwaitByUserIdResult, error) {
+	callback := make(chan RestoreAwaitByUserIdAsyncResult, 1)
+	go p.RestoreAwaitByUserIdAsync(
 		request,
 		callback,
 	)
@@ -5302,6 +5657,98 @@ func (p Gs2ExchangeRestClient) CreateAwaitByStampSheet(
 ) (*CreateAwaitByStampSheetResult, error) {
 	callback := make(chan CreateAwaitByStampSheetAsyncResult, 1)
 	go p.CreateAwaitByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func restoreAwaitByStampSheetAsyncHandler(
+	client Gs2ExchangeRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreAwaitByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreAwaitByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreAwaitByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- RestoreAwaitByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreAwaitByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreAwaitByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExchangeRestClient) RestoreAwaitByStampSheetAsync(
+	request *RestoreAwaitByStampSheetRequest,
+	callback chan<- RestoreAwaitByStampSheetAsyncResult,
+) {
+	path := "/stamp/await/restore"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreAwaitByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("exchange", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExchangeRestClient) RestoreAwaitByStampSheet(
+	request *RestoreAwaitByStampSheetRequest,
+) (*RestoreAwaitByStampSheetResult, error) {
+	callback := make(chan RestoreAwaitByStampSheetAsyncResult, 1)
+	go p.RestoreAwaitByStampSheetAsync(
 		request,
 		callback,
 	)

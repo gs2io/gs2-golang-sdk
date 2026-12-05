@@ -2248,9 +2248,10 @@ func (p BatchExecuteApiResult) Pointer() *BatchExecuteApiResult {
 }
 
 type IfExpressionByUserIdResult struct {
-	Item             *TransactionResult   `json:"item"`
-	ExpressionResult *bool                `json:"expressionResult"`
-	Metadata         *core.ResultMetadata `json:"metadata"`
+	Item                 *TransactionResult   `json:"item"`
+	ExpressionResult     *bool                `json:"expressionResult"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type IfExpressionByUserIdAsyncResult struct {
@@ -2280,6 +2281,12 @@ func NewIfExpressionByUserIdResultFromDict(data map[string]interface{}) IfExpres
 			}
 			return core.CastBool(data["expressionResult"])
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2299,6 +2306,9 @@ func (p IfExpressionByUserIdResult) ToDict() map[string]interface{} {
 			return p.Item.ToDict()
 		}(),
 		"expressionResult": p.ExpressionResult,
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

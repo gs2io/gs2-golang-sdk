@@ -3837,6 +3837,9 @@ func (p Gs2ExperienceRestClient) AddExperienceByUserIdAsync(
 	if request.TruncateExperienceWhenRankUp != nil {
 		bodies["truncateExperienceWhenRankUp"] = *request.TruncateExperienceWhenRankUp
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -4061,6 +4064,9 @@ func (p Gs2ExperienceRestClient) SubExperienceByUserIdAsync(
 	var bodies = core.Bodies{}
 	if request.ExperienceValue != nil {
 		bodies["experienceValue"] = *request.ExperienceValue
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack

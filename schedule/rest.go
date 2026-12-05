@@ -2405,6 +2405,12 @@ func (p Gs2ScheduleRestClient) TriggerByUserIdAsync(
 	if request.EventId != nil && *request.EventId != "" {
 		bodies["eventId"] = *request.EventId
 	}
+	if request.TriggeredAt != nil {
+		bodies["triggeredAt"] = *request.TriggeredAt
+	}
+	if request.ExpiresAt != nil {
+		bodies["expiresAt"] = *request.ExpiresAt
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}

@@ -1030,9 +1030,10 @@ func (p DepositByUserIdResult) Pointer() *DepositByUserIdResult {
 }
 
 type WithdrawResult struct {
-	Item     *Wallet              `json:"item"`
-	Price    *float32             `json:"price"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Wallet              `json:"item"`
+	Price                *float32             `json:"price"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type WithdrawAsyncResult struct {
@@ -1062,6 +1063,12 @@ func NewWithdrawResultFromDict(data map[string]interface{}) WithdrawResult {
 			}
 			return core.CastFloat32(data["price"])
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1081,6 +1088,9 @@ func (p WithdrawResult) ToDict() map[string]interface{} {
 			return p.Item.ToDict()
 		}(),
 		"price": p.Price,
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1095,9 +1105,10 @@ func (p WithdrawResult) Pointer() *WithdrawResult {
 }
 
 type WithdrawByUserIdResult struct {
-	Item     *Wallet              `json:"item"`
-	Price    *float32             `json:"price"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Wallet              `json:"item"`
+	Price                *float32             `json:"price"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type WithdrawByUserIdAsyncResult struct {
@@ -1127,6 +1138,12 @@ func NewWithdrawByUserIdResultFromDict(data map[string]interface{}) WithdrawByUs
 			}
 			return core.CastFloat32(data["price"])
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1146,6 +1163,9 @@ func (p WithdrawByUserIdResult) ToDict() map[string]interface{} {
 			return p.Item.ToDict()
 		}(),
 		"price": p.Price,
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1407,8 +1427,9 @@ func (p GetByUserIdAndTransactionIdResult) Pointer() *GetByUserIdAndTransactionI
 }
 
 type RecordReceiptResult struct {
-	Item     *Receipt             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Receipt             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type RecordReceiptAsyncResult struct {
@@ -1431,6 +1452,12 @@ func NewRecordReceiptResultFromDict(data map[string]interface{}) RecordReceiptRe
 			}
 			return NewReceiptFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1449,6 +1476,9 @@ func (p RecordReceiptResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

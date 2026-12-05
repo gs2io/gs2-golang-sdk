@@ -974,8 +974,9 @@ func (p GetCounterByUserIdResult) Pointer() *GetCounterByUserIdResult {
 }
 
 type CountUpResult struct {
-	Item     *Counter             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Counter             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type CountUpAsyncResult struct {
@@ -998,6 +999,12 @@ func NewCountUpResultFromDict(data map[string]interface{}) CountUpResult {
 			}
 			return NewCounterFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1016,6 +1023,9 @@ func (p CountUpResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1030,8 +1040,9 @@ func (p CountUpResult) Pointer() *CountUpResult {
 }
 
 type CountUpByUserIdResult struct {
-	Item     *Counter             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Counter             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type CountUpByUserIdAsyncResult struct {
@@ -1054,6 +1065,12 @@ func NewCountUpByUserIdResultFromDict(data map[string]interface{}) CountUpByUser
 			}
 			return NewCounterFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1072,6 +1089,9 @@ func (p CountUpByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

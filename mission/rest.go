@@ -1047,6 +1047,120 @@ func (p Gs2MissionRestClient) RevertReceiveByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func batchRevertReceiveByUserIdAsyncHandler(
+	client Gs2MissionRestClient,
+	job *core.NetworkJob,
+	callback chan<- BatchRevertReceiveByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- BatchRevertReceiveByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result BatchRevertReceiveByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- BatchRevertReceiveByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- BatchRevertReceiveByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- BatchRevertReceiveByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2MissionRestClient) BatchRevertReceiveByUserIdAsync(
+	request *BatchRevertReceiveByUserIdRequest,
+	callback chan<- BatchRevertReceiveByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/complete/group/{missionGroupName}/task/any/revert/batch"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.MissionGroupName != nil && *request.MissionGroupName != "" {
+		path = strings.ReplaceAll(path, "{missionGroupName}", core.ToString(*request.MissionGroupName))
+	} else {
+		path = strings.ReplaceAll(path, "{missionGroupName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.MissionTaskNames != nil {
+		var _missionTaskNames []interface{}
+		for _, item := range request.MissionTaskNames {
+			_missionTaskNames = append(_missionTaskNames, item)
+		}
+		bodies["missionTaskNames"] = _missionTaskNames
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go batchRevertReceiveByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("mission", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2MissionRestClient) BatchRevertReceiveByUserId(
+	request *BatchRevertReceiveByUserIdRequest,
+) (*BatchRevertReceiveByUserIdResult, error) {
+	callback := make(chan BatchRevertReceiveByUserIdAsyncResult, 1)
+	go p.BatchRevertReceiveByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func getCompleteAsyncHandler(
 	client Gs2MissionRestClient,
 	job *core.NetworkJob,
@@ -2074,6 +2188,98 @@ func (p Gs2MissionRestClient) RevertReceiveByStampSheet(
 ) (*RevertReceiveByStampSheetResult, error) {
 	callback := make(chan RevertReceiveByStampSheetAsyncResult, 1)
 	go p.RevertReceiveByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func batchRevertReceiveByStampSheetAsyncHandler(
+	client Gs2MissionRestClient,
+	job *core.NetworkJob,
+	callback chan<- BatchRevertReceiveByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- BatchRevertReceiveByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result BatchRevertReceiveByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- BatchRevertReceiveByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- BatchRevertReceiveByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- BatchRevertReceiveByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2MissionRestClient) BatchRevertReceiveByStampSheetAsync(
+	request *BatchRevertReceiveByStampSheetRequest,
+	callback chan<- BatchRevertReceiveByStampSheetAsyncResult,
+) {
+	path := "/stamp/revert/batch"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go batchRevertReceiveByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("mission", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2MissionRestClient) BatchRevertReceiveByStampSheet(
+	request *BatchRevertReceiveByStampSheetRequest,
+) (*BatchRevertReceiveByStampSheetResult, error) {
+	callback := make(chan BatchRevertReceiveByStampSheetAsyncResult, 1)
+	go p.BatchRevertReceiveByStampSheetAsync(
 		request,
 		callback,
 	)

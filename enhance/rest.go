@@ -4299,6 +4299,111 @@ func (p Gs2EnhanceRestClient) EndByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func restoreProgressByUserIdAsyncHandler(
+	client Gs2EnhanceRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreProgressByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreProgressByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreProgressByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- RestoreProgressByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreProgressByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreProgressByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2EnhanceRestClient) RestoreProgressByUserIdAsync(
+	request *RestoreProgressByUserIdRequest,
+	callback chan<- RestoreProgressByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/progress/restore"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Progress != nil {
+		bodies["progress"] = request.Progress.ToDict()
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreProgressByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("enhance", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2EnhanceRestClient) RestoreProgressByUserId(
+	request *RestoreProgressByUserIdRequest,
+) (*RestoreProgressByUserIdResult, error) {
+	callback := make(chan RestoreProgressByUserIdAsyncResult, 1)
+	go p.RestoreProgressByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func deleteProgressAsyncHandler(
 	client Gs2EnhanceRestClient,
 	job *core.NetworkJob,
@@ -4583,6 +4688,98 @@ func (p Gs2EnhanceRestClient) CreateProgressByStampSheet(
 ) (*CreateProgressByStampSheetResult, error) {
 	callback := make(chan CreateProgressByStampSheetAsyncResult, 1)
 	go p.CreateProgressByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func restoreProgressByStampSheetAsyncHandler(
+	client Gs2EnhanceRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreProgressByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreProgressByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreProgressByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- RestoreProgressByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreProgressByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreProgressByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2EnhanceRestClient) RestoreProgressByStampSheetAsync(
+	request *RestoreProgressByStampSheetRequest,
+	callback chan<- RestoreProgressByStampSheetAsyncResult,
+) {
+	path := "/stamp/progress/restore"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreProgressByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("enhance", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2EnhanceRestClient) RestoreProgressByStampSheet(
+	request *RestoreProgressByStampSheetRequest,
+) (*RestoreProgressByStampSheetResult, error) {
+	callback := make(chan RestoreProgressByStampSheetAsyncResult, 1)
+	go p.RestoreProgressByStampSheetAsync(
 		request,
 		callback,
 	)

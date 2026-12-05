@@ -4156,6 +4156,106 @@ func (p Gs2EnhanceWebSocketClient) EndByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2EnhanceWebSocketClient) restoreProgressByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RestoreProgressByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreProgressByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreProgressByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreProgressByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RestoreProgressByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2EnhanceWebSocketClient) RestoreProgressByUserIdAsync(
+	request *RestoreProgressByUserIdRequest,
+	callback chan<- RestoreProgressByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "enhance",
+			"component":   "progress",
+			"function":    "restoreProgressByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.Progress != nil {
+		bodies["progress"] = request.Progress.ToDict()
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.restoreProgressByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2EnhanceWebSocketClient) RestoreProgressByUserId(
+	request *RestoreProgressByUserIdRequest,
+) (*RestoreProgressByUserIdResult, error) {
+	callback := make(chan RestoreProgressByUserIdAsyncResult, 1)
+	go p.RestoreProgressByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2EnhanceWebSocketClient) deleteProgressAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- DeleteProgressAsyncResult,
@@ -4434,6 +4534,97 @@ func (p Gs2EnhanceWebSocketClient) CreateProgressByStampSheet(
 ) (*CreateProgressByStampSheetResult, error) {
 	callback := make(chan CreateProgressByStampSheetAsyncResult, 1)
 	go p.CreateProgressByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2EnhanceWebSocketClient) restoreProgressByStampSheetAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RestoreProgressByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreProgressByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreProgressByStampSheetResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreProgressByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RestoreProgressByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2EnhanceWebSocketClient) RestoreProgressByStampSheetAsync(
+	request *RestoreProgressByStampSheetRequest,
+	callback chan<- RestoreProgressByStampSheetAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "enhance",
+			"component":   "progress",
+			"function":    "restoreProgressByStampSheet",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.restoreProgressByStampSheetAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2EnhanceWebSocketClient) RestoreProgressByStampSheet(
+	request *RestoreProgressByStampSheetRequest,
+) (*RestoreProgressByStampSheetResult, error) {
+	callback := make(chan RestoreProgressByStampSheetAsyncResult, 1)
+	go p.RestoreProgressByStampSheetAsync(
 		request,
 		callback,
 	)

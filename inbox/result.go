@@ -1134,8 +1134,9 @@ func (p ReceiveGlobalMessageByUserIdResult) Pointer() *ReceiveGlobalMessageByUse
 }
 
 type OpenMessageResult struct {
-	Item     *Message             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Message             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type OpenMessageAsyncResult struct {
@@ -1158,6 +1159,12 @@ func NewOpenMessageResultFromDict(data map[string]interface{}) OpenMessageResult
 			}
 			return NewMessageFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1176,6 +1183,9 @@ func (p OpenMessageResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1190,8 +1200,9 @@ func (p OpenMessageResult) Pointer() *OpenMessageResult {
 }
 
 type OpenMessageByUserIdResult struct {
-	Item     *Message             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Message             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type OpenMessageByUserIdAsyncResult struct {
@@ -1214,6 +1225,12 @@ func NewOpenMessageByUserIdResultFromDict(data map[string]interface{}) OpenMessa
 			}
 			return NewMessageFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1232,6 +1249,9 @@ func (p OpenMessageByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1789,9 +1809,66 @@ func (p BatchReadMessagesByUserIdResult) Pointer() *BatchReadMessagesByUserIdRes
 	return &p
 }
 
-type DeleteMessageResult struct {
+type RestoreMessageByUserIdResult struct {
 	Item     *Message             `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreMessageByUserIdAsyncResult struct {
+	result *RestoreMessageByUserIdResult
+	err    error
+}
+
+func NewRestoreMessageByUserIdResultFromJson(data string) RestoreMessageByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreMessageByUserIdResultFromDict(dict)
+}
+
+func NewRestoreMessageByUserIdResultFromDict(data map[string]interface{}) RestoreMessageByUserIdResult {
+	return RestoreMessageByUserIdResult{
+		Item: func() *Message {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMessageFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreMessageByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreMessageByUserIdResult) Pointer() *RestoreMessageByUserIdResult {
+	return &p
+}
+
+type DeleteMessageResult struct {
+	Item                 *Message             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteMessageAsyncResult struct {
@@ -1814,6 +1891,12 @@ func NewDeleteMessageResultFromDict(data map[string]interface{}) DeleteMessageRe
 			}
 			return NewMessageFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1832,6 +1915,9 @@ func (p DeleteMessageResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1846,8 +1932,9 @@ func (p DeleteMessageResult) Pointer() *DeleteMessageResult {
 }
 
 type DeleteMessageByUserIdResult struct {
-	Item     *Message             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Message             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteMessageByUserIdAsyncResult struct {
@@ -1870,6 +1957,12 @@ func NewDeleteMessageByUserIdResultFromDict(data map[string]interface{}) DeleteM
 			}
 			return NewMessageFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1888,6 +1981,9 @@ func (p DeleteMessageByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1954,6 +2050,118 @@ func (p SendByStampSheetResult) ToDict() map[string]interface{} {
 }
 
 func (p SendByStampSheetResult) Pointer() *SendByStampSheetResult {
+	return &p
+}
+
+type CloseByStampSheetResult struct {
+	Item     *Message             `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type CloseByStampSheetAsyncResult struct {
+	result *CloseByStampSheetResult
+	err    error
+}
+
+func NewCloseByStampSheetResultFromJson(data string) CloseByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewCloseByStampSheetResultFromDict(dict)
+}
+
+func NewCloseByStampSheetResultFromDict(data map[string]interface{}) CloseByStampSheetResult {
+	return CloseByStampSheetResult{
+		Item: func() *Message {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMessageFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p CloseByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p CloseByStampSheetResult) Pointer() *CloseByStampSheetResult {
+	return &p
+}
+
+type RestoreByStampSheetResult struct {
+	Item     *Message             `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreByStampSheetAsyncResult struct {
+	result *RestoreByStampSheetResult
+	err    error
+}
+
+func NewRestoreByStampSheetResultFromJson(data string) RestoreByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreByStampSheetResultFromDict(dict)
+}
+
+func NewRestoreByStampSheetResultFromDict(data map[string]interface{}) RestoreByStampSheetResult {
+	return RestoreByStampSheetResult{
+		Item: func() *Message {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMessageFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreByStampSheetResult) Pointer() *RestoreByStampSheetResult {
 	return &p
 }
 

@@ -2140,8 +2140,9 @@ func (p AddExperienceByUserIdResult) Pointer() *AddExperienceByUserIdResult {
 }
 
 type SubExperienceResult struct {
-	Item     *Status              `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Status              `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type SubExperienceAsyncResult struct {
@@ -2164,6 +2165,12 @@ func NewSubExperienceResultFromDict(data map[string]interface{}) SubExperienceRe
 			}
 			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2182,6 +2189,9 @@ func (p SubExperienceResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2196,8 +2206,9 @@ func (p SubExperienceResult) Pointer() *SubExperienceResult {
 }
 
 type SubExperienceByUserIdResult struct {
-	Item     *Status              `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Status              `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type SubExperienceByUserIdAsyncResult struct {
@@ -2220,6 +2231,12 @@ func NewSubExperienceByUserIdResultFromDict(data map[string]interface{}) SubExpe
 			}
 			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2238,6 +2255,9 @@ func (p SubExperienceByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2378,8 +2398,9 @@ func (p AddRankCapByUserIdResult) Pointer() *AddRankCapByUserIdResult {
 }
 
 type SubRankCapResult struct {
-	Item     *Status              `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Status              `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type SubRankCapAsyncResult struct {
@@ -2402,6 +2423,12 @@ func NewSubRankCapResultFromDict(data map[string]interface{}) SubRankCapResult {
 			}
 			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2420,6 +2447,9 @@ func (p SubRankCapResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2434,8 +2464,9 @@ func (p SubRankCapResult) Pointer() *SubRankCapResult {
 }
 
 type SubRankCapByUserIdResult struct {
-	Item     *Status              `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Status              `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type SubRankCapByUserIdAsyncResult struct {
@@ -2458,6 +2489,12 @@ func NewSubRankCapByUserIdResultFromDict(data map[string]interface{}) SubRankCap
 			}
 			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2476,6 +2513,9 @@ func (p SubRankCapByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -4012,9 +4052,10 @@ func (p AddLevelSyncCapacityByUserIdResult) Pointer() *AddLevelSyncCapacityByUse
 }
 
 type SubLevelSyncCapacityResult struct {
-	Item            *LevelSync           `json:"item"`
-	ExperienceModel *ExperienceModel     `json:"experienceModel"`
-	Metadata        *core.ResultMetadata `json:"metadata"`
+	Item                 *LevelSync           `json:"item"`
+	ExperienceModel      *ExperienceModel     `json:"experienceModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type SubLevelSyncCapacityAsyncResult struct {
@@ -4044,6 +4085,12 @@ func NewSubLevelSyncCapacityResultFromDict(data map[string]interface{}) SubLevel
 			}
 			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -4068,6 +4115,9 @@ func (p SubLevelSyncCapacityResult) ToDict() map[string]interface{} {
 			}
 			return p.ExperienceModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -4082,9 +4132,10 @@ func (p SubLevelSyncCapacityResult) Pointer() *SubLevelSyncCapacityResult {
 }
 
 type SubLevelSyncCapacityByUserIdResult struct {
-	Item            *LevelSync           `json:"item"`
-	ExperienceModel *ExperienceModel     `json:"experienceModel"`
-	Metadata        *core.ResultMetadata `json:"metadata"`
+	Item                 *LevelSync           `json:"item"`
+	ExperienceModel      *ExperienceModel     `json:"experienceModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type SubLevelSyncCapacityByUserIdAsyncResult struct {
@@ -4114,6 +4165,12 @@ func NewSubLevelSyncCapacityByUserIdResultFromDict(data map[string]interface{}) 
 			}
 			return NewExperienceModelFromDict(core.CastMap(data["experienceModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -4138,6 +4195,9 @@ func (p SubLevelSyncCapacityByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.ExperienceModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

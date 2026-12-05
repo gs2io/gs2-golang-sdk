@@ -1483,8 +1483,9 @@ func (p ExtendTriggerByStampSheetResult) Pointer() *ExtendTriggerByStampSheetRes
 }
 
 type DeleteTriggerResult struct {
-	Item     *Trigger             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Trigger             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteTriggerAsyncResult struct {
@@ -1507,6 +1508,12 @@ func NewDeleteTriggerResultFromDict(data map[string]interface{}) DeleteTriggerRe
 			}
 			return NewTriggerFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1525,6 +1532,9 @@ func (p DeleteTriggerResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1539,8 +1549,9 @@ func (p DeleteTriggerResult) Pointer() *DeleteTriggerResult {
 }
 
 type DeleteTriggerByUserIdResult struct {
-	Item     *Trigger             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Trigger             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteTriggerByUserIdAsyncResult struct {
@@ -1563,6 +1574,12 @@ func NewDeleteTriggerByUserIdResultFromDict(data map[string]interface{}) DeleteT
 			}
 			return NewTriggerFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1581,6 +1598,9 @@ func (p DeleteTriggerByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

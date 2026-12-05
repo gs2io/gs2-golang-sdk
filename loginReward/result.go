@@ -2371,9 +2371,10 @@ func (p DeleteReceiveStatusByStampSheetResult) Pointer() *DeleteReceiveStatusByS
 }
 
 type MarkReceivedResult struct {
-	Item       *ReceiveStatus       `json:"item"`
-	BonusModel *BonusModel          `json:"bonusModel"`
-	Metadata   *core.ResultMetadata `json:"metadata"`
+	Item                 *ReceiveStatus       `json:"item"`
+	BonusModel           *BonusModel          `json:"bonusModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type MarkReceivedAsyncResult struct {
@@ -2403,6 +2404,12 @@ func NewMarkReceivedResultFromDict(data map[string]interface{}) MarkReceivedResu
 			}
 			return NewBonusModelFromDict(core.CastMap(data["bonusModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2427,6 +2434,9 @@ func (p MarkReceivedResult) ToDict() map[string]interface{} {
 			}
 			return p.BonusModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2441,9 +2451,10 @@ func (p MarkReceivedResult) Pointer() *MarkReceivedResult {
 }
 
 type MarkReceivedByUserIdResult struct {
-	Item       *ReceiveStatus       `json:"item"`
-	BonusModel *BonusModel          `json:"bonusModel"`
-	Metadata   *core.ResultMetadata `json:"metadata"`
+	Item                 *ReceiveStatus       `json:"item"`
+	BonusModel           *BonusModel          `json:"bonusModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type MarkReceivedByUserIdAsyncResult struct {
@@ -2473,6 +2484,12 @@ func NewMarkReceivedByUserIdResultFromDict(data map[string]interface{}) MarkRece
 			}
 			return NewBonusModelFromDict(core.CastMap(data["bonusModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2497,6 +2514,9 @@ func (p MarkReceivedByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.BonusModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

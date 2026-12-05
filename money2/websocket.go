@@ -1849,6 +1849,9 @@ func (p Gs2Money2WebSocketClient) DepositByUserIdAsync(
 		}
 		bodies["depositTransactions"] = _depositTransactions
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -2078,6 +2081,9 @@ func (p Gs2Money2WebSocketClient) WithdrawByUserIdAsync(
 	}
 	if request.PaidOnly != nil {
 		bodies["paidOnly"] = *request.PaidOnly
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken

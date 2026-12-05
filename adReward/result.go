@@ -908,8 +908,9 @@ func (p AcquirePointByUserIdResult) Pointer() *AcquirePointByUserIdResult {
 }
 
 type ConsumePointResult struct {
-	Item     *Point               `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Point               `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumePointAsyncResult struct {
@@ -932,6 +933,12 @@ func NewConsumePointResultFromDict(data map[string]interface{}) ConsumePointResu
 			}
 			return NewPointFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -950,6 +957,9 @@ func (p ConsumePointResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -964,8 +974,9 @@ func (p ConsumePointResult) Pointer() *ConsumePointResult {
 }
 
 type ConsumePointByUserIdResult struct {
-	Item     *Point               `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Point               `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ConsumePointByUserIdAsyncResult struct {
@@ -988,6 +999,12 @@ func NewConsumePointByUserIdResultFromDict(data map[string]interface{}) ConsumeP
 			}
 			return NewPointFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1006,6 +1023,9 @@ func (p ConsumePointByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

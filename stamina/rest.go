@@ -4841,6 +4841,9 @@ func (p Gs2StaminaRestClient) ConsumeStaminaByUserIdAsync(
 	if request.ConsumeValue != nil {
 		bodies["consumeValue"] = *request.ConsumeValue
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -5159,6 +5162,9 @@ func (p Gs2StaminaRestClient) RecoverStaminaByUserIdAsync(
 	var bodies = core.Bodies{}
 	if request.RecoverValue != nil {
 		bodies["recoverValue"] = *request.RecoverValue
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack

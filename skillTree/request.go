@@ -2135,7 +2135,6 @@ type CreateNodeModelMasterRequest struct {
 	Metadata              *string         `json:"metadata"`
 	ReleaseVerifyActions  []VerifyAction  `json:"releaseVerifyActions"`
 	ReleaseConsumeActions []ConsumeAction `json:"releaseConsumeActions"`
-	RestrainReturnRate    *float32        `json:"restrainReturnRate"`
 	PremiseNodeNames      []*string       `json:"premiseNodeNames"`
 	DryRun                *bool           `json:"dryRun"`
 }
@@ -2260,9 +2259,6 @@ func (p *CreateNodeModelMasterRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["releaseConsumeActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ReleaseConsumeActions)
 		}
-		if v, ok := d["restrainReturnRate"]; ok && v != nil {
-			_ = json.Unmarshal(*v, &p.RestrainReturnRate)
-		}
 		if v, ok := d["premiseNodeNames"]; ok && v != nil {
 			var v2 []interface{}
 			if err := json.Unmarshal(*v, &v2); err == nil {
@@ -2344,13 +2340,6 @@ func NewCreateNodeModelMasterRequestFromDict(data map[string]interface{}) Create
 			}
 			return CastConsumeActions(core.CastArray(data["releaseConsumeActions"]))
 		}(),
-		RestrainReturnRate: func() *float32 {
-			v, ok := data["restrainReturnRate"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastFloat32(data["restrainReturnRate"])
-		}(),
 		PremiseNodeNames: func() []*string {
 			v, ok := data["premiseNodeNames"]
 			if !ok || v == nil {
@@ -2373,7 +2362,6 @@ func (p CreateNodeModelMasterRequest) ToDict() map[string]interface{} {
 		"releaseConsumeActions": CastConsumeActionsFromDict(
 			p.ReleaseConsumeActions,
 		),
-		"restrainReturnRate": p.RestrainReturnRate,
 		"premiseNodeNames": core.CastStringsFromDict(
 			p.PremiseNodeNames,
 		),
@@ -2510,7 +2498,6 @@ type UpdateNodeModelMasterRequest struct {
 	Metadata              *string         `json:"metadata"`
 	ReleaseVerifyActions  []VerifyAction  `json:"releaseVerifyActions"`
 	ReleaseConsumeActions []ConsumeAction `json:"releaseConsumeActions"`
-	RestrainReturnRate    *float32        `json:"restrainReturnRate"`
 	PremiseNodeNames      []*string       `json:"premiseNodeNames"`
 	DryRun                *bool           `json:"dryRun"`
 }
@@ -2635,9 +2622,6 @@ func (p *UpdateNodeModelMasterRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["releaseConsumeActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ReleaseConsumeActions)
 		}
-		if v, ok := d["restrainReturnRate"]; ok && v != nil {
-			_ = json.Unmarshal(*v, &p.RestrainReturnRate)
-		}
 		if v, ok := d["premiseNodeNames"]; ok && v != nil {
 			var v2 []interface{}
 			if err := json.Unmarshal(*v, &v2); err == nil {
@@ -2719,13 +2703,6 @@ func NewUpdateNodeModelMasterRequestFromDict(data map[string]interface{}) Update
 			}
 			return CastConsumeActions(core.CastArray(data["releaseConsumeActions"]))
 		}(),
-		RestrainReturnRate: func() *float32 {
-			v, ok := data["restrainReturnRate"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastFloat32(data["restrainReturnRate"])
-		}(),
 		PremiseNodeNames: func() []*string {
 			v, ok := data["premiseNodeNames"]
 			if !ok || v == nil {
@@ -2748,7 +2725,6 @@ func (p UpdateNodeModelMasterRequest) ToDict() map[string]interface{} {
 		"releaseConsumeActions": CastConsumeActionsFromDict(
 			p.ReleaseConsumeActions,
 		),
-		"restrainReturnRate": p.RestrainReturnRate,
 		"premiseNodeNames": core.CastStringsFromDict(
 			p.PremiseNodeNames,
 		),
@@ -2878,14 +2854,15 @@ func (p DeleteNodeModelMasterRequest) Pointer() *DeleteNodeModelMasterRequest {
 }
 
 type MarkReleaseByUserIdRequest struct {
-	ContextStack       *string   `json:"contextStack"`
-	DuplicationAvoider *string   `json:"duplicationAvoider"`
-	NamespaceName      *string   `json:"namespaceName"`
-	UserId             *string   `json:"userId"`
-	PropertyId         *string   `json:"propertyId"`
-	NodeModelNames     []*string `json:"nodeModelNames"`
-	TimeOffsetToken    *string   `json:"timeOffsetToken"`
-	DryRun             *bool     `json:"dryRun"`
+	ContextStack         *string         `json:"contextStack"`
+	DuplicationAvoider   *string         `json:"duplicationAvoider"`
+	NamespaceName        *string         `json:"namespaceName"`
+	UserId               *string         `json:"userId"`
+	PropertyId           *string         `json:"propertyId"`
+	NodeModelNames       []*string       `json:"nodeModelNames"`
+	RevertAcquireActions []AcquireAction `json:"revertAcquireActions"`
+	TimeOffsetToken      *string         `json:"timeOffsetToken"`
+	DryRun               *bool           `json:"dryRun"`
 }
 
 func (p *MarkReleaseByUserIdRequest) UnmarshalJSON(data []byte) error {
@@ -3005,6 +2982,9 @@ func (p *MarkReleaseByUserIdRequest) UnmarshalJSON(data []byte) error {
 				p.NodeModelNames = l
 			}
 		}
+		if v, ok := d["revertAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevertAcquireActions)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -3071,6 +3051,12 @@ func NewMarkReleaseByUserIdRequestFromDict(data map[string]interface{}) MarkRele
 			}
 			return core.CastStrings(core.CastArray(v))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -3088,6 +3074,9 @@ func (p MarkReleaseByUserIdRequest) ToDict() map[string]interface{} {
 		"propertyId":    p.PropertyId,
 		"nodeModelNames": core.CastStringsFromDict(
 			p.NodeModelNames,
+		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
 		),
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
@@ -3528,848 +3517,6 @@ func (p ReleaseByUserIdRequest) ToDict() map[string]interface{} {
 }
 
 func (p ReleaseByUserIdRequest) Pointer() *ReleaseByUserIdRequest {
-	return &p
-}
-
-type MarkRestrainRequest struct {
-	ContextStack       *string   `json:"contextStack"`
-	DuplicationAvoider *string   `json:"duplicationAvoider"`
-	NamespaceName      *string   `json:"namespaceName"`
-	AccessToken        *string   `json:"accessToken"`
-	PropertyId         *string   `json:"propertyId"`
-	NodeModelNames     []*string `json:"nodeModelNames"`
-	DryRun             *bool     `json:"dryRun"`
-}
-
-func (p *MarkRestrainRequest) UnmarshalJSON(data []byte) error {
-	str := string(data)
-	if len(str) == 0 {
-		*p = MarkRestrainRequest{}
-		return nil
-	}
-	if str[0] == '"' {
-		var strVal string
-		err := json.Unmarshal(data, &strVal)
-		if err != nil {
-			return err
-		}
-		str = strVal
-	}
-	if str == "null" {
-		*p = MarkRestrainRequest{}
-	} else {
-		*p = MarkRestrainRequest{}
-		d := map[string]*json.RawMessage{}
-		if err := json.Unmarshal([]byte(str), &d); err != nil {
-			return err
-		}
-		if v, ok := d["namespaceName"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.NamespaceName = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.NamespaceName = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.NamespaceName = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.NamespaceName = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.NamespaceName = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.NamespaceName)
-				}
-			}
-		}
-		if v, ok := d["accessToken"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.AccessToken = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.AccessToken = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.AccessToken = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.AccessToken = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.AccessToken = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.AccessToken)
-				}
-			}
-		}
-		if v, ok := d["propertyId"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.PropertyId = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.PropertyId = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.PropertyId = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.PropertyId = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.PropertyId = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.PropertyId)
-				}
-			}
-		}
-		if v, ok := d["nodeModelNames"]; ok && v != nil {
-			var v2 []interface{}
-			if err := json.Unmarshal(*v, &v2); err == nil {
-				l := make([]*string, len(v2))
-				for i, v3 := range v2 {
-					switch v4 := v3.(type) {
-					case string:
-						l[i] = &v4
-					case float64:
-						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
-						l[i] = &strValue
-					case int:
-						strValue := strconv.Itoa(v4)
-						l[i] = &strValue
-					case int32:
-						strValue := strconv.Itoa(int(v4))
-						l[i] = &strValue
-					case int64:
-						strValue := strconv.Itoa(int(v4))
-						l[i] = &strValue
-					default:
-					}
-				}
-				p.NodeModelNames = l
-			}
-		}
-	}
-	return nil
-}
-
-func NewMarkRestrainRequestFromJson(data string) (MarkRestrainRequest, error) {
-	req := MarkRestrainRequest{}
-	err := json.Unmarshal([]byte(data), &req)
-	if err != nil {
-		return MarkRestrainRequest{}, err
-	}
-	return req, nil
-}
-
-func NewMarkRestrainRequestFromDict(data map[string]interface{}) MarkRestrainRequest {
-	return MarkRestrainRequest{
-		NamespaceName: func() *string {
-			v, ok := data["namespaceName"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["namespaceName"])
-		}(),
-		AccessToken: func() *string {
-			v, ok := data["accessToken"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["accessToken"])
-		}(),
-		PropertyId: func() *string {
-			v, ok := data["propertyId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["propertyId"])
-		}(),
-		NodeModelNames: func() []*string {
-			v, ok := data["nodeModelNames"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastStrings(core.CastArray(v))
-		}(),
-	}
-}
-
-func (p MarkRestrainRequest) ToDict() map[string]interface{} {
-	return map[string]interface{}{
-		"namespaceName": p.NamespaceName,
-		"accessToken":   p.AccessToken,
-		"propertyId":    p.PropertyId,
-		"nodeModelNames": core.CastStringsFromDict(
-			p.NodeModelNames,
-		),
-	}
-}
-
-func (p MarkRestrainRequest) Pointer() *MarkRestrainRequest {
-	return &p
-}
-
-type MarkRestrainByUserIdRequest struct {
-	ContextStack       *string   `json:"contextStack"`
-	DuplicationAvoider *string   `json:"duplicationAvoider"`
-	NamespaceName      *string   `json:"namespaceName"`
-	UserId             *string   `json:"userId"`
-	PropertyId         *string   `json:"propertyId"`
-	NodeModelNames     []*string `json:"nodeModelNames"`
-	TimeOffsetToken    *string   `json:"timeOffsetToken"`
-	DryRun             *bool     `json:"dryRun"`
-}
-
-func (p *MarkRestrainByUserIdRequest) UnmarshalJSON(data []byte) error {
-	str := string(data)
-	if len(str) == 0 {
-		*p = MarkRestrainByUserIdRequest{}
-		return nil
-	}
-	if str[0] == '"' {
-		var strVal string
-		err := json.Unmarshal(data, &strVal)
-		if err != nil {
-			return err
-		}
-		str = strVal
-	}
-	if str == "null" {
-		*p = MarkRestrainByUserIdRequest{}
-	} else {
-		*p = MarkRestrainByUserIdRequest{}
-		d := map[string]*json.RawMessage{}
-		if err := json.Unmarshal([]byte(str), &d); err != nil {
-			return err
-		}
-		if v, ok := d["namespaceName"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.NamespaceName = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.NamespaceName = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.NamespaceName = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.NamespaceName = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.NamespaceName = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.NamespaceName)
-				}
-			}
-		}
-		if v, ok := d["userId"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.UserId = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.UserId = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.UserId = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.UserId = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.UserId = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.UserId)
-				}
-			}
-		}
-		if v, ok := d["propertyId"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.PropertyId = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.PropertyId = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.PropertyId = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.PropertyId = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.PropertyId = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.PropertyId)
-				}
-			}
-		}
-		if v, ok := d["nodeModelNames"]; ok && v != nil {
-			var v2 []interface{}
-			if err := json.Unmarshal(*v, &v2); err == nil {
-				l := make([]*string, len(v2))
-				for i, v3 := range v2 {
-					switch v4 := v3.(type) {
-					case string:
-						l[i] = &v4
-					case float64:
-						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
-						l[i] = &strValue
-					case int:
-						strValue := strconv.Itoa(v4)
-						l[i] = &strValue
-					case int32:
-						strValue := strconv.Itoa(int(v4))
-						l[i] = &strValue
-					case int64:
-						strValue := strconv.Itoa(int(v4))
-						l[i] = &strValue
-					default:
-					}
-				}
-				p.NodeModelNames = l
-			}
-		}
-		if v, ok := d["timeOffsetToken"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.TimeOffsetToken = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.TimeOffsetToken = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.TimeOffsetToken = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.TimeOffsetToken = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.TimeOffsetToken = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
-				}
-			}
-		}
-	}
-	return nil
-}
-
-func NewMarkRestrainByUserIdRequestFromJson(data string) (MarkRestrainByUserIdRequest, error) {
-	req := MarkRestrainByUserIdRequest{}
-	err := json.Unmarshal([]byte(data), &req)
-	if err != nil {
-		return MarkRestrainByUserIdRequest{}, err
-	}
-	return req, nil
-}
-
-func NewMarkRestrainByUserIdRequestFromDict(data map[string]interface{}) MarkRestrainByUserIdRequest {
-	return MarkRestrainByUserIdRequest{
-		NamespaceName: func() *string {
-			v, ok := data["namespaceName"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["namespaceName"])
-		}(),
-		UserId: func() *string {
-			v, ok := data["userId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["userId"])
-		}(),
-		PropertyId: func() *string {
-			v, ok := data["propertyId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["propertyId"])
-		}(),
-		NodeModelNames: func() []*string {
-			v, ok := data["nodeModelNames"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastStrings(core.CastArray(v))
-		}(),
-		TimeOffsetToken: func() *string {
-			v, ok := data["timeOffsetToken"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["timeOffsetToken"])
-		}(),
-	}
-}
-
-func (p MarkRestrainByUserIdRequest) ToDict() map[string]interface{} {
-	return map[string]interface{}{
-		"namespaceName": p.NamespaceName,
-		"userId":        p.UserId,
-		"propertyId":    p.PropertyId,
-		"nodeModelNames": core.CastStringsFromDict(
-			p.NodeModelNames,
-		),
-		"timeOffsetToken": p.TimeOffsetToken,
-	}
-}
-
-func (p MarkRestrainByUserIdRequest) Pointer() *MarkRestrainByUserIdRequest {
-	return &p
-}
-
-type RestrainRequest struct {
-	ContextStack       *string   `json:"contextStack"`
-	DuplicationAvoider *string   `json:"duplicationAvoider"`
-	NamespaceName      *string   `json:"namespaceName"`
-	AccessToken        *string   `json:"accessToken"`
-	PropertyId         *string   `json:"propertyId"`
-	NodeModelNames     []*string `json:"nodeModelNames"`
-	Config             []Config  `json:"config"`
-	DryRun             *bool     `json:"dryRun"`
-}
-
-func (p *RestrainRequest) UnmarshalJSON(data []byte) error {
-	str := string(data)
-	if len(str) == 0 {
-		*p = RestrainRequest{}
-		return nil
-	}
-	if str[0] == '"' {
-		var strVal string
-		err := json.Unmarshal(data, &strVal)
-		if err != nil {
-			return err
-		}
-		str = strVal
-	}
-	if str == "null" {
-		*p = RestrainRequest{}
-	} else {
-		*p = RestrainRequest{}
-		d := map[string]*json.RawMessage{}
-		if err := json.Unmarshal([]byte(str), &d); err != nil {
-			return err
-		}
-		if v, ok := d["namespaceName"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.NamespaceName = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.NamespaceName = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.NamespaceName = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.NamespaceName = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.NamespaceName = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.NamespaceName)
-				}
-			}
-		}
-		if v, ok := d["accessToken"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.AccessToken = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.AccessToken = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.AccessToken = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.AccessToken = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.AccessToken = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.AccessToken)
-				}
-			}
-		}
-		if v, ok := d["propertyId"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.PropertyId = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.PropertyId = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.PropertyId = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.PropertyId = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.PropertyId = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.PropertyId)
-				}
-			}
-		}
-		if v, ok := d["nodeModelNames"]; ok && v != nil {
-			var v2 []interface{}
-			if err := json.Unmarshal(*v, &v2); err == nil {
-				l := make([]*string, len(v2))
-				for i, v3 := range v2 {
-					switch v4 := v3.(type) {
-					case string:
-						l[i] = &v4
-					case float64:
-						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
-						l[i] = &strValue
-					case int:
-						strValue := strconv.Itoa(v4)
-						l[i] = &strValue
-					case int32:
-						strValue := strconv.Itoa(int(v4))
-						l[i] = &strValue
-					case int64:
-						strValue := strconv.Itoa(int(v4))
-						l[i] = &strValue
-					default:
-					}
-				}
-				p.NodeModelNames = l
-			}
-		}
-		if v, ok := d["config"]; ok && v != nil {
-			_ = json.Unmarshal(*v, &p.Config)
-		}
-	}
-	return nil
-}
-
-func NewRestrainRequestFromJson(data string) (RestrainRequest, error) {
-	req := RestrainRequest{}
-	err := json.Unmarshal([]byte(data), &req)
-	if err != nil {
-		return RestrainRequest{}, err
-	}
-	return req, nil
-}
-
-func NewRestrainRequestFromDict(data map[string]interface{}) RestrainRequest {
-	return RestrainRequest{
-		NamespaceName: func() *string {
-			v, ok := data["namespaceName"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["namespaceName"])
-		}(),
-		AccessToken: func() *string {
-			v, ok := data["accessToken"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["accessToken"])
-		}(),
-		PropertyId: func() *string {
-			v, ok := data["propertyId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["propertyId"])
-		}(),
-		NodeModelNames: func() []*string {
-			v, ok := data["nodeModelNames"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastStrings(core.CastArray(v))
-		}(),
-		Config: func() []Config {
-			if data["config"] == nil {
-				return nil
-			}
-			return CastConfigs(core.CastArray(data["config"]))
-		}(),
-	}
-}
-
-func (p RestrainRequest) ToDict() map[string]interface{} {
-	return map[string]interface{}{
-		"namespaceName": p.NamespaceName,
-		"accessToken":   p.AccessToken,
-		"propertyId":    p.PropertyId,
-		"nodeModelNames": core.CastStringsFromDict(
-			p.NodeModelNames,
-		),
-		"config": CastConfigsFromDict(
-			p.Config,
-		),
-	}
-}
-
-func (p RestrainRequest) Pointer() *RestrainRequest {
-	return &p
-}
-
-type RestrainByUserIdRequest struct {
-	ContextStack       *string   `json:"contextStack"`
-	DuplicationAvoider *string   `json:"duplicationAvoider"`
-	NamespaceName      *string   `json:"namespaceName"`
-	UserId             *string   `json:"userId"`
-	PropertyId         *string   `json:"propertyId"`
-	NodeModelNames     []*string `json:"nodeModelNames"`
-	Config             []Config  `json:"config"`
-	TimeOffsetToken    *string   `json:"timeOffsetToken"`
-	DryRun             *bool     `json:"dryRun"`
-}
-
-func (p *RestrainByUserIdRequest) UnmarshalJSON(data []byte) error {
-	str := string(data)
-	if len(str) == 0 {
-		*p = RestrainByUserIdRequest{}
-		return nil
-	}
-	if str[0] == '"' {
-		var strVal string
-		err := json.Unmarshal(data, &strVal)
-		if err != nil {
-			return err
-		}
-		str = strVal
-	}
-	if str == "null" {
-		*p = RestrainByUserIdRequest{}
-	} else {
-		*p = RestrainByUserIdRequest{}
-		d := map[string]*json.RawMessage{}
-		if err := json.Unmarshal([]byte(str), &d); err != nil {
-			return err
-		}
-		if v, ok := d["namespaceName"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.NamespaceName = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.NamespaceName = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.NamespaceName = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.NamespaceName = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.NamespaceName = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.NamespaceName)
-				}
-			}
-		}
-		if v, ok := d["userId"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.UserId = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.UserId = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.UserId = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.UserId = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.UserId = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.UserId)
-				}
-			}
-		}
-		if v, ok := d["propertyId"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.PropertyId = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.PropertyId = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.PropertyId = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.PropertyId = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.PropertyId = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.PropertyId)
-				}
-			}
-		}
-		if v, ok := d["nodeModelNames"]; ok && v != nil {
-			var v2 []interface{}
-			if err := json.Unmarshal(*v, &v2); err == nil {
-				l := make([]*string, len(v2))
-				for i, v3 := range v2 {
-					switch v4 := v3.(type) {
-					case string:
-						l[i] = &v4
-					case float64:
-						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
-						l[i] = &strValue
-					case int:
-						strValue := strconv.Itoa(v4)
-						l[i] = &strValue
-					case int32:
-						strValue := strconv.Itoa(int(v4))
-						l[i] = &strValue
-					case int64:
-						strValue := strconv.Itoa(int(v4))
-						l[i] = &strValue
-					default:
-					}
-				}
-				p.NodeModelNames = l
-			}
-		}
-		if v, ok := d["config"]; ok && v != nil {
-			_ = json.Unmarshal(*v, &p.Config)
-		}
-		if v, ok := d["timeOffsetToken"]; ok && v != nil {
-			var temp interface{}
-			if err := json.Unmarshal(*v, &temp); err == nil {
-				switch v2 := temp.(type) {
-				case string:
-					p.TimeOffsetToken = &v2
-				case float64:
-					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
-					p.TimeOffsetToken = &strValue
-				case int:
-					strValue := strconv.Itoa(v2)
-					p.TimeOffsetToken = &strValue
-				case int32:
-					strValue := strconv.Itoa(int(v2))
-					p.TimeOffsetToken = &strValue
-				case int64:
-					strValue := strconv.Itoa(int(v2))
-					p.TimeOffsetToken = &strValue
-				default:
-					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
-				}
-			}
-		}
-	}
-	return nil
-}
-
-func NewRestrainByUserIdRequestFromJson(data string) (RestrainByUserIdRequest, error) {
-	req := RestrainByUserIdRequest{}
-	err := json.Unmarshal([]byte(data), &req)
-	if err != nil {
-		return RestrainByUserIdRequest{}, err
-	}
-	return req, nil
-}
-
-func NewRestrainByUserIdRequestFromDict(data map[string]interface{}) RestrainByUserIdRequest {
-	return RestrainByUserIdRequest{
-		NamespaceName: func() *string {
-			v, ok := data["namespaceName"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["namespaceName"])
-		}(),
-		UserId: func() *string {
-			v, ok := data["userId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["userId"])
-		}(),
-		PropertyId: func() *string {
-			v, ok := data["propertyId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["propertyId"])
-		}(),
-		NodeModelNames: func() []*string {
-			v, ok := data["nodeModelNames"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastStrings(core.CastArray(v))
-		}(),
-		Config: func() []Config {
-			if data["config"] == nil {
-				return nil
-			}
-			return CastConfigs(core.CastArray(data["config"]))
-		}(),
-		TimeOffsetToken: func() *string {
-			v, ok := data["timeOffsetToken"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["timeOffsetToken"])
-		}(),
-	}
-}
-
-func (p RestrainByUserIdRequest) ToDict() map[string]interface{} {
-	return map[string]interface{}{
-		"namespaceName": p.NamespaceName,
-		"userId":        p.UserId,
-		"propertyId":    p.PropertyId,
-		"nodeModelNames": core.CastStringsFromDict(
-			p.NodeModelNames,
-		),
-		"config": CastConfigsFromDict(
-			p.Config,
-		),
-		"timeOffsetToken": p.TimeOffsetToken,
-	}
-}
-
-func (p RestrainByUserIdRequest) Pointer() *RestrainByUserIdRequest {
 	return &p
 }
 
@@ -5883,6 +5030,357 @@ func (p ResetByUserIdRequest) Pointer() *ResetByUserIdRequest {
 	return &p
 }
 
+type MarkResetByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	PropertyId         *string `json:"propertyId"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *MarkResetByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = MarkResetByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = MarkResetByUserIdRequest{}
+	} else {
+		*p = MarkResetByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["propertyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PropertyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PropertyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PropertyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PropertyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PropertyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PropertyId)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewMarkResetByUserIdRequestFromJson(data string) (MarkResetByUserIdRequest, error) {
+	req := MarkResetByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return MarkResetByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewMarkResetByUserIdRequestFromDict(data map[string]interface{}) MarkResetByUserIdRequest {
+	return MarkResetByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		PropertyId: func() *string {
+			v, ok := data["propertyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["propertyId"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p MarkResetByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"propertyId":      p.PropertyId,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p MarkResetByUserIdRequest) Pointer() *MarkResetByUserIdRequest {
+	return &p
+}
+
+type RestoreStatusByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	Status             *Status `json:"status"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *RestoreStatusByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = RestoreStatusByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = RestoreStatusByUserIdRequest{}
+	} else {
+		*p = RestoreStatusByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["status"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Status)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewRestoreStatusByUserIdRequestFromJson(data string) (RestoreStatusByUserIdRequest, error) {
+	req := RestoreStatusByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return RestoreStatusByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewRestoreStatusByUserIdRequestFromDict(data map[string]interface{}) RestoreStatusByUserIdRequest {
+	return RestoreStatusByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		Status: func() *Status {
+			v, ok := data["status"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStatusFromDict(core.CastMap(data["status"])).Pointer()
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p RestoreStatusByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"userId":        p.UserId,
+		"status": func() map[string]interface{} {
+			if p.Status == nil {
+				return nil
+			}
+			return p.Status.ToDict()
+		}(),
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p RestoreStatusByUserIdRequest) Pointer() *RestoreStatusByUserIdRequest {
+	return &p
+}
+
 type MarkReleaseByStampSheetRequest struct {
 	ContextStack *string `json:"contextStack"`
 	StampSheet   *string `json:"stampSheet"`
@@ -6001,17 +5499,17 @@ func (p MarkReleaseByStampSheetRequest) Pointer() *MarkReleaseByStampSheetReques
 	return &p
 }
 
-type MarkRestrainByStampTaskRequest struct {
+type MarkResetByStampTaskRequest struct {
 	ContextStack *string `json:"contextStack"`
 	StampTask    *string `json:"stampTask"`
 	KeyId        *string `json:"keyId"`
 	DryRun       *bool   `json:"dryRun"`
 }
 
-func (p *MarkRestrainByStampTaskRequest) UnmarshalJSON(data []byte) error {
+func (p *MarkResetByStampTaskRequest) UnmarshalJSON(data []byte) error {
 	str := string(data)
 	if len(str) == 0 {
-		*p = MarkRestrainByStampTaskRequest{}
+		*p = MarkResetByStampTaskRequest{}
 		return nil
 	}
 	if str[0] == '"' {
@@ -6023,9 +5521,9 @@ func (p *MarkRestrainByStampTaskRequest) UnmarshalJSON(data []byte) error {
 		str = strVal
 	}
 	if str == "null" {
-		*p = MarkRestrainByStampTaskRequest{}
+		*p = MarkResetByStampTaskRequest{}
 	} else {
-		*p = MarkRestrainByStampTaskRequest{}
+		*p = MarkResetByStampTaskRequest{}
 		d := map[string]*json.RawMessage{}
 		if err := json.Unmarshal([]byte(str), &d); err != nil {
 			return err
@@ -6080,17 +5578,17 @@ func (p *MarkRestrainByStampTaskRequest) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func NewMarkRestrainByStampTaskRequestFromJson(data string) (MarkRestrainByStampTaskRequest, error) {
-	req := MarkRestrainByStampTaskRequest{}
+func NewMarkResetByStampTaskRequestFromJson(data string) (MarkResetByStampTaskRequest, error) {
+	req := MarkResetByStampTaskRequest{}
 	err := json.Unmarshal([]byte(data), &req)
 	if err != nil {
-		return MarkRestrainByStampTaskRequest{}, err
+		return MarkResetByStampTaskRequest{}, err
 	}
 	return req, nil
 }
 
-func NewMarkRestrainByStampTaskRequestFromDict(data map[string]interface{}) MarkRestrainByStampTaskRequest {
-	return MarkRestrainByStampTaskRequest{
+func NewMarkResetByStampTaskRequestFromDict(data map[string]interface{}) MarkResetByStampTaskRequest {
+	return MarkResetByStampTaskRequest{
 		StampTask: func() *string {
 			v, ok := data["stampTask"]
 			if !ok || v == nil {
@@ -6108,14 +5606,132 @@ func NewMarkRestrainByStampTaskRequestFromDict(data map[string]interface{}) Mark
 	}
 }
 
-func (p MarkRestrainByStampTaskRequest) ToDict() map[string]interface{} {
+func (p MarkResetByStampTaskRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"stampTask": p.StampTask,
 		"keyId":     p.KeyId,
 	}
 }
 
-func (p MarkRestrainByStampTaskRequest) Pointer() *MarkRestrainByStampTaskRequest {
+func (p MarkResetByStampTaskRequest) Pointer() *MarkResetByStampTaskRequest {
+	return &p
+}
+
+type RestoreStatusByStampSheetRequest struct {
+	ContextStack *string `json:"contextStack"`
+	StampSheet   *string `json:"stampSheet"`
+	KeyId        *string `json:"keyId"`
+	DryRun       *bool   `json:"dryRun"`
+}
+
+func (p *RestoreStatusByStampSheetRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = RestoreStatusByStampSheetRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = RestoreStatusByStampSheetRequest{}
+	} else {
+		*p = RestoreStatusByStampSheetRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["stampSheet"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.StampSheet = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.StampSheet = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.StampSheet = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.StampSheet)
+				}
+			}
+		}
+		if v, ok := d["keyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.KeyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.KeyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.KeyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.KeyId)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewRestoreStatusByStampSheetRequestFromJson(data string) (RestoreStatusByStampSheetRequest, error) {
+	req := RestoreStatusByStampSheetRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return RestoreStatusByStampSheetRequest{}, err
+	}
+	return req, nil
+}
+
+func NewRestoreStatusByStampSheetRequestFromDict(data map[string]interface{}) RestoreStatusByStampSheetRequest {
+	return RestoreStatusByStampSheetRequest{
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		KeyId: func() *string {
+			v, ok := data["keyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["keyId"])
+		}(),
+	}
+}
+
+func (p RestoreStatusByStampSheetRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"stampSheet": p.StampSheet,
+		"keyId":      p.KeyId,
+	}
+}
+
+func (p RestoreStatusByStampSheetRequest) Pointer() *RestoreStatusByStampSheetRequest {
 	return &p
 }
 

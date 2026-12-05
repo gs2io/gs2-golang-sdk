@@ -1075,9 +1075,66 @@ func (p RunByUserIdResult) Pointer() *RunByUserIdResult {
 	return &p
 }
 
-type DeleteJobResult struct {
+type RestoreJobByUserIdResult struct {
 	Item     *Job                 `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreJobByUserIdAsyncResult struct {
+	result *RestoreJobByUserIdResult
+	err    error
+}
+
+func NewRestoreJobByUserIdResultFromJson(data string) RestoreJobByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreJobByUserIdResultFromDict(dict)
+}
+
+func NewRestoreJobByUserIdResultFromDict(data map[string]interface{}) RestoreJobByUserIdResult {
+	return RestoreJobByUserIdResult{
+		Item: func() *Job {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewJobFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreJobByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreJobByUserIdResult) Pointer() *RestoreJobByUserIdResult {
+	return &p
+}
+
+type DeleteJobResult struct {
+	Item                 *Job                 `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteJobAsyncResult struct {
@@ -1100,6 +1157,12 @@ func NewDeleteJobResultFromDict(data map[string]interface{}) DeleteJobResult {
 			}
 			return NewJobFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1118,6 +1181,9 @@ func (p DeleteJobResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1132,8 +1198,9 @@ func (p DeleteJobResult) Pointer() *DeleteJobResult {
 }
 
 type DeleteJobByUserIdResult struct {
-	Item     *Job                 `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Job                 `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteJobByUserIdAsyncResult struct {
@@ -1156,6 +1223,12 @@ func NewDeleteJobByUserIdResultFromDict(data map[string]interface{}) DeleteJobBy
 			}
 			return NewJobFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1174,6 +1247,9 @@ func (p DeleteJobByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1245,6 +1321,62 @@ func (p PushByStampSheetResult) ToDict() map[string]interface{} {
 }
 
 func (p PushByStampSheetResult) Pointer() *PushByStampSheetResult {
+	return &p
+}
+
+type RestoreJobByStampSheetResult struct {
+	Item     *Job                 `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreJobByStampSheetAsyncResult struct {
+	result *RestoreJobByStampSheetResult
+	err    error
+}
+
+func NewRestoreJobByStampSheetResultFromJson(data string) RestoreJobByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreJobByStampSheetResultFromDict(dict)
+}
+
+func NewRestoreJobByStampSheetResultFromDict(data map[string]interface{}) RestoreJobByStampSheetResult {
+	return RestoreJobByStampSheetResult{
+		Item: func() *Job {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewJobFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreJobByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreJobByStampSheetResult) Pointer() *RestoreJobByStampSheetResult {
 	return &p
 }
 

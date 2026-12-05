@@ -2628,8 +2628,9 @@ func (p DeleteRandomShowcaseMasterResult) Pointer() *DeleteRandomShowcaseMasterR
 }
 
 type IncrementPurchaseCountResult struct {
-	Item     *RandomDisplayItem   `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *RandomDisplayItem   `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type IncrementPurchaseCountAsyncResult struct {
@@ -2652,6 +2653,12 @@ func NewIncrementPurchaseCountResultFromDict(data map[string]interface{}) Increm
 			}
 			return NewRandomDisplayItemFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2670,6 +2677,9 @@ func (p IncrementPurchaseCountResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2684,8 +2694,9 @@ func (p IncrementPurchaseCountResult) Pointer() *IncrementPurchaseCountResult {
 }
 
 type IncrementPurchaseCountByUserIdResult struct {
-	Item     *RandomDisplayItem   `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *RandomDisplayItem   `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type IncrementPurchaseCountByUserIdAsyncResult struct {
@@ -2708,6 +2719,12 @@ func NewIncrementPurchaseCountByUserIdResultFromDict(data map[string]interface{}
 			}
 			return NewRandomDisplayItemFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2726,6 +2743,9 @@ func (p IncrementPurchaseCountByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

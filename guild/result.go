@@ -2095,8 +2095,9 @@ func (p IncreaseMaximumCurrentMaximumMemberCountByGuildNameResult) Pointer() *In
 }
 
 type DecreaseMaximumCurrentMaximumMemberCountResult struct {
-	Item     *Guild               `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Guild               `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DecreaseMaximumCurrentMaximumMemberCountAsyncResult struct {
@@ -2119,6 +2120,12 @@ func NewDecreaseMaximumCurrentMaximumMemberCountResultFromDict(data map[string]i
 			}
 			return NewGuildFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2137,6 +2144,9 @@ func (p DecreaseMaximumCurrentMaximumMemberCountResult) ToDict() map[string]inte
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2151,8 +2161,9 @@ func (p DecreaseMaximumCurrentMaximumMemberCountResult) Pointer() *DecreaseMaxim
 }
 
 type DecreaseMaximumCurrentMaximumMemberCountByGuildNameResult struct {
-	Item     *Guild               `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Guild               `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DecreaseMaximumCurrentMaximumMemberCountByGuildNameAsyncResult struct {
@@ -2175,6 +2186,12 @@ func NewDecreaseMaximumCurrentMaximumMemberCountByGuildNameResultFromDict(data m
 			}
 			return NewGuildFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2193,6 +2210,9 @@ func (p DecreaseMaximumCurrentMaximumMemberCountByGuildNameResult) ToDict() map[
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

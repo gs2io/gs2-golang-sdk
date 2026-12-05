@@ -585,8 +585,9 @@ func (p BatchCompleteByUserIdResult) Pointer() *BatchCompleteByUserIdResult {
 }
 
 type ReceiveByUserIdResult struct {
-	Item     *Complete            `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Complete            `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ReceiveByUserIdAsyncResult struct {
@@ -609,6 +610,12 @@ func NewReceiveByUserIdResultFromDict(data map[string]interface{}) ReceiveByUser
 			}
 			return NewCompleteFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -627,6 +634,9 @@ func (p ReceiveByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -641,8 +651,9 @@ func (p ReceiveByUserIdResult) Pointer() *ReceiveByUserIdResult {
 }
 
 type BatchReceiveByUserIdResult struct {
-	Item     *Complete            `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Complete            `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type BatchReceiveByUserIdAsyncResult struct {
@@ -665,6 +676,12 @@ func NewBatchReceiveByUserIdResultFromDict(data map[string]interface{}) BatchRec
 			}
 			return NewCompleteFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -683,6 +700,9 @@ func (p BatchReceiveByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -749,6 +769,62 @@ func (p RevertReceiveByUserIdResult) ToDict() map[string]interface{} {
 }
 
 func (p RevertReceiveByUserIdResult) Pointer() *RevertReceiveByUserIdResult {
+	return &p
+}
+
+type BatchRevertReceiveByUserIdResult struct {
+	Item     *Complete            `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type BatchRevertReceiveByUserIdAsyncResult struct {
+	result *BatchRevertReceiveByUserIdResult
+	err    error
+}
+
+func NewBatchRevertReceiveByUserIdResultFromJson(data string) BatchRevertReceiveByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewBatchRevertReceiveByUserIdResultFromDict(dict)
+}
+
+func NewBatchRevertReceiveByUserIdResultFromDict(data map[string]interface{}) BatchRevertReceiveByUserIdResult {
+	return BatchRevertReceiveByUserIdResult{
+		Item: func() *Complete {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewCompleteFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p BatchRevertReceiveByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p BatchRevertReceiveByUserIdResult) Pointer() *BatchRevertReceiveByUserIdResult {
 	return &p
 }
 
@@ -1327,6 +1403,62 @@ func (p RevertReceiveByStampSheetResult) ToDict() map[string]interface{} {
 }
 
 func (p RevertReceiveByStampSheetResult) Pointer() *RevertReceiveByStampSheetResult {
+	return &p
+}
+
+type BatchRevertReceiveByStampSheetResult struct {
+	Item     *Complete            `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type BatchRevertReceiveByStampSheetAsyncResult struct {
+	result *BatchRevertReceiveByStampSheetResult
+	err    error
+}
+
+func NewBatchRevertReceiveByStampSheetResultFromJson(data string) BatchRevertReceiveByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewBatchRevertReceiveByStampSheetResultFromDict(dict)
+}
+
+func NewBatchRevertReceiveByStampSheetResultFromDict(data map[string]interface{}) BatchRevertReceiveByStampSheetResult {
+	return BatchRevertReceiveByStampSheetResult{
+		Item: func() *Complete {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewCompleteFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p BatchRevertReceiveByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p BatchRevertReceiveByStampSheetResult) Pointer() *BatchRevertReceiveByStampSheetResult {
 	return &p
 }
 
@@ -2951,9 +3083,10 @@ func (p SetCounterByUserIdResult) Pointer() *SetCounterByUserIdResult {
 }
 
 type DecreaseCounterResult struct {
-	Item             *Counter             `json:"item"`
-	ChangedCompletes []Complete           `json:"changedCompletes"`
-	Metadata         *core.ResultMetadata `json:"metadata"`
+	Item                 *Counter             `json:"item"`
+	ChangedCompletes     []Complete           `json:"changedCompletes"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DecreaseCounterAsyncResult struct {
@@ -2982,6 +3115,12 @@ func NewDecreaseCounterResultFromDict(data map[string]interface{}) DecreaseCount
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3003,6 +3142,9 @@ func (p DecreaseCounterResult) ToDict() map[string]interface{} {
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
 		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3017,9 +3159,10 @@ func (p DecreaseCounterResult) Pointer() *DecreaseCounterResult {
 }
 
 type DecreaseCounterByUserIdResult struct {
-	Item             *Counter             `json:"item"`
-	ChangedCompletes []Complete           `json:"changedCompletes"`
-	Metadata         *core.ResultMetadata `json:"metadata"`
+	Item                 *Counter             `json:"item"`
+	ChangedCompletes     []Complete           `json:"changedCompletes"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DecreaseCounterByUserIdAsyncResult struct {
@@ -3048,6 +3191,12 @@ func NewDecreaseCounterByUserIdResultFromDict(data map[string]interface{}) Decre
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3068,6 +3217,9 @@ func (p DecreaseCounterByUserIdResult) ToDict() map[string]interface{} {
 		}(),
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
+		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
 		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
@@ -3307,8 +3459,9 @@ func (p VerifyCounterValueByUserIdResult) Pointer() *VerifyCounterValueByUserIdR
 }
 
 type ResetCounterResult struct {
-	Item     *Counter             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Counter             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ResetCounterAsyncResult struct {
@@ -3331,6 +3484,12 @@ func NewResetCounterResultFromDict(data map[string]interface{}) ResetCounterResu
 			}
 			return NewCounterFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3349,6 +3508,9 @@ func (p ResetCounterResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3363,8 +3525,9 @@ func (p ResetCounterResult) Pointer() *ResetCounterResult {
 }
 
 type ResetCounterByUserIdResult struct {
-	Item     *Counter             `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Counter             `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type ResetCounterByUserIdAsyncResult struct {
@@ -3387,6 +3550,12 @@ func NewResetCounterByUserIdResultFromDict(data map[string]interface{}) ResetCou
 			}
 			return NewCounterFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3405,6 +3574,9 @@ func (p ResetCounterByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

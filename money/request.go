@@ -2711,6 +2711,7 @@ type DepositByUserIdRequest struct {
 	Slot               *int32   `json:"slot"`
 	Price              *float32 `json:"price"`
 	Count              *int32   `json:"count"`
+	IgnoreBuff         *bool    `json:"ignoreBuff"`
 	TimeOffsetToken    *string  `json:"timeOffsetToken"`
 	DryRun             *bool    `json:"dryRun"`
 }
@@ -2792,6 +2793,9 @@ func (p *DepositByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["count"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Count)
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -2865,6 +2869,13 @@ func NewDepositByUserIdRequestFromDict(data map[string]interface{}) DepositByUse
 			}
 			return core.CastInt32(data["count"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -2882,6 +2893,7 @@ func (p DepositByUserIdRequest) ToDict() map[string]interface{} {
 		"slot":            p.Slot,
 		"price":           p.Price,
 		"count":           p.Count,
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }
@@ -3053,6 +3065,7 @@ type WithdrawByUserIdRequest struct {
 	Slot               *int32  `json:"slot"`
 	Count              *int32  `json:"count"`
 	PaidOnly           *bool   `json:"paidOnly"`
+	IgnoreBuff         *bool   `json:"ignoreBuff"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -3134,6 +3147,9 @@ func (p *WithdrawByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["paidOnly"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.PaidOnly)
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -3207,6 +3223,13 @@ func NewWithdrawByUserIdRequestFromDict(data map[string]interface{}) WithdrawByU
 			}
 			return core.CastBool(data["paidOnly"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -3224,6 +3247,7 @@ func (p WithdrawByUserIdRequest) ToDict() map[string]interface{} {
 		"slot":            p.Slot,
 		"count":           p.Count,
 		"paidOnly":        p.PaidOnly,
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }

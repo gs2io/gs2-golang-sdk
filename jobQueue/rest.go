@@ -1904,6 +1904,111 @@ func (p Gs2JobQueueRestClient) RunByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func restoreJobByUserIdAsyncHandler(
+	client Gs2JobQueueRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreJobByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreJobByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreJobByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- RestoreJobByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreJobByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreJobByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2JobQueueRestClient) RestoreJobByUserIdAsync(
+	request *RestoreJobByUserIdRequest,
+	callback chan<- RestoreJobByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/job/restore"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Job != nil {
+		bodies["job"] = request.Job.ToDict()
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreJobByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("job-queue", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2JobQueueRestClient) RestoreJobByUserId(
+	request *RestoreJobByUserIdRequest,
+) (*RestoreJobByUserIdResult, error) {
+	callback := make(chan RestoreJobByUserIdAsyncResult, 1)
+	go p.RestoreJobByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func deleteJobAsyncHandler(
 	client Gs2JobQueueRestClient,
 	job *core.NetworkJob,
@@ -2198,6 +2303,98 @@ func (p Gs2JobQueueRestClient) PushByStampSheet(
 ) (*PushByStampSheetResult, error) {
 	callback := make(chan PushByStampSheetAsyncResult, 1)
 	go p.PushByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func restoreJobByStampSheetAsyncHandler(
+	client Gs2JobQueueRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreJobByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreJobByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreJobByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- RestoreJobByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreJobByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreJobByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2JobQueueRestClient) RestoreJobByStampSheetAsync(
+	request *RestoreJobByStampSheetRequest,
+	callback chan<- RestoreJobByStampSheetAsyncResult,
+) {
+	path := "/stamp/job/restore"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreJobByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("job-queue", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2JobQueueRestClient) RestoreJobByStampSheet(
+	request *RestoreJobByStampSheetRequest,
+) (*RestoreJobByStampSheetResult, error) {
+	callback := make(chan RestoreJobByStampSheetAsyncResult, 1)
+	go p.RestoreJobByStampSheetAsync(
 		request,
 		callback,
 	)

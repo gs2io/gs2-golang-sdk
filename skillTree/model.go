@@ -334,8 +334,6 @@ type NodeModel struct {
 	Metadata              *string         `json:"metadata"`
 	ReleaseVerifyActions  []VerifyAction  `json:"releaseVerifyActions"`
 	ReleaseConsumeActions []ConsumeAction `json:"releaseConsumeActions"`
-	ReturnAcquireActions  []AcquireAction `json:"returnAcquireActions"`
-	RestrainReturnRate    *float32        `json:"restrainReturnRate"`
 	PremiseNodeNames      []*string       `json:"premiseNodeNames"`
 }
 
@@ -436,12 +434,6 @@ func (p *NodeModel) UnmarshalJSON(data []byte) error {
 		if v, ok := d["releaseConsumeActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ReleaseConsumeActions)
 		}
-		if v, ok := d["returnAcquireActions"]; ok && v != nil {
-			_ = json.Unmarshal(*v, &p.ReturnAcquireActions)
-		}
-		if v, ok := d["restrainReturnRate"]; ok && v != nil {
-			_ = json.Unmarshal(*v, &p.RestrainReturnRate)
-		}
 		if v, ok := d["premiseNodeNames"]; ok && v != nil {
 			var v2 []interface{}
 			if err := json.Unmarshal(*v, &v2); err == nil {
@@ -513,19 +505,6 @@ func NewNodeModelFromDict(data map[string]interface{}) NodeModel {
 			}
 			return CastConsumeActions(core.CastArray(data["releaseConsumeActions"]))
 		}(),
-		ReturnAcquireActions: func() []AcquireAction {
-			if data["returnAcquireActions"] == nil {
-				return nil
-			}
-			return CastAcquireActions(core.CastArray(data["returnAcquireActions"]))
-		}(),
-		RestrainReturnRate: func() *float32 {
-			v, ok := data["restrainReturnRate"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastFloat32(data["restrainReturnRate"])
-		}(),
 		PremiseNodeNames: func() []*string {
 			v, ok := data["premiseNodeNames"]
 			if !ok || v == nil {
@@ -556,14 +535,6 @@ func (p NodeModel) ToDict() map[string]interface{} {
 		m["releaseConsumeActions"] = CastConsumeActionsFromDict(
 			p.ReleaseConsumeActions,
 		)
-	}
-	if p.ReturnAcquireActions != nil {
-		m["returnAcquireActions"] = CastAcquireActionsFromDict(
-			p.ReturnAcquireActions,
-		)
-	}
-	if p.RestrainReturnRate != nil {
-		m["restrainReturnRate"] = p.RestrainReturnRate
 	}
 	if p.PremiseNodeNames != nil {
 		m["premiseNodeNames"] = core.CastStringsFromDict(
@@ -600,7 +571,6 @@ type NodeModelMaster struct {
 	Metadata              *string         `json:"metadata"`
 	ReleaseVerifyActions  []VerifyAction  `json:"releaseVerifyActions"`
 	ReleaseConsumeActions []ConsumeAction `json:"releaseConsumeActions"`
-	RestrainReturnRate    *float32        `json:"restrainReturnRate"`
 	PremiseNodeNames      []*string       `json:"premiseNodeNames"`
 	CreatedAt             *int64          `json:"createdAt"`
 	UpdatedAt             *int64          `json:"updatedAt"`
@@ -727,9 +697,6 @@ func (p *NodeModelMaster) UnmarshalJSON(data []byte) error {
 		if v, ok := d["releaseConsumeActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ReleaseConsumeActions)
 		}
-		if v, ok := d["restrainReturnRate"]; ok && v != nil {
-			_ = json.Unmarshal(*v, &p.RestrainReturnRate)
-		}
 		if v, ok := d["premiseNodeNames"]; ok && v != nil {
 			var v2 []interface{}
 			if err := json.Unmarshal(*v, &v2); err == nil {
@@ -817,13 +784,6 @@ func NewNodeModelMasterFromDict(data map[string]interface{}) NodeModelMaster {
 			}
 			return CastConsumeActions(core.CastArray(data["releaseConsumeActions"]))
 		}(),
-		RestrainReturnRate: func() *float32 {
-			v, ok := data["restrainReturnRate"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastFloat32(data["restrainReturnRate"])
-		}(),
 		PremiseNodeNames: func() []*string {
 			v, ok := data["premiseNodeNames"]
 			if !ok || v == nil {
@@ -879,9 +839,6 @@ func (p NodeModelMaster) ToDict() map[string]interface{} {
 			p.ReleaseConsumeActions,
 		)
 	}
-	if p.RestrainReturnRate != nil {
-		m["restrainReturnRate"] = p.RestrainReturnRate
-	}
 	if p.PremiseNodeNames != nil {
 		m["premiseNodeNames"] = core.CastStringsFromDict(
 			p.PremiseNodeNames,
@@ -920,13 +877,14 @@ func CastNodeModelMastersFromDict(data []NodeModelMaster) []interface{} {
 }
 
 type Status struct {
-	StatusId          *string   `json:"statusId"`
-	UserId            *string   `json:"userId"`
-	PropertyId        *string   `json:"propertyId"`
-	ReleasedNodeNames []*string `json:"releasedNodeNames"`
-	CreatedAt         *int64    `json:"createdAt"`
-	UpdatedAt         *int64    `json:"updatedAt"`
-	Revision          *int64    `json:"revision"`
+	StatusId             *string         `json:"statusId"`
+	UserId               *string         `json:"userId"`
+	PropertyId           *string         `json:"propertyId"`
+	ReleasedNodeNames    []*string       `json:"releasedNodeNames"`
+	RevertAcquireActions []AcquireAction `json:"revertAcquireActions"`
+	CreatedAt            *int64          `json:"createdAt"`
+	UpdatedAt            *int64          `json:"updatedAt"`
+	Revision             *int64          `json:"revision"`
 }
 
 func (p *Status) UnmarshalJSON(data []byte) error {
@@ -1046,6 +1004,9 @@ func (p *Status) UnmarshalJSON(data []byte) error {
 				p.ReleasedNodeNames = l
 			}
 		}
+		if v, ok := d["revertAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevertAcquireActions)
+		}
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
@@ -1095,6 +1056,12 @@ func NewStatusFromDict(data map[string]interface{}) Status {
 			}
 			return core.CastStrings(core.CastArray(v))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		CreatedAt: func() *int64 {
 			v, ok := data["createdAt"]
 			if !ok || v == nil {
@@ -1133,6 +1100,11 @@ func (p Status) ToDict() map[string]interface{} {
 	if p.ReleasedNodeNames != nil {
 		m["releasedNodeNames"] = core.CastStringsFromDict(
 			p.ReleasedNodeNames,
+		)
+	}
+	if p.RevertAcquireActions != nil {
+		m["revertAcquireActions"] = CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
 		)
 	}
 	if p.CreatedAt != nil {

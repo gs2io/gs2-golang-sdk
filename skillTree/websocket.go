@@ -1684,9 +1684,6 @@ func (p Gs2SkillTreeWebSocketClient) CreateNodeModelMasterAsync(
 		}
 		bodies["releaseConsumeActions"] = _releaseConsumeActions
 	}
-	if request.RestrainReturnRate != nil {
-		bodies["restrainReturnRate"] = *request.RestrainReturnRate
-	}
 	if request.PremiseNodeNames != nil {
 		var _premiseNodeNames []interface{}
 		for _, item := range request.PremiseNodeNames {
@@ -1896,9 +1893,6 @@ func (p Gs2SkillTreeWebSocketClient) UpdateNodeModelMasterAsync(
 		}
 		bodies["releaseConsumeActions"] = _releaseConsumeActions
 	}
-	if request.RestrainReturnRate != nil {
-		bodies["restrainReturnRate"] = *request.RestrainReturnRate
-	}
 	if request.PremiseNodeNames != nil {
 		var _premiseNodeNames []interface{}
 		for _, item := range request.PremiseNodeNames {
@@ -2097,6 +2091,13 @@ func (p Gs2SkillTreeWebSocketClient) MarkReleaseByUserIdAsync(
 			_nodeModelNames = append(_nodeModelNames, item)
 		}
 		bodies["nodeModelNames"] = _nodeModelNames
+	}
+	if request.RevertAcquireActions != nil {
+		var _revertAcquireActions []interface{}
+		for _, item := range request.RevertAcquireActions {
+			_revertAcquireActions = append(_revertAcquireActions, item)
+		}
+		bodies["revertAcquireActions"] = _revertAcquireActions
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
@@ -2357,448 +2358,6 @@ func (p Gs2SkillTreeWebSocketClient) ReleaseByUserId(
 ) (*ReleaseByUserIdResult, error) {
 	callback := make(chan ReleaseByUserIdAsyncResult, 1)
 	go p.ReleaseByUserIdAsync(
-		request,
-		callback,
-	)
-	asyncResult := <-callback
-	return asyncResult.result, asyncResult.err
-}
-
-func (p Gs2SkillTreeWebSocketClient) markRestrainAsyncHandler(
-	job *core.WebSocketNetworkJob,
-	callback chan<- MarkRestrainAsyncResult,
-) {
-	internalCallback := make(chan core.AsyncResult, 1)
-	job.Callback = internalCallback
-	err := p.Session.Send(
-		job,
-		false,
-	)
-	if err != nil {
-		callback <- MarkRestrainAsyncResult{
-			err: err,
-		}
-		return
-	}
-	asyncResult := <-internalCallback
-	var result MarkRestrainResult
-	if asyncResult.Payload != "" {
-		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
-		if err != nil {
-			callback <- MarkRestrainAsyncResult{
-				err: err,
-			}
-			return
-		}
-	}
-	if asyncResult.Err != nil {
-	}
-	callback <- MarkRestrainAsyncResult{
-		result: &result,
-		err:    asyncResult.Err,
-	}
-
-}
-
-func (p Gs2SkillTreeWebSocketClient) MarkRestrainAsync(
-	request *MarkRestrainRequest,
-	callback chan<- MarkRestrainAsyncResult,
-) {
-	requestId := core.WebSocketRequestId(uuid.New().String())
-	var bodies = core.WebSocketBodies{
-		"x_gs2": map[string]interface{}{
-			"service":     "skill_tree",
-			"component":   "status",
-			"function":    "markRestrain",
-			"contentType": "application/json",
-			"requestId":   requestId,
-		},
-	}
-	for k, v := range p.Session.CreateAuthorizationHeader() {
-		bodies[k] = v
-	}
-	if request.NamespaceName != nil && *request.NamespaceName != "" {
-		bodies["namespaceName"] = *request.NamespaceName
-	}
-	if request.AccessToken != nil && *request.AccessToken != "" {
-		bodies["accessToken"] = *request.AccessToken
-	}
-	if request.PropertyId != nil && *request.PropertyId != "" {
-		bodies["propertyId"] = *request.PropertyId
-	}
-	if request.NodeModelNames != nil {
-		var _nodeModelNames []interface{}
-		for _, item := range request.NodeModelNames {
-			_nodeModelNames = append(_nodeModelNames, item)
-		}
-		bodies["nodeModelNames"] = _nodeModelNames
-	}
-	if request.ContextStack != nil {
-		bodies["contextStack"] = *request.ContextStack
-	}
-	if request.AccessToken != nil {
-		bodies["xGs2AccessToken"] = string(*request.AccessToken)
-	}
-	if request.DuplicationAvoider != nil {
-		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
-	}
-	if request.DryRun != nil {
-		if *request.DryRun {
-			bodies["xGs2DryRun"] = "true"
-		} else {
-			bodies["xGs2DryRun"] = "false"
-		}
-	}
-
-	go p.markRestrainAsyncHandler(
-		&core.WebSocketNetworkJob{
-			RequestId: requestId,
-			Bodies:    bodies,
-		},
-		callback,
-	)
-}
-
-func (p Gs2SkillTreeWebSocketClient) MarkRestrain(
-	request *MarkRestrainRequest,
-) (*MarkRestrainResult, error) {
-	callback := make(chan MarkRestrainAsyncResult, 1)
-	go p.MarkRestrainAsync(
-		request,
-		callback,
-	)
-	asyncResult := <-callback
-	return asyncResult.result, asyncResult.err
-}
-
-func (p Gs2SkillTreeWebSocketClient) markRestrainByUserIdAsyncHandler(
-	job *core.WebSocketNetworkJob,
-	callback chan<- MarkRestrainByUserIdAsyncResult,
-) {
-	internalCallback := make(chan core.AsyncResult, 1)
-	job.Callback = internalCallback
-	err := p.Session.Send(
-		job,
-		false,
-	)
-	if err != nil {
-		callback <- MarkRestrainByUserIdAsyncResult{
-			err: err,
-		}
-		return
-	}
-	asyncResult := <-internalCallback
-	var result MarkRestrainByUserIdResult
-	if asyncResult.Payload != "" {
-		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
-		if err != nil {
-			callback <- MarkRestrainByUserIdAsyncResult{
-				err: err,
-			}
-			return
-		}
-	}
-	if asyncResult.Err != nil {
-	}
-	callback <- MarkRestrainByUserIdAsyncResult{
-		result: &result,
-		err:    asyncResult.Err,
-	}
-
-}
-
-func (p Gs2SkillTreeWebSocketClient) MarkRestrainByUserIdAsync(
-	request *MarkRestrainByUserIdRequest,
-	callback chan<- MarkRestrainByUserIdAsyncResult,
-) {
-	requestId := core.WebSocketRequestId(uuid.New().String())
-	var bodies = core.WebSocketBodies{
-		"x_gs2": map[string]interface{}{
-			"service":     "skill_tree",
-			"component":   "status",
-			"function":    "markRestrainByUserId",
-			"contentType": "application/json",
-			"requestId":   requestId,
-		},
-	}
-	for k, v := range p.Session.CreateAuthorizationHeader() {
-		bodies[k] = v
-	}
-	if request.NamespaceName != nil && *request.NamespaceName != "" {
-		bodies["namespaceName"] = *request.NamespaceName
-	}
-	if request.UserId != nil && *request.UserId != "" {
-		bodies["userId"] = *request.UserId
-	}
-	if request.PropertyId != nil && *request.PropertyId != "" {
-		bodies["propertyId"] = *request.PropertyId
-	}
-	if request.NodeModelNames != nil {
-		var _nodeModelNames []interface{}
-		for _, item := range request.NodeModelNames {
-			_nodeModelNames = append(_nodeModelNames, item)
-		}
-		bodies["nodeModelNames"] = _nodeModelNames
-	}
-	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
-		bodies["timeOffsetToken"] = *request.TimeOffsetToken
-	}
-	if request.ContextStack != nil {
-		bodies["contextStack"] = *request.ContextStack
-	}
-	if request.DuplicationAvoider != nil {
-		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
-	}
-	if request.DryRun != nil {
-		if *request.DryRun {
-			bodies["xGs2DryRun"] = "true"
-		} else {
-			bodies["xGs2DryRun"] = "false"
-		}
-	}
-
-	go p.markRestrainByUserIdAsyncHandler(
-		&core.WebSocketNetworkJob{
-			RequestId: requestId,
-			Bodies:    bodies,
-		},
-		callback,
-	)
-}
-
-func (p Gs2SkillTreeWebSocketClient) MarkRestrainByUserId(
-	request *MarkRestrainByUserIdRequest,
-) (*MarkRestrainByUserIdResult, error) {
-	callback := make(chan MarkRestrainByUserIdAsyncResult, 1)
-	go p.MarkRestrainByUserIdAsync(
-		request,
-		callback,
-	)
-	asyncResult := <-callback
-	return asyncResult.result, asyncResult.err
-}
-
-func (p Gs2SkillTreeWebSocketClient) restrainAsyncHandler(
-	job *core.WebSocketNetworkJob,
-	callback chan<- RestrainAsyncResult,
-) {
-	internalCallback := make(chan core.AsyncResult, 1)
-	job.Callback = internalCallback
-	err := p.Session.Send(
-		job,
-		false,
-	)
-	if err != nil {
-		callback <- RestrainAsyncResult{
-			err: err,
-		}
-		return
-	}
-	asyncResult := <-internalCallback
-	var result RestrainResult
-	if asyncResult.Payload != "" {
-		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
-		if err != nil {
-			callback <- RestrainAsyncResult{
-				err: err,
-			}
-			return
-		}
-	}
-	if asyncResult.Err != nil {
-	}
-	callback <- RestrainAsyncResult{
-		result: &result,
-		err:    asyncResult.Err,
-	}
-
-}
-
-func (p Gs2SkillTreeWebSocketClient) RestrainAsync(
-	request *RestrainRequest,
-	callback chan<- RestrainAsyncResult,
-) {
-	requestId := core.WebSocketRequestId(uuid.New().String())
-	var bodies = core.WebSocketBodies{
-		"x_gs2": map[string]interface{}{
-			"service":     "skill_tree",
-			"component":   "status",
-			"function":    "restrain",
-			"contentType": "application/json",
-			"requestId":   requestId,
-		},
-	}
-	for k, v := range p.Session.CreateAuthorizationHeader() {
-		bodies[k] = v
-	}
-	if request.NamespaceName != nil && *request.NamespaceName != "" {
-		bodies["namespaceName"] = *request.NamespaceName
-	}
-	if request.AccessToken != nil && *request.AccessToken != "" {
-		bodies["accessToken"] = *request.AccessToken
-	}
-	if request.PropertyId != nil && *request.PropertyId != "" {
-		bodies["propertyId"] = *request.PropertyId
-	}
-	if request.NodeModelNames != nil {
-		var _nodeModelNames []interface{}
-		for _, item := range request.NodeModelNames {
-			_nodeModelNames = append(_nodeModelNames, item)
-		}
-		bodies["nodeModelNames"] = _nodeModelNames
-	}
-	if request.Config != nil {
-		var _config []interface{}
-		for _, item := range request.Config {
-			_config = append(_config, item)
-		}
-		bodies["config"] = _config
-	}
-	if request.ContextStack != nil {
-		bodies["contextStack"] = *request.ContextStack
-	}
-	if request.AccessToken != nil {
-		bodies["xGs2AccessToken"] = string(*request.AccessToken)
-	}
-	if request.DuplicationAvoider != nil {
-		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
-	}
-	if request.DryRun != nil {
-		if *request.DryRun {
-			bodies["xGs2DryRun"] = "true"
-		} else {
-			bodies["xGs2DryRun"] = "false"
-		}
-	}
-
-	go p.restrainAsyncHandler(
-		&core.WebSocketNetworkJob{
-			RequestId: requestId,
-			Bodies:    bodies,
-		},
-		callback,
-	)
-}
-
-func (p Gs2SkillTreeWebSocketClient) Restrain(
-	request *RestrainRequest,
-) (*RestrainResult, error) {
-	callback := make(chan RestrainAsyncResult, 1)
-	go p.RestrainAsync(
-		request,
-		callback,
-	)
-	asyncResult := <-callback
-	return asyncResult.result, asyncResult.err
-}
-
-func (p Gs2SkillTreeWebSocketClient) restrainByUserIdAsyncHandler(
-	job *core.WebSocketNetworkJob,
-	callback chan<- RestrainByUserIdAsyncResult,
-) {
-	internalCallback := make(chan core.AsyncResult, 1)
-	job.Callback = internalCallback
-	err := p.Session.Send(
-		job,
-		false,
-	)
-	if err != nil {
-		callback <- RestrainByUserIdAsyncResult{
-			err: err,
-		}
-		return
-	}
-	asyncResult := <-internalCallback
-	var result RestrainByUserIdResult
-	if asyncResult.Payload != "" {
-		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
-		if err != nil {
-			callback <- RestrainByUserIdAsyncResult{
-				err: err,
-			}
-			return
-		}
-	}
-	if asyncResult.Err != nil {
-	}
-	callback <- RestrainByUserIdAsyncResult{
-		result: &result,
-		err:    asyncResult.Err,
-	}
-
-}
-
-func (p Gs2SkillTreeWebSocketClient) RestrainByUserIdAsync(
-	request *RestrainByUserIdRequest,
-	callback chan<- RestrainByUserIdAsyncResult,
-) {
-	requestId := core.WebSocketRequestId(uuid.New().String())
-	var bodies = core.WebSocketBodies{
-		"x_gs2": map[string]interface{}{
-			"service":     "skill_tree",
-			"component":   "status",
-			"function":    "restrainByUserId",
-			"contentType": "application/json",
-			"requestId":   requestId,
-		},
-	}
-	for k, v := range p.Session.CreateAuthorizationHeader() {
-		bodies[k] = v
-	}
-	if request.NamespaceName != nil && *request.NamespaceName != "" {
-		bodies["namespaceName"] = *request.NamespaceName
-	}
-	if request.UserId != nil && *request.UserId != "" {
-		bodies["userId"] = *request.UserId
-	}
-	if request.PropertyId != nil && *request.PropertyId != "" {
-		bodies["propertyId"] = *request.PropertyId
-	}
-	if request.NodeModelNames != nil {
-		var _nodeModelNames []interface{}
-		for _, item := range request.NodeModelNames {
-			_nodeModelNames = append(_nodeModelNames, item)
-		}
-		bodies["nodeModelNames"] = _nodeModelNames
-	}
-	if request.Config != nil {
-		var _config []interface{}
-		for _, item := range request.Config {
-			_config = append(_config, item)
-		}
-		bodies["config"] = _config
-	}
-	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
-		bodies["timeOffsetToken"] = *request.TimeOffsetToken
-	}
-	if request.ContextStack != nil {
-		bodies["contextStack"] = *request.ContextStack
-	}
-	if request.DuplicationAvoider != nil {
-		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
-	}
-	if request.DryRun != nil {
-		if *request.DryRun {
-			bodies["xGs2DryRun"] = "true"
-		} else {
-			bodies["xGs2DryRun"] = "false"
-		}
-	}
-
-	go p.restrainByUserIdAsyncHandler(
-		&core.WebSocketNetworkJob{
-			RequestId: requestId,
-			Bodies:    bodies,
-		},
-		callback,
-	)
-}
-
-func (p Gs2SkillTreeWebSocketClient) RestrainByUserId(
-	request *RestrainByUserIdRequest,
-) (*RestrainByUserIdResult, error) {
-	callback := make(chan RestrainByUserIdAsyncResult, 1)
-	go p.RestrainByUserIdAsync(
 		request,
 		callback,
 	)
@@ -3626,6 +3185,206 @@ func (p Gs2SkillTreeWebSocketClient) ResetByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2SkillTreeWebSocketClient) markResetByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- MarkResetByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- MarkResetByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result MarkResetByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- MarkResetByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- MarkResetByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SkillTreeWebSocketClient) MarkResetByUserIdAsync(
+	request *MarkResetByUserIdRequest,
+	callback chan<- MarkResetByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "skill_tree",
+			"component":   "status",
+			"function":    "markResetByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.PropertyId != nil && *request.PropertyId != "" {
+		bodies["propertyId"] = *request.PropertyId
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.markResetByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SkillTreeWebSocketClient) MarkResetByUserId(
+	request *MarkResetByUserIdRequest,
+) (*MarkResetByUserIdResult, error) {
+	callback := make(chan MarkResetByUserIdAsyncResult, 1)
+	go p.MarkResetByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2SkillTreeWebSocketClient) restoreStatusByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RestoreStatusByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreStatusByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreStatusByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreStatusByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RestoreStatusByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SkillTreeWebSocketClient) RestoreStatusByUserIdAsync(
+	request *RestoreStatusByUserIdRequest,
+	callback chan<- RestoreStatusByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "skill_tree",
+			"component":   "status",
+			"function":    "restoreStatusByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.Status != nil {
+		bodies["status"] = request.Status.ToDict()
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.restoreStatusByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SkillTreeWebSocketClient) RestoreStatusByUserId(
+	request *RestoreStatusByUserIdRequest,
+) (*RestoreStatusByUserIdResult, error) {
+	callback := make(chan RestoreStatusByUserIdAsyncResult, 1)
+	go p.RestoreStatusByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2SkillTreeWebSocketClient) markReleaseByStampSheetAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- MarkReleaseByStampSheetAsyncResult,
@@ -3717,9 +3476,9 @@ func (p Gs2SkillTreeWebSocketClient) MarkReleaseByStampSheet(
 	return asyncResult.result, asyncResult.err
 }
 
-func (p Gs2SkillTreeWebSocketClient) markRestrainByStampTaskAsyncHandler(
+func (p Gs2SkillTreeWebSocketClient) markResetByStampTaskAsyncHandler(
 	job *core.WebSocketNetworkJob,
-	callback chan<- MarkRestrainByStampTaskAsyncResult,
+	callback chan<- MarkResetByStampTaskAsyncResult,
 ) {
 	internalCallback := make(chan core.AsyncResult, 1)
 	job.Callback = internalCallback
@@ -3728,17 +3487,17 @@ func (p Gs2SkillTreeWebSocketClient) markRestrainByStampTaskAsyncHandler(
 		false,
 	)
 	if err != nil {
-		callback <- MarkRestrainByStampTaskAsyncResult{
+		callback <- MarkResetByStampTaskAsyncResult{
 			err: err,
 		}
 		return
 	}
 	asyncResult := <-internalCallback
-	var result MarkRestrainByStampTaskResult
+	var result MarkResetByStampTaskResult
 	if asyncResult.Payload != "" {
 		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
 		if err != nil {
-			callback <- MarkRestrainByStampTaskAsyncResult{
+			callback <- MarkResetByStampTaskAsyncResult{
 				err: err,
 			}
 			return
@@ -3746,23 +3505,23 @@ func (p Gs2SkillTreeWebSocketClient) markRestrainByStampTaskAsyncHandler(
 	}
 	if asyncResult.Err != nil {
 	}
-	callback <- MarkRestrainByStampTaskAsyncResult{
+	callback <- MarkResetByStampTaskAsyncResult{
 		result: &result,
 		err:    asyncResult.Err,
 	}
 
 }
 
-func (p Gs2SkillTreeWebSocketClient) MarkRestrainByStampTaskAsync(
-	request *MarkRestrainByStampTaskRequest,
-	callback chan<- MarkRestrainByStampTaskAsyncResult,
+func (p Gs2SkillTreeWebSocketClient) MarkResetByStampTaskAsync(
+	request *MarkResetByStampTaskRequest,
+	callback chan<- MarkResetByStampTaskAsyncResult,
 ) {
 	requestId := core.WebSocketRequestId(uuid.New().String())
 	var bodies = core.WebSocketBodies{
 		"x_gs2": map[string]interface{}{
 			"service":     "skill_tree",
 			"component":   "status",
-			"function":    "markRestrainByStampTask",
+			"function":    "markResetByStampTask",
 			"contentType": "application/json",
 			"requestId":   requestId,
 		},
@@ -3787,7 +3546,7 @@ func (p Gs2SkillTreeWebSocketClient) MarkRestrainByStampTaskAsync(
 		}
 	}
 
-	go p.markRestrainByStampTaskAsyncHandler(
+	go p.markResetByStampTaskAsyncHandler(
 		&core.WebSocketNetworkJob{
 			RequestId: requestId,
 			Bodies:    bodies,
@@ -3796,11 +3555,102 @@ func (p Gs2SkillTreeWebSocketClient) MarkRestrainByStampTaskAsync(
 	)
 }
 
-func (p Gs2SkillTreeWebSocketClient) MarkRestrainByStampTask(
-	request *MarkRestrainByStampTaskRequest,
-) (*MarkRestrainByStampTaskResult, error) {
-	callback := make(chan MarkRestrainByStampTaskAsyncResult, 1)
-	go p.MarkRestrainByStampTaskAsync(
+func (p Gs2SkillTreeWebSocketClient) MarkResetByStampTask(
+	request *MarkResetByStampTaskRequest,
+) (*MarkResetByStampTaskResult, error) {
+	callback := make(chan MarkResetByStampTaskAsyncResult, 1)
+	go p.MarkResetByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2SkillTreeWebSocketClient) restoreStatusByStampSheetAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RestoreStatusByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreStatusByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreStatusByStampSheetResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreStatusByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RestoreStatusByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SkillTreeWebSocketClient) RestoreStatusByStampSheetAsync(
+	request *RestoreStatusByStampSheetRequest,
+	callback chan<- RestoreStatusByStampSheetAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "skill_tree",
+			"component":   "status",
+			"function":    "restoreStatusByStampSheet",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.restoreStatusByStampSheetAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SkillTreeWebSocketClient) RestoreStatusByStampSheet(
+	request *RestoreStatusByStampSheetRequest,
+) (*RestoreStatusByStampSheetResult, error) {
+	callback := make(chan RestoreStatusByStampSheetAsyncResult, 1)
+	go p.RestoreStatusByStampSheetAsync(
 		request,
 		callback,
 	)

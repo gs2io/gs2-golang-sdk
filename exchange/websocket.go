@@ -1713,6 +1713,16 @@ func (p Gs2ExchangeWebSocketClient) CreateRateModelMasterAsync(
 		}
 		bodies["acquireActions"] = _acquireActions
 	}
+	if request.CancelMode != nil && *request.CancelMode != "" {
+		bodies["cancelMode"] = *request.CancelMode
+	}
+	if request.CancelAcquireActions != nil {
+		var _cancelAcquireActions []interface{}
+		for _, item := range request.CancelAcquireActions {
+			_cancelAcquireActions = append(_cancelAcquireActions, item)
+		}
+		bodies["cancelAcquireActions"] = _cancelAcquireActions
+	}
 	if request.VerifyActions != nil {
 		var _verifyActions []interface{}
 		for _, item := range request.VerifyActions {
@@ -1927,6 +1937,16 @@ func (p Gs2ExchangeWebSocketClient) UpdateRateModelMasterAsync(
 			_acquireActions = append(_acquireActions, item)
 		}
 		bodies["acquireActions"] = _acquireActions
+	}
+	if request.CancelMode != nil && *request.CancelMode != "" {
+		bodies["cancelMode"] = *request.CancelMode
+	}
+	if request.CancelAcquireActions != nil {
+		var _cancelAcquireActions []interface{}
+		for _, item := range request.CancelAcquireActions {
+			_cancelAcquireActions = append(_cancelAcquireActions, item)
+		}
+		bodies["cancelAcquireActions"] = _cancelAcquireActions
 	}
 	if request.VerifyActions != nil {
 		var _verifyActions []interface{}
@@ -3919,6 +3939,13 @@ func (p Gs2ExchangeWebSocketClient) CreateAwaitByUserIdAsync(
 		}
 		bodies["config"] = _config
 	}
+	if request.RevertAcquireActions != nil {
+		var _revertAcquireActions []interface{}
+		for _, item := range request.RevertAcquireActions {
+			_revertAcquireActions = append(_revertAcquireActions, item)
+		}
+		bodies["revertAcquireActions"] = _revertAcquireActions
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -4583,6 +4610,220 @@ func (p Gs2ExchangeWebSocketClient) AcquireByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2ExchangeWebSocketClient) cancelAwaitAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- CancelAwaitAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- CancelAwaitAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result CancelAwaitResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- CancelAwaitAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- CancelAwaitAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExchangeWebSocketClient) CancelAwaitAsync(
+	request *CancelAwaitRequest,
+	callback chan<- CancelAwaitAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "exchange",
+			"component":   "await",
+			"function":    "cancelAwait",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.AwaitName != nil && *request.AwaitName != "" {
+		bodies["awaitName"] = *request.AwaitName
+	}
+	if request.Config != nil {
+		var _config []interface{}
+		for _, item := range request.Config {
+			_config = append(_config, item)
+		}
+		bodies["config"] = _config
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.cancelAwaitAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExchangeWebSocketClient) CancelAwait(
+	request *CancelAwaitRequest,
+) (*CancelAwaitResult, error) {
+	callback := make(chan CancelAwaitAsyncResult, 1)
+	go p.CancelAwaitAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExchangeWebSocketClient) cancelAwaitByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- CancelAwaitByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- CancelAwaitByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result CancelAwaitByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- CancelAwaitByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- CancelAwaitByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExchangeWebSocketClient) CancelAwaitByUserIdAsync(
+	request *CancelAwaitByUserIdRequest,
+	callback chan<- CancelAwaitByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "exchange",
+			"component":   "await",
+			"function":    "cancelAwaitByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.AwaitName != nil && *request.AwaitName != "" {
+		bodies["awaitName"] = *request.AwaitName
+	}
+	if request.Config != nil {
+		var _config []interface{}
+		for _, item := range request.Config {
+			_config = append(_config, item)
+		}
+		bodies["config"] = _config
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.cancelAwaitByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExchangeWebSocketClient) CancelAwaitByUserId(
+	request *CancelAwaitByUserIdRequest,
+) (*CancelAwaitByUserIdResult, error) {
+	callback := make(chan CancelAwaitByUserIdAsyncResult, 1)
+	go p.CancelAwaitByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2ExchangeWebSocketClient) acquireForceByUserIdAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- AcquireForceByUserIdAsyncResult,
@@ -4792,6 +5033,106 @@ func (p Gs2ExchangeWebSocketClient) SkipByUserId(
 ) (*SkipByUserIdResult, error) {
 	callback := make(chan SkipByUserIdAsyncResult, 1)
 	go p.SkipByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExchangeWebSocketClient) restoreAwaitByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RestoreAwaitByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreAwaitByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreAwaitByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreAwaitByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RestoreAwaitByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExchangeWebSocketClient) RestoreAwaitByUserIdAsync(
+	request *RestoreAwaitByUserIdRequest,
+	callback chan<- RestoreAwaitByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "exchange",
+			"component":   "await",
+			"function":    "restoreAwaitByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.ExchangeAwait != nil {
+		bodies["exchangeAwait"] = request.ExchangeAwait.ToDict()
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.restoreAwaitByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExchangeWebSocketClient) RestoreAwaitByUserId(
+	request *RestoreAwaitByUserIdRequest,
+) (*RestoreAwaitByUserIdResult, error) {
+	callback := make(chan RestoreAwaitByUserIdAsyncResult, 1)
+	go p.RestoreAwaitByUserIdAsync(
 		request,
 		callback,
 	)
@@ -5083,6 +5424,97 @@ func (p Gs2ExchangeWebSocketClient) CreateAwaitByStampSheet(
 ) (*CreateAwaitByStampSheetResult, error) {
 	callback := make(chan CreateAwaitByStampSheetAsyncResult, 1)
 	go p.CreateAwaitByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ExchangeWebSocketClient) restoreAwaitByStampSheetAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RestoreAwaitByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreAwaitByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreAwaitByStampSheetResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreAwaitByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RestoreAwaitByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExchangeWebSocketClient) RestoreAwaitByStampSheetAsync(
+	request *RestoreAwaitByStampSheetRequest,
+	callback chan<- RestoreAwaitByStampSheetAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "exchange",
+			"component":   "await",
+			"function":    "restoreAwaitByStampSheet",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.restoreAwaitByStampSheetAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExchangeWebSocketClient) RestoreAwaitByStampSheet(
+	request *RestoreAwaitByStampSheetRequest,
+) (*RestoreAwaitByStampSheetResult, error) {
+	callback := make(chan RestoreAwaitByStampSheetAsyncResult, 1)
+	go p.RestoreAwaitByStampSheetAsync(
 		request,
 		callback,
 	)

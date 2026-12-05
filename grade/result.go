@@ -1450,6 +1450,7 @@ type SubGradeResult struct {
 	Item                    *Status              `json:"item"`
 	ExperienceNamespaceName *string              `json:"experienceNamespaceName"`
 	ExperienceStatus        *experience.Status   `json:"experienceStatus"`
+	RevertAcquireActions    []AcquireAction      `json:"revertAcquireActions"`
 	Metadata                *core.ResultMetadata `json:"metadata"`
 }
 
@@ -1487,6 +1488,12 @@ func NewSubGradeResultFromDict(data map[string]interface{}) SubGradeResult {
 			}
 			return experience.NewStatusFromDict(core.CastMap(data["experienceStatus"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1512,6 +1519,9 @@ func (p SubGradeResult) ToDict() map[string]interface{} {
 			}
 			return p.ExperienceStatus.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1529,6 +1539,7 @@ type SubGradeByUserIdResult struct {
 	Item                    *Status              `json:"item"`
 	ExperienceNamespaceName *string              `json:"experienceNamespaceName"`
 	ExperienceStatus        *experience.Status   `json:"experienceStatus"`
+	RevertAcquireActions    []AcquireAction      `json:"revertAcquireActions"`
 	Metadata                *core.ResultMetadata `json:"metadata"`
 }
 
@@ -1566,6 +1577,12 @@ func NewSubGradeByUserIdResultFromDict(data map[string]interface{}) SubGradeByUs
 			}
 			return experience.NewStatusFromDict(core.CastMap(data["experienceStatus"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1591,6 +1608,9 @@ func (p SubGradeByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.ExperienceStatus.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

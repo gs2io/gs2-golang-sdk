@@ -1291,9 +1291,10 @@ func (p VerifyCodeByUserIdResult) Pointer() *VerifyCodeByUserIdResult {
 }
 
 type UseResult struct {
-	Item          *SerialKey           `json:"item"`
-	CampaignModel *CampaignModel       `json:"campaignModel"`
-	Metadata      *core.ResultMetadata `json:"metadata"`
+	Item                 *SerialKey           `json:"item"`
+	CampaignModel        *CampaignModel       `json:"campaignModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type UseAsyncResult struct {
@@ -1323,6 +1324,12 @@ func NewUseResultFromDict(data map[string]interface{}) UseResult {
 			}
 			return NewCampaignModelFromDict(core.CastMap(data["campaignModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1347,6 +1354,9 @@ func (p UseResult) ToDict() map[string]interface{} {
 			}
 			return p.CampaignModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1361,9 +1371,10 @@ func (p UseResult) Pointer() *UseResult {
 }
 
 type UseByUserIdResult struct {
-	Item          *SerialKey           `json:"item"`
-	CampaignModel *CampaignModel       `json:"campaignModel"`
-	Metadata      *core.ResultMetadata `json:"metadata"`
+	Item                 *SerialKey           `json:"item"`
+	CampaignModel        *CampaignModel       `json:"campaignModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type UseByUserIdAsyncResult struct {
@@ -1393,6 +1404,12 @@ func NewUseByUserIdResultFromDict(data map[string]interface{}) UseByUserIdResult
 			}
 			return NewCampaignModelFromDict(core.CastMap(data["campaignModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1417,6 +1434,9 @@ func (p UseByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.CampaignModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

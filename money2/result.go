@@ -1032,6 +1032,7 @@ func (p DepositByUserIdResult) Pointer() *DepositByUserIdResult {
 type WithdrawResult struct {
 	Item                 *Wallet              `json:"item"`
 	WithdrawTransactions []DepositTransaction `json:"withdrawTransactions"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
 	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
@@ -1061,6 +1062,12 @@ func NewWithdrawResultFromDict(data map[string]interface{}) WithdrawResult {
 			}
 			return CastDepositTransactions(core.CastArray(data["withdrawTransactions"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1082,6 +1089,9 @@ func (p WithdrawResult) ToDict() map[string]interface{} {
 		"withdrawTransactions": CastDepositTransactionsFromDict(
 			p.WithdrawTransactions,
 		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1098,6 +1108,7 @@ func (p WithdrawResult) Pointer() *WithdrawResult {
 type WithdrawByUserIdResult struct {
 	Item                 *Wallet              `json:"item"`
 	WithdrawTransactions []DepositTransaction `json:"withdrawTransactions"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
 	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
@@ -1127,6 +1138,12 @@ func NewWithdrawByUserIdResultFromDict(data map[string]interface{}) WithdrawByUs
 			}
 			return CastDepositTransactions(core.CastArray(data["withdrawTransactions"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1147,6 +1164,9 @@ func (p WithdrawByUserIdResult) ToDict() map[string]interface{} {
 		}(),
 		"withdrawTransactions": CastDepositTransactionsFromDict(
 			p.WithdrawTransactions,
+		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
 		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {

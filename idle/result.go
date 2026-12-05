@@ -1823,8 +1823,9 @@ func (p IncreaseMaximumIdleMinutesByUserIdResult) Pointer() *IncreaseMaximumIdle
 }
 
 type DecreaseMaximumIdleMinutesResult struct {
-	Item     *Status              `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Status              `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DecreaseMaximumIdleMinutesAsyncResult struct {
@@ -1847,6 +1848,12 @@ func NewDecreaseMaximumIdleMinutesResultFromDict(data map[string]interface{}) De
 			}
 			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1865,6 +1872,9 @@ func (p DecreaseMaximumIdleMinutesResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1879,8 +1889,9 @@ func (p DecreaseMaximumIdleMinutesResult) Pointer() *DecreaseMaximumIdleMinutesR
 }
 
 type DecreaseMaximumIdleMinutesByUserIdResult struct {
-	Item     *Status              `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                 *Status              `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DecreaseMaximumIdleMinutesByUserIdAsyncResult struct {
@@ -1903,6 +1914,12 @@ func NewDecreaseMaximumIdleMinutesByUserIdResultFromDict(data map[string]interfa
 			}
 			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1921,6 +1938,9 @@ func (p DecreaseMaximumIdleMinutesByUserIdResult) ToDict() map[string]interface{
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

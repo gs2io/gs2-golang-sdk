@@ -5703,6 +5703,7 @@ type AddExperienceByUserIdRequest struct {
 	PropertyId                   *string `json:"propertyId"`
 	ExperienceValue              *int64  `json:"experienceValue"`
 	TruncateExperienceWhenRankUp *bool   `json:"truncateExperienceWhenRankUp"`
+	IgnoreBuff                   *bool   `json:"ignoreBuff"`
 	TimeOffsetToken              *string `json:"timeOffsetToken"`
 	DryRun                       *bool   `json:"dryRun"`
 }
@@ -5827,6 +5828,9 @@ func (p *AddExperienceByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["truncateExperienceWhenRankUp"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TruncateExperienceWhenRankUp)
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -5907,6 +5911,13 @@ func NewAddExperienceByUserIdRequestFromDict(data map[string]interface{}) AddExp
 			}
 			return core.CastBool(data["truncateExperienceWhenRankUp"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -5925,6 +5936,7 @@ func (p AddExperienceByUserIdRequest) ToDict() map[string]interface{} {
 		"propertyId":                   p.PropertyId,
 		"experienceValue":              p.ExperienceValue,
 		"truncateExperienceWhenRankUp": p.TruncateExperienceWhenRankUp,
+		"ignoreBuff":                   p.IgnoreBuff,
 		"timeOffsetToken":              p.TimeOffsetToken,
 	}
 }
@@ -6136,6 +6148,7 @@ type SubExperienceByUserIdRequest struct {
 	ExperienceName     *string `json:"experienceName"`
 	PropertyId         *string `json:"propertyId"`
 	ExperienceValue    *int64  `json:"experienceValue"`
+	IgnoreBuff         *bool   `json:"ignoreBuff"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -6257,6 +6270,9 @@ func (p *SubExperienceByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["experienceValue"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ExperienceValue)
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -6330,6 +6346,13 @@ func NewSubExperienceByUserIdRequestFromDict(data map[string]interface{}) SubExp
 			}
 			return core.CastInt64(data["experienceValue"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -6347,6 +6370,7 @@ func (p SubExperienceByUserIdRequest) ToDict() map[string]interface{} {
 		"experienceName":  p.ExperienceName,
 		"propertyId":      p.PropertyId,
 		"experienceValue": p.ExperienceValue,
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }

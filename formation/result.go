@@ -2567,9 +2567,10 @@ func (p AddMoldCapacityByUserIdResult) Pointer() *AddMoldCapacityByUserIdResult 
 }
 
 type SubMoldCapacityResult struct {
-	Item      *Mold                `json:"item"`
-	MoldModel *MoldModel           `json:"moldModel"`
-	Metadata  *core.ResultMetadata `json:"metadata"`
+	Item                 *Mold                `json:"item"`
+	MoldModel            *MoldModel           `json:"moldModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type SubMoldCapacityAsyncResult struct {
@@ -2599,6 +2600,12 @@ func NewSubMoldCapacityResultFromDict(data map[string]interface{}) SubMoldCapaci
 			}
 			return NewMoldModelFromDict(core.CastMap(data["moldModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2623,6 +2630,9 @@ func (p SubMoldCapacityResult) ToDict() map[string]interface{} {
 			}
 			return p.MoldModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2637,9 +2647,10 @@ func (p SubMoldCapacityResult) Pointer() *SubMoldCapacityResult {
 }
 
 type SubMoldCapacityByUserIdResult struct {
-	Item      *Mold                `json:"item"`
-	MoldModel *MoldModel           `json:"moldModel"`
-	Metadata  *core.ResultMetadata `json:"metadata"`
+	Item                 *Mold                `json:"item"`
+	MoldModel            *MoldModel           `json:"moldModel"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type SubMoldCapacityByUserIdAsyncResult struct {
@@ -2669,6 +2680,12 @@ func NewSubMoldCapacityByUserIdResultFromDict(data map[string]interface{}) SubMo
 			}
 			return NewMoldModelFromDict(core.CastMap(data["moldModel"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2693,6 +2710,9 @@ func (p SubMoldCapacityByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.MoldModel.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

@@ -446,14 +446,16 @@ func CastNamespacesFromDict(data []Namespace) []interface{} {
 }
 
 type RateModel struct {
-	RateModelId    *string         `json:"rateModelId"`
-	Name           *string         `json:"name"`
-	Metadata       *string         `json:"metadata"`
-	VerifyActions  []VerifyAction  `json:"verifyActions"`
-	ConsumeActions []ConsumeAction `json:"consumeActions"`
-	TimingType     *string         `json:"timingType"`
-	LockTime       *int32          `json:"lockTime"`
-	AcquireActions []AcquireAction `json:"acquireActions"`
+	RateModelId          *string         `json:"rateModelId"`
+	Name                 *string         `json:"name"`
+	Metadata             *string         `json:"metadata"`
+	VerifyActions        []VerifyAction  `json:"verifyActions"`
+	ConsumeActions       []ConsumeAction `json:"consumeActions"`
+	TimingType           *string         `json:"timingType"`
+	LockTime             *int32          `json:"lockTime"`
+	AcquireActions       []AcquireAction `json:"acquireActions"`
+	CancelMode           *string         `json:"cancelMode"`
+	CancelAcquireActions []AcquireAction `json:"cancelAcquireActions"`
 }
 
 func (p *RateModel) UnmarshalJSON(data []byte) error {
@@ -582,6 +584,32 @@ func (p *RateModel) UnmarshalJSON(data []byte) error {
 		if v, ok := d["acquireActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireActions)
 		}
+		if v, ok := d["cancelMode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.CancelMode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.CancelMode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.CancelMode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.CancelMode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.CancelMode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.CancelMode)
+				}
+			}
+		}
+		if v, ok := d["cancelAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CancelAcquireActions)
+		}
 	}
 	return nil
 }
@@ -647,6 +675,19 @@ func NewRateModelFromDict(data map[string]interface{}) RateModel {
 			}
 			return CastAcquireActions(core.CastArray(data["acquireActions"]))
 		}(),
+		CancelMode: func() *string {
+			v, ok := data["cancelMode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["cancelMode"])
+		}(),
+		CancelAcquireActions: func() []AcquireAction {
+			if data["cancelAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["cancelAcquireActions"]))
+		}(),
 	}
 }
 
@@ -682,6 +723,14 @@ func (p RateModel) ToDict() map[string]interface{} {
 			p.AcquireActions,
 		)
 	}
+	if p.CancelMode != nil {
+		m["cancelMode"] = p.CancelMode
+	}
+	if p.CancelAcquireActions != nil {
+		m["cancelAcquireActions"] = CastAcquireActionsFromDict(
+			p.CancelAcquireActions,
+		)
+	}
 	return m
 }
 
@@ -706,18 +755,20 @@ func CastRateModelsFromDict(data []RateModel) []interface{} {
 }
 
 type RateModelMaster struct {
-	RateModelId    *string         `json:"rateModelId"`
-	Name           *string         `json:"name"`
-	Description    *string         `json:"description"`
-	Metadata       *string         `json:"metadata"`
-	VerifyActions  []VerifyAction  `json:"verifyActions"`
-	ConsumeActions []ConsumeAction `json:"consumeActions"`
-	TimingType     *string         `json:"timingType"`
-	LockTime       *int32          `json:"lockTime"`
-	AcquireActions []AcquireAction `json:"acquireActions"`
-	CreatedAt      *int64          `json:"createdAt"`
-	UpdatedAt      *int64          `json:"updatedAt"`
-	Revision       *int64          `json:"revision"`
+	RateModelId          *string         `json:"rateModelId"`
+	Name                 *string         `json:"name"`
+	Description          *string         `json:"description"`
+	Metadata             *string         `json:"metadata"`
+	VerifyActions        []VerifyAction  `json:"verifyActions"`
+	ConsumeActions       []ConsumeAction `json:"consumeActions"`
+	TimingType           *string         `json:"timingType"`
+	LockTime             *int32          `json:"lockTime"`
+	AcquireActions       []AcquireAction `json:"acquireActions"`
+	CancelMode           *string         `json:"cancelMode"`
+	CancelAcquireActions []AcquireAction `json:"cancelAcquireActions"`
+	CreatedAt            *int64          `json:"createdAt"`
+	UpdatedAt            *int64          `json:"updatedAt"`
+	Revision             *int64          `json:"revision"`
 }
 
 func (p *RateModelMaster) UnmarshalJSON(data []byte) error {
@@ -869,6 +920,32 @@ func (p *RateModelMaster) UnmarshalJSON(data []byte) error {
 		if v, ok := d["acquireActions"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireActions)
 		}
+		if v, ok := d["cancelMode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.CancelMode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.CancelMode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.CancelMode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.CancelMode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.CancelMode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.CancelMode)
+				}
+			}
+		}
+		if v, ok := d["cancelAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CancelAcquireActions)
+		}
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
@@ -950,6 +1027,19 @@ func NewRateModelMasterFromDict(data map[string]interface{}) RateModelMaster {
 			}
 			return CastAcquireActions(core.CastArray(data["acquireActions"]))
 		}(),
+		CancelMode: func() *string {
+			v, ok := data["cancelMode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["cancelMode"])
+		}(),
+		CancelAcquireActions: func() []AcquireAction {
+			if data["cancelAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["cancelAcquireActions"]))
+		}(),
 		CreatedAt: func() *int64 {
 			v, ok := data["createdAt"]
 			if !ok || v == nil {
@@ -1007,6 +1097,14 @@ func (p RateModelMaster) ToDict() map[string]interface{} {
 	if p.AcquireActions != nil {
 		m["acquireActions"] = CastAcquireActionsFromDict(
 			p.AcquireActions,
+		)
+	}
+	if p.CancelMode != nil {
+		m["cancelMode"] = p.CancelMode
+	}
+	if p.CancelAcquireActions != nil {
+		m["cancelAcquireActions"] = CastAcquireActionsFromDict(
+			p.CancelAcquireActions,
 		)
 	}
 	if p.CreatedAt != nil {
@@ -1941,17 +2039,18 @@ func CastCurrentRateMastersFromDict(data []CurrentRateMaster) []interface{} {
 }
 
 type Await struct {
-	AwaitId      *string  `json:"awaitId"`
-	UserId       *string  `json:"userId"`
-	RateName     *string  `json:"rateName"`
-	Name         *string  `json:"name"`
-	Count        *int32   `json:"count"`
-	SkipSeconds  *int32   `json:"skipSeconds"`
-	Config       []Config `json:"config"`
-	AcquirableAt *int64   `json:"acquirableAt"`
-	ExchangedAt  *int64   `json:"exchangedAt"`
-	CreatedAt    *int64   `json:"createdAt"`
-	Revision     *int64   `json:"revision"`
+	AwaitId              *string         `json:"awaitId"`
+	UserId               *string         `json:"userId"`
+	RateName             *string         `json:"rateName"`
+	Name                 *string         `json:"name"`
+	Count                *int32          `json:"count"`
+	SkipSeconds          *int32          `json:"skipSeconds"`
+	Config               []Config        `json:"config"`
+	RevertAcquireActions []AcquireAction `json:"revertAcquireActions"`
+	AcquirableAt         *int64          `json:"acquirableAt"`
+	ExchangedAt          *int64          `json:"exchangedAt"`
+	CreatedAt            *int64          `json:"createdAt"`
+	Revision             *int64          `json:"revision"`
 }
 
 func (p *Await) UnmarshalJSON(data []byte) error {
@@ -2077,6 +2176,9 @@ func (p *Await) UnmarshalJSON(data []byte) error {
 		if v, ok := d["config"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Config)
 		}
+		if v, ok := d["revertAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevertAcquireActions)
+		}
 		if v, ok := d["acquirableAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquirableAt)
 		}
@@ -2149,6 +2251,12 @@ func NewAwaitFromDict(data map[string]interface{}) Await {
 			}
 			return CastConfigs(core.CastArray(data["config"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		AcquirableAt: func() *int64 {
 			v, ok := data["acquirableAt"]
 			if !ok || v == nil {
@@ -2203,6 +2311,11 @@ func (p Await) ToDict() map[string]interface{} {
 	if p.Config != nil {
 		m["config"] = CastConfigsFromDict(
 			p.Config,
+		)
+	}
+	if p.RevertAcquireActions != nil {
+		m["revertAcquireActions"] = CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
 		)
 	}
 	if p.AcquirableAt != nil {

@@ -1834,8 +1834,9 @@ func (p DescribeGlobalRankingReceivedRewardsByUserIdResult) Pointer() *DescribeG
 }
 
 type CreateGlobalRankingReceivedRewardResult struct {
-	Item     *GlobalRankingReceivedReward `json:"item"`
-	Metadata *core.ResultMetadata         `json:"metadata"`
+	Item                 *GlobalRankingReceivedReward `json:"item"`
+	RevertAcquireActions []AcquireAction              `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata         `json:"metadata"`
 }
 
 type CreateGlobalRankingReceivedRewardAsyncResult struct {
@@ -1858,6 +1859,12 @@ func NewCreateGlobalRankingReceivedRewardResultFromDict(data map[string]interfac
 			}
 			return NewGlobalRankingReceivedRewardFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1876,6 +1883,9 @@ func (p CreateGlobalRankingReceivedRewardResult) ToDict() map[string]interface{}
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1890,8 +1900,9 @@ func (p CreateGlobalRankingReceivedRewardResult) Pointer() *CreateGlobalRankingR
 }
 
 type CreateGlobalRankingReceivedRewardByUserIdResult struct {
-	Item     *GlobalRankingReceivedReward `json:"item"`
-	Metadata *core.ResultMetadata         `json:"metadata"`
+	Item                 *GlobalRankingReceivedReward `json:"item"`
+	RevertAcquireActions []AcquireAction              `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata         `json:"metadata"`
 }
 
 type CreateGlobalRankingReceivedRewardByUserIdAsyncResult struct {
@@ -1914,6 +1925,12 @@ func NewCreateGlobalRankingReceivedRewardByUserIdResultFromDict(data map[string]
 			}
 			return NewGlobalRankingReceivedRewardFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1932,6 +1949,9 @@ func (p CreateGlobalRankingReceivedRewardByUserIdResult) ToDict() map[string]int
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2443,6 +2463,62 @@ func (p CreateGlobalRankingReceivedRewardByStampTaskResult) ToDict() map[string]
 }
 
 func (p CreateGlobalRankingReceivedRewardByStampTaskResult) Pointer() *CreateGlobalRankingReceivedRewardByStampTaskResult {
+	return &p
+}
+
+type DeleteGlobalRankingReceivedRewardByStampSheetResult struct {
+	Item     *GlobalRankingReceivedReward `json:"item"`
+	Metadata *core.ResultMetadata         `json:"metadata"`
+}
+
+type DeleteGlobalRankingReceivedRewardByStampSheetAsyncResult struct {
+	result *DeleteGlobalRankingReceivedRewardByStampSheetResult
+	err    error
+}
+
+func NewDeleteGlobalRankingReceivedRewardByStampSheetResultFromJson(data string) DeleteGlobalRankingReceivedRewardByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDeleteGlobalRankingReceivedRewardByStampSheetResultFromDict(dict)
+}
+
+func NewDeleteGlobalRankingReceivedRewardByStampSheetResultFromDict(data map[string]interface{}) DeleteGlobalRankingReceivedRewardByStampSheetResult {
+	return DeleteGlobalRankingReceivedRewardByStampSheetResult{
+		Item: func() *GlobalRankingReceivedReward {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewGlobalRankingReceivedRewardFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DeleteGlobalRankingReceivedRewardByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DeleteGlobalRankingReceivedRewardByStampSheetResult) Pointer() *DeleteGlobalRankingReceivedRewardByStampSheetResult {
 	return &p
 }
 
@@ -3775,8 +3851,9 @@ func (p DescribeClusterRankingReceivedRewardsByUserIdResult) Pointer() *Describe
 }
 
 type CreateClusterRankingReceivedRewardResult struct {
-	Item     *ClusterRankingReceivedReward `json:"item"`
-	Metadata *core.ResultMetadata          `json:"metadata"`
+	Item                 *ClusterRankingReceivedReward `json:"item"`
+	RevertAcquireActions []AcquireAction               `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata          `json:"metadata"`
 }
 
 type CreateClusterRankingReceivedRewardAsyncResult struct {
@@ -3799,6 +3876,12 @@ func NewCreateClusterRankingReceivedRewardResultFromDict(data map[string]interfa
 			}
 			return NewClusterRankingReceivedRewardFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3817,6 +3900,9 @@ func (p CreateClusterRankingReceivedRewardResult) ToDict() map[string]interface{
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3831,8 +3917,9 @@ func (p CreateClusterRankingReceivedRewardResult) Pointer() *CreateClusterRankin
 }
 
 type CreateClusterRankingReceivedRewardByUserIdResult struct {
-	Item     *ClusterRankingReceivedReward `json:"item"`
-	Metadata *core.ResultMetadata          `json:"metadata"`
+	Item                 *ClusterRankingReceivedReward `json:"item"`
+	RevertAcquireActions []AcquireAction               `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata          `json:"metadata"`
 }
 
 type CreateClusterRankingReceivedRewardByUserIdAsyncResult struct {
@@ -3855,6 +3942,12 @@ func NewCreateClusterRankingReceivedRewardByUserIdResultFromDict(data map[string
 			}
 			return NewClusterRankingReceivedRewardFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3873,6 +3966,9 @@ func (p CreateClusterRankingReceivedRewardByUserIdResult) ToDict() map[string]in
 			}
 			return p.Item.ToDict()
 		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -4384,6 +4480,62 @@ func (p CreateClusterRankingReceivedRewardByStampTaskResult) ToDict() map[string
 }
 
 func (p CreateClusterRankingReceivedRewardByStampTaskResult) Pointer() *CreateClusterRankingReceivedRewardByStampTaskResult {
+	return &p
+}
+
+type DeleteClusterRankingReceivedRewardByStampSheetResult struct {
+	Item     *ClusterRankingReceivedReward `json:"item"`
+	Metadata *core.ResultMetadata          `json:"metadata"`
+}
+
+type DeleteClusterRankingReceivedRewardByStampSheetAsyncResult struct {
+	result *DeleteClusterRankingReceivedRewardByStampSheetResult
+	err    error
+}
+
+func NewDeleteClusterRankingReceivedRewardByStampSheetResultFromJson(data string) DeleteClusterRankingReceivedRewardByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDeleteClusterRankingReceivedRewardByStampSheetResultFromDict(dict)
+}
+
+func NewDeleteClusterRankingReceivedRewardByStampSheetResultFromDict(data map[string]interface{}) DeleteClusterRankingReceivedRewardByStampSheetResult {
+	return DeleteClusterRankingReceivedRewardByStampSheetResult{
+		Item: func() *ClusterRankingReceivedReward {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewClusterRankingReceivedRewardFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DeleteClusterRankingReceivedRewardByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DeleteClusterRankingReceivedRewardByStampSheetResult) Pointer() *DeleteClusterRankingReceivedRewardByStampSheetResult {
 	return &p
 }
 

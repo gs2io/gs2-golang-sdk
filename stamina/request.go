@@ -7197,6 +7197,7 @@ type ConsumeStaminaByUserIdRequest struct {
 	StaminaName        *string `json:"staminaName"`
 	UserId             *string `json:"userId"`
 	ConsumeValue       *int32  `json:"consumeValue"`
+	IgnoreBuff         *bool   `json:"ignoreBuff"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -7295,6 +7296,9 @@ func (p *ConsumeStaminaByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["consumeValue"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ConsumeValue)
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -7361,6 +7365,13 @@ func NewConsumeStaminaByUserIdRequestFromDict(data map[string]interface{}) Consu
 			}
 			return core.CastInt32(data["consumeValue"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -7377,6 +7388,7 @@ func (p ConsumeStaminaByUserIdRequest) ToDict() map[string]interface{} {
 		"staminaName":     p.StaminaName,
 		"userId":          p.UserId,
 		"consumeValue":    p.ConsumeValue,
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }
@@ -7726,6 +7738,7 @@ type RecoverStaminaByUserIdRequest struct {
 	StaminaName        *string `json:"staminaName"`
 	UserId             *string `json:"userId"`
 	RecoverValue       *int32  `json:"recoverValue"`
+	IgnoreBuff         *bool   `json:"ignoreBuff"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -7824,6 +7837,9 @@ func (p *RecoverStaminaByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["recoverValue"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.RecoverValue)
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -7890,6 +7906,13 @@ func NewRecoverStaminaByUserIdRequestFromDict(data map[string]interface{}) Recov
 			}
 			return core.CastInt32(data["recoverValue"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -7906,6 +7929,7 @@ func (p RecoverStaminaByUserIdRequest) ToDict() map[string]interface{} {
 		"staminaName":     p.StaminaName,
 		"userId":          p.UserId,
 		"recoverValue":    p.RecoverValue,
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }

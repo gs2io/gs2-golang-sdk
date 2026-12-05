@@ -1693,8 +1693,9 @@ func (p VerifyEntryByUserIdResult) Pointer() *VerifyEntryByUserIdResult {
 }
 
 type DeleteEntriesResult struct {
-	Items    []Entry              `json:"items"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Items                []Entry              `json:"items"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteEntriesAsyncResult struct {
@@ -1716,6 +1717,12 @@ func NewDeleteEntriesResultFromDict(data map[string]interface{}) DeleteEntriesRe
 			}
 			return CastEntries(core.CastArray(data["items"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1731,6 +1738,9 @@ func (p DeleteEntriesResult) ToDict() map[string]interface{} {
 		"items": CastEntriesFromDict(
 			p.Items,
 		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1745,8 +1755,9 @@ func (p DeleteEntriesResult) Pointer() *DeleteEntriesResult {
 }
 
 type DeleteEntriesByUserIdResult struct {
-	Items    []Entry              `json:"items"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Items                []Entry              `json:"items"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
 }
 
 type DeleteEntriesByUserIdAsyncResult struct {
@@ -1768,6 +1779,12 @@ func NewDeleteEntriesByUserIdResultFromDict(data map[string]interface{}) DeleteE
 			}
 			return CastEntries(core.CastArray(data["items"]))
 		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1782,6 +1799,9 @@ func (p DeleteEntriesByUserIdResult) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"items": CastEntriesFromDict(
 			p.Items,
+		),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
 		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {

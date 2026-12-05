@@ -12530,6 +12530,7 @@ type AcquireItemSetByUserIdRequest struct {
 	ExpiresAt          *int64  `json:"expiresAt"`
 	CreateNewItemSet   *bool   `json:"createNewItemSet"`
 	ItemSetName        *string `json:"itemSetName"`
+	IgnoreBuff         *bool   `json:"ignoreBuff"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -12680,6 +12681,9 @@ func (p *AcquireItemSetByUserIdRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -12774,6 +12778,13 @@ func NewAcquireItemSetByUserIdRequestFromDict(data map[string]interface{}) Acqui
 			}
 			return core.CastString(data["itemSetName"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -12794,6 +12805,7 @@ func (p AcquireItemSetByUserIdRequest) ToDict() map[string]interface{} {
 		"expiresAt":        p.ExpiresAt,
 		"createNewItemSet": p.CreateNewItemSet,
 		"itemSetName":      p.ItemSetName,
+		"ignoreBuff":       p.IgnoreBuff,
 		"timeOffsetToken":  p.TimeOffsetToken,
 	}
 }
@@ -13297,6 +13309,7 @@ type ConsumeItemSetByUserIdRequest struct {
 	ItemName           *string `json:"itemName"`
 	ConsumeCount       *int64  `json:"consumeCount"`
 	ItemSetName        *string `json:"itemSetName"`
+	IgnoreBuff         *bool   `json:"ignoreBuff"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -13441,6 +13454,9 @@ func (p *ConsumeItemSetByUserIdRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -13521,6 +13537,13 @@ func NewConsumeItemSetByUserIdRequestFromDict(data map[string]interface{}) Consu
 			}
 			return core.CastString(data["itemSetName"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -13539,6 +13562,7 @@ func (p ConsumeItemSetByUserIdRequest) ToDict() map[string]interface{} {
 		"itemName":        p.ItemName,
 		"consumeCount":    p.ConsumeCount,
 		"itemSetName":     p.ItemSetName,
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }
@@ -19103,6 +19127,7 @@ type AcquireSimpleItemsByUserIdRequest struct {
 	InventoryName      *string        `json:"inventoryName"`
 	UserId             *string        `json:"userId"`
 	AcquireCounts      []AcquireCount `json:"acquireCounts"`
+	IgnoreBuff         *bool          `json:"ignoreBuff"`
 	TimeOffsetToken    *string        `json:"timeOffsetToken"`
 	DryRun             *bool          `json:"dryRun"`
 }
@@ -19201,6 +19226,9 @@ func (p *AcquireSimpleItemsByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["acquireCounts"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcquireCounts)
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -19266,6 +19294,13 @@ func NewAcquireSimpleItemsByUserIdRequestFromDict(data map[string]interface{}) A
 			}
 			return CastAcquireCounts(core.CastArray(data["acquireCounts"]))
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -19284,6 +19319,7 @@ func (p AcquireSimpleItemsByUserIdRequest) ToDict() map[string]interface{} {
 		"acquireCounts": CastAcquireCountsFromDict(
 			p.AcquireCounts,
 		),
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }
@@ -19463,6 +19499,7 @@ type ConsumeSimpleItemsByUserIdRequest struct {
 	InventoryName      *string        `json:"inventoryName"`
 	UserId             *string        `json:"userId"`
 	ConsumeCounts      []ConsumeCount `json:"consumeCounts"`
+	IgnoreBuff         *bool          `json:"ignoreBuff"`
 	TimeOffsetToken    *string        `json:"timeOffsetToken"`
 	DryRun             *bool          `json:"dryRun"`
 }
@@ -19561,6 +19598,9 @@ func (p *ConsumeSimpleItemsByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["consumeCounts"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ConsumeCounts)
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -19626,6 +19666,13 @@ func NewConsumeSimpleItemsByUserIdRequestFromDict(data map[string]interface{}) C
 			}
 			return CastConsumeCounts(core.CastArray(data["consumeCounts"]))
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -19644,6 +19691,7 @@ func (p ConsumeSimpleItemsByUserIdRequest) ToDict() map[string]interface{} {
 		"consumeCounts": CastConsumeCountsFromDict(
 			p.ConsumeCounts,
 		),
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }
@@ -21837,6 +21885,7 @@ type AcquireBigItemByUserIdRequest struct {
 	UserId             *string `json:"userId"`
 	ItemName           *string `json:"itemName"`
 	AcquireCount       *string `json:"acquireCount"`
+	IgnoreBuff         *bool   `json:"ignoreBuff"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -21978,6 +22027,9 @@ func (p *AcquireBigItemByUserIdRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -22051,6 +22103,13 @@ func NewAcquireBigItemByUserIdRequestFromDict(data map[string]interface{}) Acqui
 			}
 			return core.CastString(data["acquireCount"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -22068,6 +22127,7 @@ func (p AcquireBigItemByUserIdRequest) ToDict() map[string]interface{} {
 		"userId":          p.UserId,
 		"itemName":        p.ItemName,
 		"acquireCount":    p.AcquireCount,
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }
@@ -22299,6 +22359,7 @@ type ConsumeBigItemByUserIdRequest struct {
 	UserId             *string `json:"userId"`
 	ItemName           *string `json:"itemName"`
 	ConsumeCount       *string `json:"consumeCount"`
+	IgnoreBuff         *bool   `json:"ignoreBuff"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -22440,6 +22501,9 @@ func (p *ConsumeBigItemByUserIdRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["ignoreBuff"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.IgnoreBuff)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -22513,6 +22577,13 @@ func NewConsumeBigItemByUserIdRequestFromDict(data map[string]interface{}) Consu
 			}
 			return core.CastString(data["consumeCount"])
 		}(),
+		IgnoreBuff: func() *bool {
+			v, ok := data["ignoreBuff"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["ignoreBuff"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -22530,6 +22601,7 @@ func (p ConsumeBigItemByUserIdRequest) ToDict() map[string]interface{} {
 		"userId":          p.UserId,
 		"itemName":        p.ItemName,
 		"consumeCount":    p.ConsumeCount,
+		"ignoreBuff":      p.IgnoreBuff,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }

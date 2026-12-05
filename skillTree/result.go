@@ -1436,366 +1436,6 @@ func (p ReleaseByUserIdResult) Pointer() *ReleaseByUserIdResult {
 	return &p
 }
 
-type MarkRestrainResult struct {
-	Item     *Status              `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
-}
-
-type MarkRestrainAsyncResult struct {
-	result *MarkRestrainResult
-	err    error
-}
-
-func NewMarkRestrainResultFromJson(data string) MarkRestrainResult {
-	dict := map[string]interface{}{}
-	_ = json.Unmarshal([]byte(data), &dict)
-	return NewMarkRestrainResultFromDict(dict)
-}
-
-func NewMarkRestrainResultFromDict(data map[string]interface{}) MarkRestrainResult {
-	return MarkRestrainResult{
-		Item: func() *Status {
-			v, ok := data["item"]
-			if !ok || v == nil {
-				return nil
-			}
-			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
-		}(),
-		Metadata: func() *core.ResultMetadata {
-			if data["metadata"] == nil {
-				return nil
-			}
-			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
-			return &v
-		}(),
-	}
-}
-
-func (p MarkRestrainResult) ToDict() map[string]interface{} {
-	return map[string]interface{}{
-		"item": func() map[string]interface{} {
-			if p.Item == nil {
-				return nil
-			}
-			return p.Item.ToDict()
-		}(),
-		"metadata": func() map[string]interface{} {
-			if p.Metadata == nil {
-				return nil
-			}
-			return p.Metadata.ToDict()
-		}(),
-	}
-}
-
-func (p MarkRestrainResult) Pointer() *MarkRestrainResult {
-	return &p
-}
-
-type MarkRestrainByUserIdResult struct {
-	Item     *Status              `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
-}
-
-type MarkRestrainByUserIdAsyncResult struct {
-	result *MarkRestrainByUserIdResult
-	err    error
-}
-
-func NewMarkRestrainByUserIdResultFromJson(data string) MarkRestrainByUserIdResult {
-	dict := map[string]interface{}{}
-	_ = json.Unmarshal([]byte(data), &dict)
-	return NewMarkRestrainByUserIdResultFromDict(dict)
-}
-
-func NewMarkRestrainByUserIdResultFromDict(data map[string]interface{}) MarkRestrainByUserIdResult {
-	return MarkRestrainByUserIdResult{
-		Item: func() *Status {
-			v, ok := data["item"]
-			if !ok || v == nil {
-				return nil
-			}
-			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
-		}(),
-		Metadata: func() *core.ResultMetadata {
-			if data["metadata"] == nil {
-				return nil
-			}
-			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
-			return &v
-		}(),
-	}
-}
-
-func (p MarkRestrainByUserIdResult) ToDict() map[string]interface{} {
-	return map[string]interface{}{
-		"item": func() map[string]interface{} {
-			if p.Item == nil {
-				return nil
-			}
-			return p.Item.ToDict()
-		}(),
-		"metadata": func() map[string]interface{} {
-			if p.Metadata == nil {
-				return nil
-			}
-			return p.Metadata.ToDict()
-		}(),
-	}
-}
-
-func (p MarkRestrainByUserIdResult) Pointer() *MarkRestrainByUserIdResult {
-	return &p
-}
-
-type RestrainResult struct {
-	Item                      *Status                 `json:"item"`
-	TransactionId             *string                 `json:"transactionId"`
-	StampSheet                *string                 `json:"stampSheet"`
-	StampSheetEncryptionKeyId *string                 `json:"stampSheetEncryptionKeyId"`
-	AutoRunStampSheet         *bool                   `json:"autoRunStampSheet"`
-	AtomicCommit              *bool                   `json:"atomicCommit"`
-	Transaction               *string                 `json:"transaction"`
-	TransactionResult         *core.TransactionResult `json:"transactionResult"`
-	Metadata                  *core.ResultMetadata    `json:"metadata"`
-}
-
-type RestrainAsyncResult struct {
-	result *RestrainResult
-	err    error
-}
-
-func NewRestrainResultFromJson(data string) RestrainResult {
-	dict := map[string]interface{}{}
-	_ = json.Unmarshal([]byte(data), &dict)
-	return NewRestrainResultFromDict(dict)
-}
-
-func NewRestrainResultFromDict(data map[string]interface{}) RestrainResult {
-	return RestrainResult{
-		Item: func() *Status {
-			v, ok := data["item"]
-			if !ok || v == nil {
-				return nil
-			}
-			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
-		}(),
-		TransactionId: func() *string {
-			v, ok := data["transactionId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["transactionId"])
-		}(),
-		StampSheet: func() *string {
-			v, ok := data["stampSheet"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["stampSheet"])
-		}(),
-		StampSheetEncryptionKeyId: func() *string {
-			v, ok := data["stampSheetEncryptionKeyId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["stampSheetEncryptionKeyId"])
-		}(),
-		AutoRunStampSheet: func() *bool {
-			v, ok := data["autoRunStampSheet"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastBool(data["autoRunStampSheet"])
-		}(),
-		AtomicCommit: func() *bool {
-			v, ok := data["atomicCommit"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastBool(data["atomicCommit"])
-		}(),
-		Transaction: func() *string {
-			v, ok := data["transaction"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["transaction"])
-		}(),
-		TransactionResult: func() *core.TransactionResult {
-			v, ok := data["transactionResult"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.NewTransactionResultFromDict(core.CastMap(data["transactionResult"])).Pointer()
-		}(),
-		Metadata: func() *core.ResultMetadata {
-			if data["metadata"] == nil {
-				return nil
-			}
-			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
-			return &v
-		}(),
-	}
-}
-
-func (p RestrainResult) ToDict() map[string]interface{} {
-	return map[string]interface{}{
-		"item": func() map[string]interface{} {
-			if p.Item == nil {
-				return nil
-			}
-			return p.Item.ToDict()
-		}(),
-		"transactionId":             p.TransactionId,
-		"stampSheet":                p.StampSheet,
-		"stampSheetEncryptionKeyId": p.StampSheetEncryptionKeyId,
-		"autoRunStampSheet":         p.AutoRunStampSheet,
-		"atomicCommit":              p.AtomicCommit,
-		"transaction":               p.Transaction,
-		"transactionResult": func() map[string]interface{} {
-			if p.TransactionResult == nil {
-				return nil
-			}
-			return p.TransactionResult.ToDict()
-		}(),
-		"metadata": func() map[string]interface{} {
-			if p.Metadata == nil {
-				return nil
-			}
-			return p.Metadata.ToDict()
-		}(),
-	}
-}
-
-func (p RestrainResult) Pointer() *RestrainResult {
-	return &p
-}
-
-type RestrainByUserIdResult struct {
-	Item                      *Status                 `json:"item"`
-	TransactionId             *string                 `json:"transactionId"`
-	StampSheet                *string                 `json:"stampSheet"`
-	StampSheetEncryptionKeyId *string                 `json:"stampSheetEncryptionKeyId"`
-	AutoRunStampSheet         *bool                   `json:"autoRunStampSheet"`
-	AtomicCommit              *bool                   `json:"atomicCommit"`
-	Transaction               *string                 `json:"transaction"`
-	TransactionResult         *core.TransactionResult `json:"transactionResult"`
-	Metadata                  *core.ResultMetadata    `json:"metadata"`
-}
-
-type RestrainByUserIdAsyncResult struct {
-	result *RestrainByUserIdResult
-	err    error
-}
-
-func NewRestrainByUserIdResultFromJson(data string) RestrainByUserIdResult {
-	dict := map[string]interface{}{}
-	_ = json.Unmarshal([]byte(data), &dict)
-	return NewRestrainByUserIdResultFromDict(dict)
-}
-
-func NewRestrainByUserIdResultFromDict(data map[string]interface{}) RestrainByUserIdResult {
-	return RestrainByUserIdResult{
-		Item: func() *Status {
-			v, ok := data["item"]
-			if !ok || v == nil {
-				return nil
-			}
-			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
-		}(),
-		TransactionId: func() *string {
-			v, ok := data["transactionId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["transactionId"])
-		}(),
-		StampSheet: func() *string {
-			v, ok := data["stampSheet"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["stampSheet"])
-		}(),
-		StampSheetEncryptionKeyId: func() *string {
-			v, ok := data["stampSheetEncryptionKeyId"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["stampSheetEncryptionKeyId"])
-		}(),
-		AutoRunStampSheet: func() *bool {
-			v, ok := data["autoRunStampSheet"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastBool(data["autoRunStampSheet"])
-		}(),
-		AtomicCommit: func() *bool {
-			v, ok := data["atomicCommit"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastBool(data["atomicCommit"])
-		}(),
-		Transaction: func() *string {
-			v, ok := data["transaction"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.CastString(data["transaction"])
-		}(),
-		TransactionResult: func() *core.TransactionResult {
-			v, ok := data["transactionResult"]
-			if !ok || v == nil {
-				return nil
-			}
-			return core.NewTransactionResultFromDict(core.CastMap(data["transactionResult"])).Pointer()
-		}(),
-		Metadata: func() *core.ResultMetadata {
-			if data["metadata"] == nil {
-				return nil
-			}
-			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
-			return &v
-		}(),
-	}
-}
-
-func (p RestrainByUserIdResult) ToDict() map[string]interface{} {
-	return map[string]interface{}{
-		"item": func() map[string]interface{} {
-			if p.Item == nil {
-				return nil
-			}
-			return p.Item.ToDict()
-		}(),
-		"transactionId":             p.TransactionId,
-		"stampSheet":                p.StampSheet,
-		"stampSheetEncryptionKeyId": p.StampSheetEncryptionKeyId,
-		"autoRunStampSheet":         p.AutoRunStampSheet,
-		"atomicCommit":              p.AtomicCommit,
-		"transaction":               p.Transaction,
-		"transactionResult": func() map[string]interface{} {
-			if p.TransactionResult == nil {
-				return nil
-			}
-			return p.TransactionResult.ToDict()
-		}(),
-		"metadata": func() map[string]interface{} {
-			if p.Metadata == nil {
-				return nil
-			}
-			return p.Metadata.ToDict()
-		}(),
-	}
-}
-
-func (p RestrainByUserIdResult) Pointer() *RestrainByUserIdResult {
-	return &p
-}
-
 type DescribeStatusesResult struct {
 	Items         []Status             `json:"items"`
 	NextPageToken *string              `json:"nextPageToken"`
@@ -2390,6 +2030,128 @@ func (p ResetByUserIdResult) Pointer() *ResetByUserIdResult {
 	return &p
 }
 
+type MarkResetByUserIdResult struct {
+	Item                 *Status              `json:"item"`
+	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
+	Metadata             *core.ResultMetadata `json:"metadata"`
+}
+
+type MarkResetByUserIdAsyncResult struct {
+	result *MarkResetByUserIdResult
+	err    error
+}
+
+func NewMarkResetByUserIdResultFromJson(data string) MarkResetByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewMarkResetByUserIdResultFromDict(dict)
+}
+
+func NewMarkResetByUserIdResultFromDict(data map[string]interface{}) MarkResetByUserIdResult {
+	return MarkResetByUserIdResult{
+		Item: func() *Status {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		RevertAcquireActions: func() []AcquireAction {
+			if data["revertAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["revertAcquireActions"]))
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p MarkResetByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"revertAcquireActions": CastAcquireActionsFromDict(
+			p.RevertAcquireActions,
+		),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p MarkResetByUserIdResult) Pointer() *MarkResetByUserIdResult {
+	return &p
+}
+
+type RestoreStatusByUserIdResult struct {
+	Item     *Status              `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreStatusByUserIdAsyncResult struct {
+	result *RestoreStatusByUserIdResult
+	err    error
+}
+
+func NewRestoreStatusByUserIdResultFromJson(data string) RestoreStatusByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreStatusByUserIdResultFromDict(dict)
+}
+
+func NewRestoreStatusByUserIdResultFromDict(data map[string]interface{}) RestoreStatusByUserIdResult {
+	return RestoreStatusByUserIdResult{
+		Item: func() *Status {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreStatusByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreStatusByUserIdResult) Pointer() *RestoreStatusByUserIdResult {
+	return &p
+}
+
 type MarkReleaseByStampSheetResult struct {
 	Item     *Status              `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`
@@ -2446,25 +2208,25 @@ func (p MarkReleaseByStampSheetResult) Pointer() *MarkReleaseByStampSheetResult 
 	return &p
 }
 
-type MarkRestrainByStampTaskResult struct {
+type MarkResetByStampTaskResult struct {
 	Item            *Status              `json:"item"`
 	NewContextStack *string              `json:"newContextStack"`
 	Metadata        *core.ResultMetadata `json:"metadata"`
 }
 
-type MarkRestrainByStampTaskAsyncResult struct {
-	result *MarkRestrainByStampTaskResult
+type MarkResetByStampTaskAsyncResult struct {
+	result *MarkResetByStampTaskResult
 	err    error
 }
 
-func NewMarkRestrainByStampTaskResultFromJson(data string) MarkRestrainByStampTaskResult {
+func NewMarkResetByStampTaskResultFromJson(data string) MarkResetByStampTaskResult {
 	dict := map[string]interface{}{}
 	_ = json.Unmarshal([]byte(data), &dict)
-	return NewMarkRestrainByStampTaskResultFromDict(dict)
+	return NewMarkResetByStampTaskResultFromDict(dict)
 }
 
-func NewMarkRestrainByStampTaskResultFromDict(data map[string]interface{}) MarkRestrainByStampTaskResult {
-	return MarkRestrainByStampTaskResult{
+func NewMarkResetByStampTaskResultFromDict(data map[string]interface{}) MarkResetByStampTaskResult {
+	return MarkResetByStampTaskResult{
 		Item: func() *Status {
 			v, ok := data["item"]
 			if !ok || v == nil {
@@ -2489,7 +2251,7 @@ func NewMarkRestrainByStampTaskResultFromDict(data map[string]interface{}) MarkR
 	}
 }
 
-func (p MarkRestrainByStampTaskResult) ToDict() map[string]interface{} {
+func (p MarkResetByStampTaskResult) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"item": func() map[string]interface{} {
 			if p.Item == nil {
@@ -2507,7 +2269,63 @@ func (p MarkRestrainByStampTaskResult) ToDict() map[string]interface{} {
 	}
 }
 
-func (p MarkRestrainByStampTaskResult) Pointer() *MarkRestrainByStampTaskResult {
+func (p MarkResetByStampTaskResult) Pointer() *MarkResetByStampTaskResult {
+	return &p
+}
+
+type RestoreStatusByStampSheetResult struct {
+	Item     *Status              `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type RestoreStatusByStampSheetAsyncResult struct {
+	result *RestoreStatusByStampSheetResult
+	err    error
+}
+
+func NewRestoreStatusByStampSheetResultFromJson(data string) RestoreStatusByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRestoreStatusByStampSheetResultFromDict(dict)
+}
+
+func NewRestoreStatusByStampSheetResultFromDict(data map[string]interface{}) RestoreStatusByStampSheetResult {
+	return RestoreStatusByStampSheetResult{
+		Item: func() *Status {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RestoreStatusByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RestoreStatusByStampSheetResult) Pointer() *RestoreStatusByStampSheetResult {
 	return &p
 }
 

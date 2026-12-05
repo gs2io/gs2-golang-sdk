@@ -2949,6 +2949,111 @@ func (p Gs2InboxRestClient) BatchReadMessagesByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func restoreMessageByUserIdAsyncHandler(
+	client Gs2InboxRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreMessageByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreMessageByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreMessageByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- RestoreMessageByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreMessageByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreMessageByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2InboxRestClient) RestoreMessageByUserIdAsync(
+	request *RestoreMessageByUserIdRequest,
+	callback chan<- RestoreMessageByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/message/restore"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Message != nil {
+		bodies["message"] = request.Message.ToDict()
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreMessageByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("inbox", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2InboxRestClient) RestoreMessageByUserId(
+	request *RestoreMessageByUserIdRequest,
+) (*RestoreMessageByUserIdResult, error) {
+	callback := make(chan RestoreMessageByUserIdAsyncResult, 1)
+	go p.RestoreMessageByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func deleteMessageAsyncHandler(
 	client Gs2InboxRestClient,
 	job *core.NetworkJob,
@@ -3243,6 +3348,190 @@ func (p Gs2InboxRestClient) SendByStampSheet(
 ) (*SendByStampSheetResult, error) {
 	callback := make(chan SendByStampSheetAsyncResult, 1)
 	go p.SendByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func closeByStampSheetAsyncHandler(
+	client Gs2InboxRestClient,
+	job *core.NetworkJob,
+	callback chan<- CloseByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- CloseByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result CloseByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- CloseByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- CloseByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- CloseByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2InboxRestClient) CloseByStampSheetAsync(
+	request *CloseByStampSheetRequest,
+	callback chan<- CloseByStampSheetAsyncResult,
+) {
+	path := "/stamp/close"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go closeByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("inbox", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2InboxRestClient) CloseByStampSheet(
+	request *CloseByStampSheetRequest,
+) (*CloseByStampSheetResult, error) {
+	callback := make(chan CloseByStampSheetAsyncResult, 1)
+	go p.CloseByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func restoreByStampSheetAsyncHandler(
+	client Gs2InboxRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- RestoreByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2InboxRestClient) RestoreByStampSheetAsync(
+	request *RestoreByStampSheetRequest,
+	callback chan<- RestoreByStampSheetAsyncResult,
+) {
+	path := "/stamp/restore"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("inbox", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2InboxRestClient) RestoreByStampSheet(
+	request *RestoreByStampSheetRequest,
+) (*RestoreByStampSheetResult, error) {
+	callback := make(chan RestoreByStampSheetAsyncResult, 1)
+	go p.RestoreByStampSheetAsync(
 		request,
 		callback,
 	)

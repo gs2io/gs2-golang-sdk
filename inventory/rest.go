@@ -8110,6 +8110,9 @@ func (p Gs2InventoryRestClient) AcquireItemSetByUserIdAsync(
 	if request.ItemSetName != nil && *request.ItemSetName != "" {
 		bodies["itemSetName"] = *request.ItemSetName
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -8482,6 +8485,9 @@ func (p Gs2InventoryRestClient) ConsumeItemSetByUserIdAsync(
 	}
 	if request.ItemSetName != nil && *request.ItemSetName != "" {
 		bodies["itemSetName"] = *request.ItemSetName
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
@@ -11435,6 +11441,9 @@ func (p Gs2InventoryRestClient) AcquireSimpleItemsByUserIdAsync(
 		}
 		bodies["acquireCounts"] = _acquireCounts
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -11675,6 +11684,9 @@ func (p Gs2InventoryRestClient) ConsumeSimpleItemsByUserIdAsync(
 			_consumeCounts = append(_consumeCounts, item)
 		}
 		bodies["consumeCounts"] = _consumeCounts
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
@@ -13061,6 +13073,9 @@ func (p Gs2InventoryRestClient) AcquireBigItemByUserIdAsync(
 	if request.AcquireCount != nil && *request.AcquireCount != "" {
 		bodies["acquireCount"] = *request.AcquireCount
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -13303,6 +13318,9 @@ func (p Gs2InventoryRestClient) ConsumeBigItemByUserIdAsync(
 	var bodies = core.Bodies{}
 	if request.ConsumeCount != nil && *request.ConsumeCount != "" {
 		bodies["consumeCount"] = *request.ConsumeCount
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack

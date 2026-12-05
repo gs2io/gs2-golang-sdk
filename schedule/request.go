@@ -3664,6 +3664,8 @@ type TriggerByUserIdRequest struct {
 	TriggerStrategy    *string `json:"triggerStrategy"`
 	Ttl                *int32  `json:"ttl"`
 	EventId            *string `json:"eventId"`
+	TriggeredAt        *int64  `json:"triggeredAt"`
+	ExpiresAt          *int64  `json:"expiresAt"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -3808,6 +3810,12 @@ func (p *TriggerByUserIdRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["triggeredAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.TriggeredAt)
+		}
+		if v, ok := d["expiresAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ExpiresAt)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -3888,6 +3896,20 @@ func NewTriggerByUserIdRequestFromDict(data map[string]interface{}) TriggerByUse
 			}
 			return core.CastString(data["eventId"])
 		}(),
+		TriggeredAt: func() *int64 {
+			v, ok := data["triggeredAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["triggeredAt"])
+		}(),
+		ExpiresAt: func() *int64 {
+			v, ok := data["expiresAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["expiresAt"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -3906,6 +3928,8 @@ func (p TriggerByUserIdRequest) ToDict() map[string]interface{} {
 		"triggerStrategy": p.TriggerStrategy,
 		"ttl":             p.Ttl,
 		"eventId":         p.EventId,
+		"triggeredAt":     p.TriggeredAt,
+		"expiresAt":       p.ExpiresAt,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }

@@ -3665,6 +3665,9 @@ func (p Gs2ExperienceWebSocketClient) AddExperienceByUserIdAsync(
 	if request.TruncateExperienceWhenRankUp != nil {
 		bodies["truncateExperienceWhenRankUp"] = *request.TruncateExperienceWhenRankUp
 	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}
@@ -3876,6 +3879,9 @@ func (p Gs2ExperienceWebSocketClient) SubExperienceByUserIdAsync(
 	}
 	if request.ExperienceValue != nil {
 		bodies["experienceValue"] = *request.ExperienceValue
+	}
+	if request.IgnoreBuff != nil {
+		bodies["ignoreBuff"] = *request.IgnoreBuff
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken

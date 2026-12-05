@@ -4281,6 +4281,98 @@ func (p Gs2Ranking2RestClient) CreateGlobalRankingReceivedRewardByStampTask(
 	return asyncResult.result, asyncResult.err
 }
 
+func deleteGlobalRankingReceivedRewardByStampSheetAsyncHandler(
+	client Gs2Ranking2RestClient,
+	job *core.NetworkJob,
+	callback chan<- DeleteGlobalRankingReceivedRewardByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteGlobalRankingReceivedRewardByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteGlobalRankingReceivedRewardByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- DeleteGlobalRankingReceivedRewardByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteGlobalRankingReceivedRewardByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeleteGlobalRankingReceivedRewardByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2RestClient) DeleteGlobalRankingReceivedRewardByStampSheetAsync(
+	request *DeleteGlobalRankingReceivedRewardByStampSheetRequest,
+	callback chan<- DeleteGlobalRankingReceivedRewardByStampSheetAsyncResult,
+) {
+	path := "/stamp/ranking/global/reward/received/delete"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deleteGlobalRankingReceivedRewardByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("ranking2", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2RestClient) DeleteGlobalRankingReceivedRewardByStampSheet(
+	request *DeleteGlobalRankingReceivedRewardByStampSheetRequest,
+) (*DeleteGlobalRankingReceivedRewardByStampSheetResult, error) {
+	callback := make(chan DeleteGlobalRankingReceivedRewardByStampSheetAsyncResult, 1)
+	go p.DeleteGlobalRankingReceivedRewardByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func describeGlobalRankingsAsyncHandler(
 	client Gs2Ranking2RestClient,
 	job *core.NetworkJob,
@@ -7733,6 +7825,98 @@ func (p Gs2Ranking2RestClient) CreateClusterRankingReceivedRewardByStampTask(
 ) (*CreateClusterRankingReceivedRewardByStampTaskResult, error) {
 	callback := make(chan CreateClusterRankingReceivedRewardByStampTaskAsyncResult, 1)
 	go p.CreateClusterRankingReceivedRewardByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func deleteClusterRankingReceivedRewardByStampSheetAsyncHandler(
+	client Gs2Ranking2RestClient,
+	job *core.NetworkJob,
+	callback chan<- DeleteClusterRankingReceivedRewardByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteClusterRankingReceivedRewardByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteClusterRankingReceivedRewardByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- DeleteClusterRankingReceivedRewardByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteClusterRankingReceivedRewardByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeleteClusterRankingReceivedRewardByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2RestClient) DeleteClusterRankingReceivedRewardByStampSheetAsync(
+	request *DeleteClusterRankingReceivedRewardByStampSheetRequest,
+	callback chan<- DeleteClusterRankingReceivedRewardByStampSheetAsyncResult,
+) {
+	path := "/stamp/ranking/cluster/reward/received/delete"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deleteClusterRankingReceivedRewardByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("ranking2", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2RestClient) DeleteClusterRankingReceivedRewardByStampSheet(
+	request *DeleteClusterRankingReceivedRewardByStampSheetRequest,
+) (*DeleteClusterRankingReceivedRewardByStampSheetResult, error) {
+	callback := make(chan DeleteClusterRankingReceivedRewardByStampSheetAsyncResult, 1)
+	go p.DeleteClusterRankingReceivedRewardByStampSheetAsync(
 		request,
 		callback,
 	)
