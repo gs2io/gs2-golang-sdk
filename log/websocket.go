@@ -4326,3 +4326,200 @@ func (p Gs2LogWebSocketClient) DescribeLabelValues(
 	asyncResult := <-callback
 	return asyncResult.result, asyncResult.err
 }
+
+func (p Gs2LogWebSocketClient) queryResourceFlowAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- QueryResourceFlowAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- QueryResourceFlowAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result QueryResourceFlowResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- QueryResourceFlowAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- QueryResourceFlowAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2LogWebSocketClient) QueryResourceFlowAsync(
+	request *QueryResourceFlowRequest,
+	callback chan<- QueryResourceFlowAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "log",
+			"component":   "metricModel",
+			"function":    "queryResourceFlow",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.Begin != nil {
+		bodies["begin"] = *request.Begin
+	}
+	if request.End != nil {
+		bodies["end"] = *request.End
+	}
+	if request.PivotType != nil && *request.PivotType != "" {
+		bodies["pivotType"] = *request.PivotType
+	}
+	if request.PivotKey != nil && *request.PivotKey != "" {
+		bodies["pivotKey"] = *request.PivotKey
+	}
+	if request.MaxNodesPerColumn != nil {
+		bodies["maxNodesPerColumn"] = *request.MaxNodesPerColumn
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.queryResourceFlowAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2LogWebSocketClient) QueryResourceFlow(
+	request *QueryResourceFlowRequest,
+) (*QueryResourceFlowResult, error) {
+	callback := make(chan QueryResourceFlowAsyncResult, 1)
+	go p.QueryResourceFlowAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2LogWebSocketClient) describeResourceFlowPivotsAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribeResourceFlowPivotsAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeResourceFlowPivotsAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeResourceFlowPivotsResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeResourceFlowPivotsAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribeResourceFlowPivotsAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2LogWebSocketClient) DescribeResourceFlowPivotsAsync(
+	request *DescribeResourceFlowPivotsRequest,
+	callback chan<- DescribeResourceFlowPivotsAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "log",
+			"component":   "metricModel",
+			"function":    "describeResourceFlowPivots",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.Begin != nil {
+		bodies["begin"] = *request.Begin
+	}
+	if request.End != nil {
+		bodies["end"] = *request.End
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describeResourceFlowPivotsAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2LogWebSocketClient) DescribeResourceFlowPivots(
+	request *DescribeResourceFlowPivotsRequest,
+) (*DescribeResourceFlowPivotsResult, error) {
+	callback := make(chan DescribeResourceFlowPivotsAsyncResult, 1)
+	go p.DescribeResourceFlowPivotsAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}

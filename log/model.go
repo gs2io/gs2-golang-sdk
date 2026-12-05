@@ -5335,6 +5335,548 @@ func CastMetricModelsFromDict(data []MetricModel) []interface{} {
 	return v
 }
 
+type ResourceFlowNode struct {
+	Column *int32  `json:"column"`
+	Kind   *string `json:"kind"`
+	Key    *string `json:"key"`
+}
+
+func (p *ResourceFlowNode) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = ResourceFlowNode{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = ResourceFlowNode{}
+	} else {
+		*p = ResourceFlowNode{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["column"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Column)
+		}
+		if v, ok := d["kind"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Kind = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Kind = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Kind = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Kind = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Kind = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Kind)
+				}
+			}
+		}
+		if v, ok := d["key"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Key = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Key = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Key = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Key = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Key = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Key)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewResourceFlowNodeFromJson(data string) ResourceFlowNode {
+	req := ResourceFlowNode{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewResourceFlowNodeFromDict(data map[string]interface{}) ResourceFlowNode {
+	return ResourceFlowNode{
+		Column: func() *int32 {
+			v, ok := data["column"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["column"])
+		}(),
+		Kind: func() *string {
+			v, ok := data["kind"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["kind"])
+		}(),
+		Key: func() *string {
+			v, ok := data["key"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["key"])
+		}(),
+	}
+}
+
+func (p ResourceFlowNode) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Column != nil {
+		m["column"] = p.Column
+	}
+	if p.Kind != nil {
+		m["kind"] = p.Kind
+	}
+	if p.Key != nil {
+		m["key"] = p.Key
+	}
+	return m
+}
+
+func (p ResourceFlowNode) Pointer() *ResourceFlowNode {
+	return &p
+}
+
+func CastResourceFlowNodes(data []interface{}) []ResourceFlowNode {
+	v := make([]ResourceFlowNode, 0)
+	for _, d := range data {
+		v = append(v, NewResourceFlowNodeFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastResourceFlowNodesFromDict(data []ResourceFlowNode) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type ResourceFlowLink struct {
+	Source *int32   `json:"source"`
+	Target *int32   `json:"target"`
+	Value  *float64 `json:"value"`
+	Units  *int64   `json:"units"`
+	Amount *float64 `json:"amount"`
+}
+
+func (p *ResourceFlowLink) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = ResourceFlowLink{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = ResourceFlowLink{}
+	} else {
+		*p = ResourceFlowLink{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["source"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Source)
+		}
+		if v, ok := d["target"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Target)
+		}
+		if v, ok := d["value"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Value)
+		}
+		if v, ok := d["units"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Units)
+		}
+		if v, ok := d["amount"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Amount)
+		}
+	}
+	return nil
+}
+
+func NewResourceFlowLinkFromJson(data string) ResourceFlowLink {
+	req := ResourceFlowLink{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewResourceFlowLinkFromDict(data map[string]interface{}) ResourceFlowLink {
+	return ResourceFlowLink{
+		Source: func() *int32 {
+			v, ok := data["source"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["source"])
+		}(),
+		Target: func() *int32 {
+			v, ok := data["target"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["target"])
+		}(),
+		Value: func() *float64 {
+			v, ok := data["value"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastFloat64(data["value"])
+		}(),
+		Units: func() *int64 {
+			v, ok := data["units"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["units"])
+		}(),
+		Amount: func() *float64 {
+			v, ok := data["amount"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastFloat64(data["amount"])
+		}(),
+	}
+}
+
+func (p ResourceFlowLink) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Source != nil {
+		m["source"] = p.Source
+	}
+	if p.Target != nil {
+		m["target"] = p.Target
+	}
+	if p.Value != nil {
+		m["value"] = p.Value
+	}
+	if p.Units != nil {
+		m["units"] = p.Units
+	}
+	if p.Amount != nil {
+		m["amount"] = p.Amount
+	}
+	return m
+}
+
+func (p ResourceFlowLink) Pointer() *ResourceFlowLink {
+	return &p
+}
+
+func CastResourceFlowLinks(data []interface{}) []ResourceFlowLink {
+	v := make([]ResourceFlowLink, 0)
+	for _, d := range data {
+		v = append(v, NewResourceFlowLinkFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastResourceFlowLinksFromDict(data []ResourceFlowLink) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type ResourceFlowPivot struct {
+	PivotType *string `json:"pivotType"`
+	Key       *string `json:"key"`
+	Units     *int64  `json:"units"`
+}
+
+func (p *ResourceFlowPivot) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = ResourceFlowPivot{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = ResourceFlowPivot{}
+	} else {
+		*p = ResourceFlowPivot{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["pivotType"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PivotType = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PivotType = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PivotType = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PivotType = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PivotType = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PivotType)
+				}
+			}
+		}
+		if v, ok := d["key"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Key = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Key = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Key = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Key = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Key = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Key)
+				}
+			}
+		}
+		if v, ok := d["units"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Units)
+		}
+	}
+	return nil
+}
+
+func NewResourceFlowPivotFromJson(data string) ResourceFlowPivot {
+	req := ResourceFlowPivot{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewResourceFlowPivotFromDict(data map[string]interface{}) ResourceFlowPivot {
+	return ResourceFlowPivot{
+		PivotType: func() *string {
+			v, ok := data["pivotType"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pivotType"])
+		}(),
+		Key: func() *string {
+			v, ok := data["key"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["key"])
+		}(),
+		Units: func() *int64 {
+			v, ok := data["units"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["units"])
+		}(),
+	}
+}
+
+func (p ResourceFlowPivot) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.PivotType != nil {
+		m["pivotType"] = p.PivotType
+	}
+	if p.Key != nil {
+		m["key"] = p.Key
+	}
+	if p.Units != nil {
+		m["units"] = p.Units
+	}
+	return m
+}
+
+func (p ResourceFlowPivot) Pointer() *ResourceFlowPivot {
+	return &p
+}
+
+func CastResourceFlowPivots(data []interface{}) []ResourceFlowPivot {
+	v := make([]ResourceFlowPivot, 0)
+	for _, d := range data {
+		v = append(v, NewResourceFlowPivotFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastResourceFlowPivotsFromDict(data []ResourceFlowPivot) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type ResourceFlowTrigger struct {
+	Key   *string  `json:"key"`
+	Count *float64 `json:"count"`
+}
+
+func (p *ResourceFlowTrigger) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = ResourceFlowTrigger{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = ResourceFlowTrigger{}
+	} else {
+		*p = ResourceFlowTrigger{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["key"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Key = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Key = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Key = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Key = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Key = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Key)
+				}
+			}
+		}
+		if v, ok := d["count"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Count)
+		}
+	}
+	return nil
+}
+
+func NewResourceFlowTriggerFromJson(data string) ResourceFlowTrigger {
+	req := ResourceFlowTrigger{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewResourceFlowTriggerFromDict(data map[string]interface{}) ResourceFlowTrigger {
+	return ResourceFlowTrigger{
+		Key: func() *string {
+			v, ok := data["key"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["key"])
+		}(),
+		Count: func() *float64 {
+			v, ok := data["count"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastFloat64(data["count"])
+		}(),
+	}
+}
+
+func (p ResourceFlowTrigger) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Key != nil {
+		m["key"] = p.Key
+	}
+	if p.Count != nil {
+		m["count"] = p.Count
+	}
+	return m
+}
+
+func (p ResourceFlowTrigger) Pointer() *ResourceFlowTrigger {
+	return &p
+}
+
+func CastResourceFlowTriggers(data []interface{}) []ResourceFlowTrigger {
+	v := make([]ResourceFlowTrigger, 0)
+	for _, d := range data {
+		v = append(v, NewResourceFlowTriggerFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastResourceFlowTriggersFromDict(data []ResourceFlowTrigger) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
 type InGameLogTag struct {
 	Key   *string `json:"key"`
 	Value *string `json:"value"`

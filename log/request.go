@@ -7910,3 +7910,299 @@ func (p DescribeLabelValuesRequest) ToDict() map[string]interface{} {
 func (p DescribeLabelValuesRequest) Pointer() *DescribeLabelValuesRequest {
 	return &p
 }
+
+type QueryResourceFlowRequest struct {
+	ContextStack      *string `json:"contextStack"`
+	NamespaceName     *string `json:"namespaceName"`
+	Begin             *int64  `json:"begin"`
+	End               *int64  `json:"end"`
+	PivotType         *string `json:"pivotType"`
+	PivotKey          *string `json:"pivotKey"`
+	MaxNodesPerColumn *int32  `json:"maxNodesPerColumn"`
+	DryRun            *bool   `json:"dryRun"`
+}
+
+func (p *QueryResourceFlowRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = QueryResourceFlowRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = QueryResourceFlowRequest{}
+	} else {
+		*p = QueryResourceFlowRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["begin"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Begin)
+		}
+		if v, ok := d["end"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.End)
+		}
+		if v, ok := d["pivotType"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PivotType = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PivotType = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PivotType = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PivotType = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PivotType = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PivotType)
+				}
+			}
+		}
+		if v, ok := d["pivotKey"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PivotKey = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PivotKey = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PivotKey = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PivotKey = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PivotKey = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PivotKey)
+				}
+			}
+		}
+		if v, ok := d["maxNodesPerColumn"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.MaxNodesPerColumn)
+		}
+	}
+	return nil
+}
+
+func NewQueryResourceFlowRequestFromJson(data string) (QueryResourceFlowRequest, error) {
+	req := QueryResourceFlowRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return QueryResourceFlowRequest{}, err
+	}
+	return req, nil
+}
+
+func NewQueryResourceFlowRequestFromDict(data map[string]interface{}) QueryResourceFlowRequest {
+	return QueryResourceFlowRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		Begin: func() *int64 {
+			v, ok := data["begin"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["begin"])
+		}(),
+		End: func() *int64 {
+			v, ok := data["end"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["end"])
+		}(),
+		PivotType: func() *string {
+			v, ok := data["pivotType"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pivotType"])
+		}(),
+		PivotKey: func() *string {
+			v, ok := data["pivotKey"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pivotKey"])
+		}(),
+		MaxNodesPerColumn: func() *int32 {
+			v, ok := data["maxNodesPerColumn"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["maxNodesPerColumn"])
+		}(),
+	}
+}
+
+func (p QueryResourceFlowRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":     p.NamespaceName,
+		"begin":             p.Begin,
+		"end":               p.End,
+		"pivotType":         p.PivotType,
+		"pivotKey":          p.PivotKey,
+		"maxNodesPerColumn": p.MaxNodesPerColumn,
+	}
+}
+
+func (p QueryResourceFlowRequest) Pointer() *QueryResourceFlowRequest {
+	return &p
+}
+
+type DescribeResourceFlowPivotsRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	Begin         *int64  `json:"begin"`
+	End           *int64  `json:"end"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *DescribeResourceFlowPivotsRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribeResourceFlowPivotsRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribeResourceFlowPivotsRequest{}
+	} else {
+		*p = DescribeResourceFlowPivotsRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["begin"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Begin)
+		}
+		if v, ok := d["end"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.End)
+		}
+	}
+	return nil
+}
+
+func NewDescribeResourceFlowPivotsRequestFromJson(data string) (DescribeResourceFlowPivotsRequest, error) {
+	req := DescribeResourceFlowPivotsRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribeResourceFlowPivotsRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribeResourceFlowPivotsRequestFromDict(data map[string]interface{}) DescribeResourceFlowPivotsRequest {
+	return DescribeResourceFlowPivotsRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		Begin: func() *int64 {
+			v, ok := data["begin"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["begin"])
+		}(),
+		End: func() *int64 {
+			v, ok := data["end"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["end"])
+		}(),
+	}
+}
+
+func (p DescribeResourceFlowPivotsRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"begin":         p.Begin,
+		"end":           p.End,
+	}
+}
+
+func (p DescribeResourceFlowPivotsRequest) Pointer() *DescribeResourceFlowPivotsRequest {
+	return &p
+}

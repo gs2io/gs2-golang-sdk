@@ -2681,3 +2681,154 @@ func (p DescribeLabelValuesResult) ToDict() map[string]interface{} {
 func (p DescribeLabelValuesResult) Pointer() *DescribeLabelValuesResult {
 	return &p
 }
+
+type QueryResourceFlowResult struct {
+	Nodes    []ResourceFlowNode    `json:"nodes"`
+	Links    []ResourceFlowLink    `json:"links"`
+	Triggers []ResourceFlowTrigger `json:"triggers"`
+	Acquired *float64              `json:"acquired"`
+	Consumed *float64              `json:"consumed"`
+	Units    *int64                `json:"units"`
+	Metadata *core.ResultMetadata  `json:"metadata"`
+}
+
+type QueryResourceFlowAsyncResult struct {
+	result *QueryResourceFlowResult
+	err    error
+}
+
+func NewQueryResourceFlowResultFromJson(data string) QueryResourceFlowResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewQueryResourceFlowResultFromDict(dict)
+}
+
+func NewQueryResourceFlowResultFromDict(data map[string]interface{}) QueryResourceFlowResult {
+	return QueryResourceFlowResult{
+		Nodes: func() []ResourceFlowNode {
+			if data["nodes"] == nil {
+				return nil
+			}
+			return CastResourceFlowNodes(core.CastArray(data["nodes"]))
+		}(),
+		Links: func() []ResourceFlowLink {
+			if data["links"] == nil {
+				return nil
+			}
+			return CastResourceFlowLinks(core.CastArray(data["links"]))
+		}(),
+		Triggers: func() []ResourceFlowTrigger {
+			if data["triggers"] == nil {
+				return nil
+			}
+			return CastResourceFlowTriggers(core.CastArray(data["triggers"]))
+		}(),
+		Acquired: func() *float64 {
+			v, ok := data["acquired"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastFloat64(data["acquired"])
+		}(),
+		Consumed: func() *float64 {
+			v, ok := data["consumed"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastFloat64(data["consumed"])
+		}(),
+		Units: func() *int64 {
+			v, ok := data["units"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["units"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p QueryResourceFlowResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"nodes": CastResourceFlowNodesFromDict(
+			p.Nodes,
+		),
+		"links": CastResourceFlowLinksFromDict(
+			p.Links,
+		),
+		"triggers": CastResourceFlowTriggersFromDict(
+			p.Triggers,
+		),
+		"acquired": p.Acquired,
+		"consumed": p.Consumed,
+		"units":    p.Units,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p QueryResourceFlowResult) Pointer() *QueryResourceFlowResult {
+	return &p
+}
+
+type DescribeResourceFlowPivotsResult struct {
+	Items    []ResourceFlowPivot  `json:"items"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeResourceFlowPivotsAsyncResult struct {
+	result *DescribeResourceFlowPivotsResult
+	err    error
+}
+
+func NewDescribeResourceFlowPivotsResultFromJson(data string) DescribeResourceFlowPivotsResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeResourceFlowPivotsResultFromDict(dict)
+}
+
+func NewDescribeResourceFlowPivotsResultFromDict(data map[string]interface{}) DescribeResourceFlowPivotsResult {
+	return DescribeResourceFlowPivotsResult{
+		Items: func() []ResourceFlowPivot {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastResourceFlowPivots(core.CastArray(data["items"]))
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeResourceFlowPivotsResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastResourceFlowPivotsFromDict(
+			p.Items,
+		),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeResourceFlowPivotsResult) Pointer() *DescribeResourceFlowPivotsResult {
+	return &p
+}

@@ -4471,3 +4471,206 @@ func (p Gs2LogRestClient) DescribeLabelValues(
 	asyncResult := <-callback
 	return asyncResult.result, asyncResult.err
 }
+
+func queryResourceFlowAsyncHandler(
+	client Gs2LogRestClient,
+	job *core.NetworkJob,
+	callback chan<- QueryResourceFlowAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- QueryResourceFlowAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result QueryResourceFlowResult
+	if asyncResult.Err != nil {
+		callback <- QueryResourceFlowAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- QueryResourceFlowAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- QueryResourceFlowAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2LogRestClient) QueryResourceFlowAsync(
+	request *QueryResourceFlowRequest,
+	callback chan<- QueryResourceFlowAsyncResult,
+) {
+	path := "/{namespaceName}/metrics/resourceFlow"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Begin != nil {
+		bodies["begin"] = *request.Begin
+	}
+	if request.End != nil {
+		bodies["end"] = *request.End
+	}
+	if request.PivotType != nil && *request.PivotType != "" {
+		bodies["pivotType"] = *request.PivotType
+	}
+	if request.PivotKey != nil && *request.PivotKey != "" {
+		bodies["pivotKey"] = *request.PivotKey
+	}
+	if request.MaxNodesPerColumn != nil {
+		bodies["maxNodesPerColumn"] = *request.MaxNodesPerColumn
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go queryResourceFlowAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("log", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2LogRestClient) QueryResourceFlow(
+	request *QueryResourceFlowRequest,
+) (*QueryResourceFlowResult, error) {
+	callback := make(chan QueryResourceFlowAsyncResult, 1)
+	go p.QueryResourceFlowAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func describeResourceFlowPivotsAsyncHandler(
+	client Gs2LogRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeResourceFlowPivotsAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeResourceFlowPivotsAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeResourceFlowPivotsResult
+	if asyncResult.Err != nil {
+		callback <- DescribeResourceFlowPivotsAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeResourceFlowPivotsAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeResourceFlowPivotsAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2LogRestClient) DescribeResourceFlowPivotsAsync(
+	request *DescribeResourceFlowPivotsRequest,
+	callback chan<- DescribeResourceFlowPivotsAsyncResult,
+) {
+	path := "/{namespaceName}/metrics/resourceFlow/pivots"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Begin != nil {
+		bodies["begin"] = *request.Begin
+	}
+	if request.End != nil {
+		bodies["end"] = *request.End
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeResourceFlowPivotsAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("log", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2LogRestClient) DescribeResourceFlowPivots(
+	request *DescribeResourceFlowPivotsRequest,
+) (*DescribeResourceFlowPivotsResult, error) {
+	callback := make(chan DescribeResourceFlowPivotsAsyncResult, 1)
+	go p.DescribeResourceFlowPivotsAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
