@@ -2838,6 +2838,9 @@ func postAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.invalid" {
 				asyncResult.Err = gs2err.SetClientError(PasswordIncorrect{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "user.postBan.banned" {
+				asyncResult.Err = gs2err.SetClientError(PostBanned{})
+			}
 		}
 		callback <- PostAsyncResult{
 			err: asyncResult.Err,
@@ -2960,6 +2963,9 @@ func postByUserIdAsyncHandler(
 			}
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.invalid" {
 				asyncResult.Err = gs2err.SetClientError(PasswordIncorrect{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "user.postBan.banned" {
+				asyncResult.Err = gs2err.SetClientError(PostBanned{})
 			}
 		}
 		callback <- PostByUserIdAsyncResult{
