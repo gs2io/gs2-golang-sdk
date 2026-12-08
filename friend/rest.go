@@ -3390,6 +3390,199 @@ func (p Gs2FriendRestClient) DescribeBlackListByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func applyBlackListAsyncHandler(
+	client Gs2FriendRestClient,
+	job *core.NetworkJob,
+	callback chan<- ApplyBlackListAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- ApplyBlackListAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result ApplyBlackListResult
+	if asyncResult.Err != nil {
+		callback <- ApplyBlackListAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- ApplyBlackListAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- ApplyBlackListAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2FriendRestClient) ApplyBlackListAsync(
+	request *ApplyBlackListRequest,
+	callback chan<- ApplyBlackListAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/blackList/apply"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go applyBlackListAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("friend", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2FriendRestClient) ApplyBlackList(
+	request *ApplyBlackListRequest,
+) (*ApplyBlackListResult, error) {
+	callback := make(chan ApplyBlackListAsyncResult, 1)
+	go p.ApplyBlackListAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func applyBlackListByUserIdAsyncHandler(
+	client Gs2FriendRestClient,
+	job *core.NetworkJob,
+	callback chan<- ApplyBlackListByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- ApplyBlackListByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result ApplyBlackListByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- ApplyBlackListByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- ApplyBlackListByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- ApplyBlackListByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2FriendRestClient) ApplyBlackListByUserIdAsync(
+	request *ApplyBlackListByUserIdRequest,
+	callback chan<- ApplyBlackListByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/blackList/apply"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go applyBlackListByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("friend", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2FriendRestClient) ApplyBlackListByUserId(
+	request *ApplyBlackListByUserIdRequest,
+) (*ApplyBlackListByUserIdResult, error) {
+	callback := make(chan ApplyBlackListByUserIdAsyncResult, 1)
+	go p.ApplyBlackListByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func registerBlackListAsyncHandler(
 	client Gs2FriendRestClient,
 	job *core.NetworkJob,

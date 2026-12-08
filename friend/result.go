@@ -1726,9 +1726,140 @@ func (p DescribeBlackListByUserIdResult) Pointer() *DescribeBlackListByUserIdRes
 	return &p
 }
 
+type ApplyBlackListResult struct {
+	Item            *BlackList           `json:"item"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type ApplyBlackListAsyncResult struct {
+	result *ApplyBlackListResult
+	err    error
+}
+
+func NewApplyBlackListResultFromJson(data string) ApplyBlackListResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewApplyBlackListResultFromDict(dict)
+}
+
+func NewApplyBlackListResultFromDict(data map[string]interface{}) ApplyBlackListResult {
+	return ApplyBlackListResult{
+		Item: func() *BlackList {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewBlackListFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p ApplyBlackListResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"newContextStack": p.NewContextStack,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p ApplyBlackListResult) Pointer() *ApplyBlackListResult {
+	return &p
+}
+
+type ApplyBlackListByUserIdResult struct {
+	Item            *BlackList           `json:"item"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type ApplyBlackListByUserIdAsyncResult struct {
+	result *ApplyBlackListByUserIdResult
+	err    error
+}
+
+func NewApplyBlackListByUserIdResultFromJson(data string) ApplyBlackListByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewApplyBlackListByUserIdResultFromDict(dict)
+}
+
+func NewApplyBlackListByUserIdResultFromDict(data map[string]interface{}) ApplyBlackListByUserIdResult {
+	return ApplyBlackListByUserIdResult{
+		Item: func() *BlackList {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewBlackListFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p ApplyBlackListByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"newContextStack": p.NewContextStack,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p ApplyBlackListByUserIdResult) Pointer() *ApplyBlackListByUserIdResult {
+	return &p
+}
+
 type RegisterBlackListResult struct {
-	Item     *BlackList           `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item            *BlackList           `json:"item"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
 }
 
 type RegisterBlackListAsyncResult struct {
@@ -1751,6 +1882,13 @@ func NewRegisterBlackListResultFromDict(data map[string]interface{}) RegisterBla
 			}
 			return NewBlackListFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1769,6 +1907,7 @@ func (p RegisterBlackListResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1783,8 +1922,9 @@ func (p RegisterBlackListResult) Pointer() *RegisterBlackListResult {
 }
 
 type RegisterBlackListByUserIdResult struct {
-	Item     *BlackList           `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item            *BlackList           `json:"item"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
 }
 
 type RegisterBlackListByUserIdAsyncResult struct {
@@ -1807,6 +1947,13 @@ func NewRegisterBlackListByUserIdResultFromDict(data map[string]interface{}) Reg
 			}
 			return NewBlackListFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1825,6 +1972,7 @@ func (p RegisterBlackListByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1839,8 +1987,9 @@ func (p RegisterBlackListByUserIdResult) Pointer() *RegisterBlackListByUserIdRes
 }
 
 type UnregisterBlackListResult struct {
-	Item     *BlackList           `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item            *BlackList           `json:"item"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
 }
 
 type UnregisterBlackListAsyncResult struct {
@@ -1863,6 +2012,13 @@ func NewUnregisterBlackListResultFromDict(data map[string]interface{}) Unregiste
 			}
 			return NewBlackListFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1881,6 +2037,7 @@ func (p UnregisterBlackListResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1895,8 +2052,9 @@ func (p UnregisterBlackListResult) Pointer() *UnregisterBlackListResult {
 }
 
 type UnregisterBlackListByUserIdResult struct {
-	Item     *BlackList           `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item            *BlackList           `json:"item"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
 }
 
 type UnregisterBlackListByUserIdAsyncResult struct {
@@ -1919,6 +2077,13 @@ func NewUnregisterBlackListByUserIdResultFromDict(data map[string]interface{}) U
 			}
 			return NewBlackListFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1937,6 +2102,7 @@ func (p UnregisterBlackListByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
