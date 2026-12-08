@@ -196,6 +196,9 @@ func (p Gs2ChatRestClient) CreateNamespaceAsync(
 	if request.MessageLifeTimeDays != nil {
 		bodies["messageLifeTimeDays"] = *request.MessageLifeTimeDays
 	}
+	if request.EnableBackendPostBan != nil {
+		bodies["enableBackendPostBan"] = *request.EnableBackendPostBan
+	}
 	if request.PostMessageScript != nil {
 		bodies["postMessageScript"] = request.PostMessageScript.ToDict()
 	}
@@ -504,6 +507,9 @@ func (p Gs2ChatRestClient) UpdateNamespaceAsync(
 	}
 	if request.MessageLifeTimeDays != nil {
 		bodies["messageLifeTimeDays"] = *request.MessageLifeTimeDays
+	}
+	if request.EnableBackendPostBan != nil {
+		bodies["enableBackendPostBan"] = *request.EnableBackendPostBan
 	}
 	if request.PostMessageScript != nil {
 		bodies["postMessageScript"] = request.PostMessageScript.ToDict()
@@ -4567,6 +4573,429 @@ func (p Gs2ChatRestClient) UnsubscribeByUserId(
 ) (*UnsubscribeByUserIdResult, error) {
 	callback := make(chan UnsubscribeByUserIdAsyncResult, 1)
 	go p.UnsubscribeByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func describePostBansAsyncHandler(
+	client Gs2ChatRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribePostBansAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribePostBansAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribePostBansResult
+	if asyncResult.Err != nil {
+		callback <- DescribePostBansAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribePostBansAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribePostBansAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ChatRestClient) DescribePostBansAsync(
+	request *DescribePostBansRequest,
+	callback chan<- DescribePostBansAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/postBan"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describePostBansAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("chat", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ChatRestClient) DescribePostBans(
+	request *DescribePostBansRequest,
+) (*DescribePostBansResult, error) {
+	callback := make(chan DescribePostBansAsyncResult, 1)
+	go p.DescribePostBansAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func describePostBansByUserIdAsyncHandler(
+	client Gs2ChatRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribePostBansByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribePostBansByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribePostBansByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- DescribePostBansByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribePostBansByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribePostBansByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ChatRestClient) DescribePostBansByUserIdAsync(
+	request *DescribePostBansByUserIdRequest,
+	callback chan<- DescribePostBansByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/postBan"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describePostBansByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("chat", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ChatRestClient) DescribePostBansByUserId(
+	request *DescribePostBansByUserIdRequest,
+) (*DescribePostBansByUserIdResult, error) {
+	callback := make(chan DescribePostBansByUserIdAsyncResult, 1)
+	go p.DescribePostBansByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func addPostBanByUserIdAsyncHandler(
+	client Gs2ChatRestClient,
+	job *core.NetworkJob,
+	callback chan<- AddPostBanByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AddPostBanByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AddPostBanByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- AddPostBanByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AddPostBanByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- AddPostBanByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ChatRestClient) AddPostBanByUserIdAsync(
+	request *AddPostBanByUserIdRequest,
+	callback chan<- AddPostBanByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/postBan"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.RoomName != nil && *request.RoomName != "" {
+		bodies["roomName"] = *request.RoomName
+	}
+	if request.Reason != nil && *request.Reason != "" {
+		bodies["reason"] = *request.Reason
+	}
+	if request.ReleaseAt != nil {
+		bodies["releaseAt"] = *request.ReleaseAt
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go addPostBanByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("chat", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ChatRestClient) AddPostBanByUserId(
+	request *AddPostBanByUserIdRequest,
+) (*AddPostBanByUserIdResult, error) {
+	callback := make(chan AddPostBanByUserIdAsyncResult, 1)
+	go p.AddPostBanByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func deletePostBanByUserIdAsyncHandler(
+	client Gs2ChatRestClient,
+	job *core.NetworkJob,
+	callback chan<- DeletePostBanByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeletePostBanByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeletePostBanByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- DeletePostBanByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeletePostBanByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeletePostBanByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ChatRestClient) DeletePostBanByUserIdAsync(
+	request *DeletePostBanByUserIdRequest,
+	callback chan<- DeletePostBanByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/postBan/{postBanName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.PostBanName != nil && *request.PostBanName != "" {
+		path = strings.ReplaceAll(path, "{postBanName}", core.ToString(*request.PostBanName))
+	} else {
+		path = strings.ReplaceAll(path, "{postBanName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deletePostBanByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("chat", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Delete,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ChatRestClient) DeletePostBanByUserId(
+	request *DeletePostBanByUserIdRequest,
+) (*DeletePostBanByUserIdResult, error) {
+	callback := make(chan DeletePostBanByUserIdAsyncResult, 1)
+	go p.DeletePostBanByUserIdAsync(
 		request,
 		callback,
 	)

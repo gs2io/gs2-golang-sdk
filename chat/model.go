@@ -32,6 +32,7 @@ type Namespace struct {
 	TransactionSettingV2  *TransactionSettingV2 `json:"transactionSettingV2"`
 	AllowCreateRoom       *bool                 `json:"allowCreateRoom"`
 	MessageLifeTimeDays   *int32                `json:"messageLifeTimeDays"`
+	EnableBackendPostBan  *bool                 `json:"enableBackendPostBan"`
 	PostMessageScript     *ScriptSetting        `json:"postMessageScript"`
 	CreateRoomScript      *ScriptSetting        `json:"createRoomScript"`
 	DeleteRoomScript      *ScriptSetting        `json:"deleteRoomScript"`
@@ -147,6 +148,9 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 		if v, ok := d["messageLifeTimeDays"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.MessageLifeTimeDays)
 		}
+		if v, ok := d["enableBackendPostBan"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EnableBackendPostBan)
+		}
 		if v, ok := d["postMessageScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.PostMessageScript)
 		}
@@ -237,6 +241,13 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 				return nil
 			}
 			return core.CastInt32(data["messageLifeTimeDays"])
+		}(),
+		EnableBackendPostBan: func() *bool {
+			v, ok := data["enableBackendPostBan"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["enableBackendPostBan"])
 		}(),
 		PostMessageScript: func() *ScriptSetting {
 			v, ok := data["postMessageScript"]
@@ -343,6 +354,9 @@ func (p Namespace) ToDict() map[string]interface{} {
 	}
 	if p.MessageLifeTimeDays != nil {
 		m["messageLifeTimeDays"] = p.MessageLifeTimeDays
+	}
+	if p.EnableBackendPostBan != nil {
+		m["enableBackendPostBan"] = p.EnableBackendPostBan
 	}
 	if p.PostMessageScript != nil {
 		m["postMessageScript"] = func() map[string]interface{} {
@@ -1243,6 +1257,283 @@ func CastSubscribes(data []interface{}) []Subscribe {
 }
 
 func CastSubscribesFromDict(data []Subscribe) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type PostBan struct {
+	PostBanId *string `json:"postBanId"`
+	Name      *string `json:"name"`
+	UserId    *string `json:"userId"`
+	RoomName  *string `json:"roomName"`
+	Reason    *string `json:"reason"`
+	ReleaseAt *int64  `json:"releaseAt"`
+	CreatedAt *int64  `json:"createdAt"`
+	Revision  *int64  `json:"revision"`
+}
+
+func (p *PostBan) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = PostBan{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = PostBan{}
+	} else {
+		*p = PostBan{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["postBanId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PostBanId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PostBanId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PostBanId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PostBanId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PostBanId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PostBanId)
+				}
+			}
+		}
+		if v, ok := d["name"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Name = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Name = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Name = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Name = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Name = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Name)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["roomName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.RoomName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.RoomName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.RoomName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.RoomName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.RoomName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.RoomName)
+				}
+			}
+		}
+		if v, ok := d["reason"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Reason = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Reason = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Reason = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Reason = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Reason = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Reason)
+				}
+			}
+		}
+		if v, ok := d["releaseAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ReleaseAt)
+		}
+		if v, ok := d["createdAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CreatedAt)
+		}
+		if v, ok := d["revision"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Revision)
+		}
+	}
+	return nil
+}
+
+func NewPostBanFromJson(data string) PostBan {
+	req := PostBan{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewPostBanFromDict(data map[string]interface{}) PostBan {
+	return PostBan{
+		PostBanId: func() *string {
+			v, ok := data["postBanId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["postBanId"])
+		}(),
+		Name: func() *string {
+			v, ok := data["name"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["name"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		RoomName: func() *string {
+			v, ok := data["roomName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["roomName"])
+		}(),
+		Reason: func() *string {
+			v, ok := data["reason"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["reason"])
+		}(),
+		ReleaseAt: func() *int64 {
+			v, ok := data["releaseAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["releaseAt"])
+		}(),
+		CreatedAt: func() *int64 {
+			v, ok := data["createdAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["createdAt"])
+		}(),
+		Revision: func() *int64 {
+			v, ok := data["revision"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["revision"])
+		}(),
+	}
+}
+
+func (p PostBan) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.PostBanId != nil {
+		m["postBanId"] = p.PostBanId
+	}
+	if p.Name != nil {
+		m["name"] = p.Name
+	}
+	if p.UserId != nil {
+		m["userId"] = p.UserId
+	}
+	if p.RoomName != nil {
+		m["roomName"] = p.RoomName
+	}
+	if p.Reason != nil {
+		m["reason"] = p.Reason
+	}
+	if p.ReleaseAt != nil {
+		m["releaseAt"] = p.ReleaseAt
+	}
+	if p.CreatedAt != nil {
+		m["createdAt"] = p.CreatedAt
+	}
+	if p.Revision != nil {
+		m["revision"] = p.Revision
+	}
+	return m
+}
+
+func (p PostBan) Pointer() *PostBan {
+	return &p
+}
+
+func CastPostBans(data []interface{}) []PostBan {
+	v := make([]PostBan, 0)
+	for _, d := range data {
+		v = append(v, NewPostBanFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastPostBansFromDict(data []PostBan) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())

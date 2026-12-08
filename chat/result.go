@@ -2329,6 +2329,240 @@ func (p UnsubscribeByUserIdResult) Pointer() *UnsubscribeByUserIdResult {
 	return &p
 }
 
+type DescribePostBansResult struct {
+	Items         []PostBan            `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribePostBansAsyncResult struct {
+	result *DescribePostBansResult
+	err    error
+}
+
+func NewDescribePostBansResultFromJson(data string) DescribePostBansResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribePostBansResultFromDict(dict)
+}
+
+func NewDescribePostBansResultFromDict(data map[string]interface{}) DescribePostBansResult {
+	return DescribePostBansResult{
+		Items: func() []PostBan {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastPostBans(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribePostBansResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastPostBansFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribePostBansResult) Pointer() *DescribePostBansResult {
+	return &p
+}
+
+type DescribePostBansByUserIdResult struct {
+	Items         []PostBan            `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribePostBansByUserIdAsyncResult struct {
+	result *DescribePostBansByUserIdResult
+	err    error
+}
+
+func NewDescribePostBansByUserIdResultFromJson(data string) DescribePostBansByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribePostBansByUserIdResultFromDict(dict)
+}
+
+func NewDescribePostBansByUserIdResultFromDict(data map[string]interface{}) DescribePostBansByUserIdResult {
+	return DescribePostBansByUserIdResult{
+		Items: func() []PostBan {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastPostBans(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribePostBansByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastPostBansFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribePostBansByUserIdResult) Pointer() *DescribePostBansByUserIdResult {
+	return &p
+}
+
+type AddPostBanByUserIdResult struct {
+	Item     *PostBan             `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type AddPostBanByUserIdAsyncResult struct {
+	result *AddPostBanByUserIdResult
+	err    error
+}
+
+func NewAddPostBanByUserIdResultFromJson(data string) AddPostBanByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewAddPostBanByUserIdResultFromDict(dict)
+}
+
+func NewAddPostBanByUserIdResultFromDict(data map[string]interface{}) AddPostBanByUserIdResult {
+	return AddPostBanByUserIdResult{
+		Item: func() *PostBan {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewPostBanFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p AddPostBanByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p AddPostBanByUserIdResult) Pointer() *AddPostBanByUserIdResult {
+	return &p
+}
+
+type DeletePostBanByUserIdResult struct {
+	Item     *PostBan             `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type DeletePostBanByUserIdAsyncResult struct {
+	result *DeletePostBanByUserIdResult
+	err    error
+}
+
+func NewDeletePostBanByUserIdResultFromJson(data string) DeletePostBanByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDeletePostBanByUserIdResultFromDict(dict)
+}
+
+func NewDeletePostBanByUserIdResultFromDict(data map[string]interface{}) DeletePostBanByUserIdResult {
+	return DeletePostBanByUserIdResult{
+		Item: func() *PostBan {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewPostBanFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DeletePostBanByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DeletePostBanByUserIdResult) Pointer() *DeletePostBanByUserIdResult {
+	return &p
+}
+
 type DescribeCategoryModelsResult struct {
 	Items    []CategoryModel      `json:"items"`
 	Metadata *core.ResultMetadata `json:"metadata"`

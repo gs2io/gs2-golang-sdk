@@ -48,3 +48,14 @@ func (p PasswordIncorrect) Type() string {
 func (p PasswordIncorrect) Code() string {
 	return "room.password.invalid"
 }
+
+type PostBanned struct {
+}
+
+func (p PostBanned) Type() string {
+	return "ChatPostBanned"
+}
+
+func (p PostBanned) Code() string {
+	return "user.postBan.banned"
+}

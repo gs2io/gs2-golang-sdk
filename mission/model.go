@@ -4073,6 +4073,139 @@ func CastScopedValuesFromDict(data []ScopedValue) []interface{} {
 	return v
 }
 
+type CompletedMissionTask struct {
+	MissionGroupName *string `json:"missionGroupName"`
+	MissionTaskName  *string `json:"missionTaskName"`
+}
+
+func (p *CompletedMissionTask) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = CompletedMissionTask{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = CompletedMissionTask{}
+	} else {
+		*p = CompletedMissionTask{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["missionGroupName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.MissionGroupName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.MissionGroupName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.MissionGroupName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.MissionGroupName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.MissionGroupName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.MissionGroupName)
+				}
+			}
+		}
+		if v, ok := d["missionTaskName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.MissionTaskName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.MissionTaskName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.MissionTaskName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.MissionTaskName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.MissionTaskName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.MissionTaskName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewCompletedMissionTaskFromJson(data string) CompletedMissionTask {
+	req := CompletedMissionTask{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewCompletedMissionTaskFromDict(data map[string]interface{}) CompletedMissionTask {
+	return CompletedMissionTask{
+		MissionGroupName: func() *string {
+			v, ok := data["missionGroupName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["missionGroupName"])
+		}(),
+		MissionTaskName: func() *string {
+			v, ok := data["missionTaskName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["missionTaskName"])
+		}(),
+	}
+}
+
+func (p CompletedMissionTask) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.MissionGroupName != nil {
+		m["missionGroupName"] = p.MissionGroupName
+	}
+	if p.MissionTaskName != nil {
+		m["missionTaskName"] = p.MissionTaskName
+	}
+	return m
+}
+
+func (p CompletedMissionTask) Pointer() *CompletedMissionTask {
+	return &p
+}
+
+func CastCompletedMissionTasks(data []interface{}) []CompletedMissionTask {
+	v := make([]CompletedMissionTask, 0)
+	for _, d := range data {
+		v = append(v, NewCompletedMissionTaskFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastCompletedMissionTasksFromDict(data []CompletedMissionTask) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
 type TargetCounterModel struct {
 	CounterName   *string `json:"counterName"`
 	ScopeType     *string `json:"scopeType"`

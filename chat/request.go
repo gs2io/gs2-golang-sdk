@@ -162,6 +162,7 @@ type CreateNamespaceRequest struct {
 	TransactionSettingV2  *TransactionSettingV2 `json:"transactionSettingV2"`
 	AllowCreateRoom       *bool                 `json:"allowCreateRoom"`
 	MessageLifeTimeDays   *int32                `json:"messageLifeTimeDays"`
+	EnableBackendPostBan  *bool                 `json:"enableBackendPostBan"`
 	PostMessageScript     *ScriptSetting        `json:"postMessageScript"`
 	CreateRoomScript      *ScriptSetting        `json:"createRoomScript"`
 	DeleteRoomScript      *ScriptSetting        `json:"deleteRoomScript"`
@@ -252,6 +253,9 @@ func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["messageLifeTimeDays"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.MessageLifeTimeDays)
 		}
+		if v, ok := d["enableBackendPostBan"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EnableBackendPostBan)
+		}
 		if v, ok := d["postMessageScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.PostMessageScript)
 		}
@@ -330,6 +334,13 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 			}
 			return core.CastInt32(data["messageLifeTimeDays"])
 		}(),
+		EnableBackendPostBan: func() *bool {
+			v, ok := data["enableBackendPostBan"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["enableBackendPostBan"])
+		}(),
 		PostMessageScript: func() *ScriptSetting {
 			v, ok := data["postMessageScript"]
 			if !ok || v == nil {
@@ -398,8 +409,9 @@ func (p CreateNamespaceRequest) ToDict() map[string]interface{} {
 			}
 			return p.TransactionSettingV2.ToDict()
 		}(),
-		"allowCreateRoom":     p.AllowCreateRoom,
-		"messageLifeTimeDays": p.MessageLifeTimeDays,
+		"allowCreateRoom":      p.AllowCreateRoom,
+		"messageLifeTimeDays":  p.MessageLifeTimeDays,
+		"enableBackendPostBan": p.EnableBackendPostBan,
 		"postMessageScript": func() map[string]interface{} {
 			if p.PostMessageScript == nil {
 				return nil
@@ -630,6 +642,7 @@ type UpdateNamespaceRequest struct {
 	TransactionSettingV2  *TransactionSettingV2 `json:"transactionSettingV2"`
 	AllowCreateRoom       *bool                 `json:"allowCreateRoom"`
 	MessageLifeTimeDays   *int32                `json:"messageLifeTimeDays"`
+	EnableBackendPostBan  *bool                 `json:"enableBackendPostBan"`
 	PostMessageScript     *ScriptSetting        `json:"postMessageScript"`
 	CreateRoomScript      *ScriptSetting        `json:"createRoomScript"`
 	DeleteRoomScript      *ScriptSetting        `json:"deleteRoomScript"`
@@ -720,6 +733,9 @@ func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["messageLifeTimeDays"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.MessageLifeTimeDays)
 		}
+		if v, ok := d["enableBackendPostBan"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EnableBackendPostBan)
+		}
 		if v, ok := d["postMessageScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.PostMessageScript)
 		}
@@ -798,6 +814,13 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 			}
 			return core.CastInt32(data["messageLifeTimeDays"])
 		}(),
+		EnableBackendPostBan: func() *bool {
+			v, ok := data["enableBackendPostBan"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["enableBackendPostBan"])
+		}(),
 		PostMessageScript: func() *ScriptSetting {
 			v, ok := data["postMessageScript"]
 			if !ok || v == nil {
@@ -866,8 +889,9 @@ func (p UpdateNamespaceRequest) ToDict() map[string]interface{} {
 			}
 			return p.TransactionSettingV2.ToDict()
 		}(),
-		"allowCreateRoom":     p.AllowCreateRoom,
-		"messageLifeTimeDays": p.MessageLifeTimeDays,
+		"allowCreateRoom":      p.AllowCreateRoom,
+		"messageLifeTimeDays":  p.MessageLifeTimeDays,
+		"enableBackendPostBan": p.EnableBackendPostBan,
 		"postMessageScript": func() map[string]interface{} {
 			if p.PostMessageScript == nil {
 				return nil
@@ -7759,6 +7783,772 @@ func (p UnsubscribeByUserIdRequest) ToDict() map[string]interface{} {
 }
 
 func (p UnsubscribeByUserIdRequest) Pointer() *UnsubscribeByUserIdRequest {
+	return &p
+}
+
+type DescribePostBansRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	AccessToken   *string `json:"accessToken"`
+	PageToken     *string `json:"pageToken"`
+	Limit         *int32  `json:"limit"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *DescribePostBansRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribePostBansRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribePostBansRequest{}
+	} else {
+		*p = DescribePostBansRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["accessToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AccessToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AccessToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AccessToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AccessToken)
+				}
+			}
+		}
+		if v, ok := d["pageToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PageToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PageToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PageToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PageToken)
+				}
+			}
+		}
+		if v, ok := d["limit"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Limit)
+		}
+	}
+	return nil
+}
+
+func NewDescribePostBansRequestFromJson(data string) (DescribePostBansRequest, error) {
+	req := DescribePostBansRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribePostBansRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribePostBansRequestFromDict(data map[string]interface{}) DescribePostBansRequest {
+	return DescribePostBansRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		AccessToken: func() *string {
+			v, ok := data["accessToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["accessToken"])
+		}(),
+		PageToken: func() *string {
+			v, ok := data["pageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pageToken"])
+		}(),
+		Limit: func() *int32 {
+			v, ok := data["limit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["limit"])
+		}(),
+	}
+}
+
+func (p DescribePostBansRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"accessToken":   p.AccessToken,
+		"pageToken":     p.PageToken,
+		"limit":         p.Limit,
+	}
+}
+
+func (p DescribePostBansRequest) Pointer() *DescribePostBansRequest {
+	return &p
+}
+
+type DescribePostBansByUserIdRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	UserId          *string `json:"userId"`
+	PageToken       *string `json:"pageToken"`
+	Limit           *int32  `json:"limit"`
+	TimeOffsetToken *string `json:"timeOffsetToken"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *DescribePostBansByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribePostBansByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribePostBansByUserIdRequest{}
+	} else {
+		*p = DescribePostBansByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["pageToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PageToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PageToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PageToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PageToken)
+				}
+			}
+		}
+		if v, ok := d["limit"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Limit)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewDescribePostBansByUserIdRequestFromJson(data string) (DescribePostBansByUserIdRequest, error) {
+	req := DescribePostBansByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribePostBansByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribePostBansByUserIdRequestFromDict(data map[string]interface{}) DescribePostBansByUserIdRequest {
+	return DescribePostBansByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		PageToken: func() *string {
+			v, ok := data["pageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pageToken"])
+		}(),
+		Limit: func() *int32 {
+			v, ok := data["limit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["limit"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p DescribePostBansByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"pageToken":       p.PageToken,
+		"limit":           p.Limit,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p DescribePostBansByUserIdRequest) Pointer() *DescribePostBansByUserIdRequest {
+	return &p
+}
+
+type AddPostBanByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	RoomName           *string `json:"roomName"`
+	Reason             *string `json:"reason"`
+	ReleaseAt          *int64  `json:"releaseAt"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *AddPostBanByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = AddPostBanByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = AddPostBanByUserIdRequest{}
+	} else {
+		*p = AddPostBanByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["roomName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.RoomName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.RoomName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.RoomName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.RoomName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.RoomName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.RoomName)
+				}
+			}
+		}
+		if v, ok := d["reason"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Reason = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Reason = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Reason = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Reason = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Reason = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Reason)
+				}
+			}
+		}
+		if v, ok := d["releaseAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ReleaseAt)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewAddPostBanByUserIdRequestFromJson(data string) (AddPostBanByUserIdRequest, error) {
+	req := AddPostBanByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return AddPostBanByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewAddPostBanByUserIdRequestFromDict(data map[string]interface{}) AddPostBanByUserIdRequest {
+	return AddPostBanByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		RoomName: func() *string {
+			v, ok := data["roomName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["roomName"])
+		}(),
+		Reason: func() *string {
+			v, ok := data["reason"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["reason"])
+		}(),
+		ReleaseAt: func() *int64 {
+			v, ok := data["releaseAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["releaseAt"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p AddPostBanByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"roomName":        p.RoomName,
+		"reason":          p.Reason,
+		"releaseAt":       p.ReleaseAt,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p AddPostBanByUserIdRequest) Pointer() *AddPostBanByUserIdRequest {
+	return &p
+}
+
+type DeletePostBanByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	PostBanName        *string `json:"postBanName"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *DeletePostBanByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DeletePostBanByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DeletePostBanByUserIdRequest{}
+	} else {
+		*p = DeletePostBanByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["postBanName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PostBanName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PostBanName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PostBanName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PostBanName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PostBanName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PostBanName)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewDeletePostBanByUserIdRequestFromJson(data string) (DeletePostBanByUserIdRequest, error) {
+	req := DeletePostBanByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DeletePostBanByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDeletePostBanByUserIdRequestFromDict(data map[string]interface{}) DeletePostBanByUserIdRequest {
+	return DeletePostBanByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		PostBanName: func() *string {
+			v, ok := data["postBanName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["postBanName"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p DeletePostBanByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"postBanName":     p.PostBanName,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p DeletePostBanByUserIdRequest) Pointer() *DeletePostBanByUserIdRequest {
 	return &p
 }
 

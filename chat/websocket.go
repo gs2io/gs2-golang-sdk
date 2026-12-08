@@ -196,6 +196,9 @@ func (p Gs2ChatWebSocketClient) CreateNamespaceAsync(
 	if request.MessageLifeTimeDays != nil {
 		bodies["messageLifeTimeDays"] = *request.MessageLifeTimeDays
 	}
+	if request.EnableBackendPostBan != nil {
+		bodies["enableBackendPostBan"] = *request.EnableBackendPostBan
+	}
 	if request.PostMessageScript != nil {
 		bodies["postMessageScript"] = request.PostMessageScript.ToDict()
 	}
@@ -495,6 +498,9 @@ func (p Gs2ChatWebSocketClient) UpdateNamespaceAsync(
 	}
 	if request.MessageLifeTimeDays != nil {
 		bodies["messageLifeTimeDays"] = *request.MessageLifeTimeDays
+	}
+	if request.EnableBackendPostBan != nil {
+		bodies["enableBackendPostBan"] = *request.EnableBackendPostBan
 	}
 	if request.PostMessageScript != nil {
 		bodies["postMessageScript"] = request.PostMessageScript.ToDict()
@@ -4414,6 +4420,412 @@ func (p Gs2ChatWebSocketClient) UnsubscribeByUserId(
 ) (*UnsubscribeByUserIdResult, error) {
 	callback := make(chan UnsubscribeByUserIdAsyncResult, 1)
 	go p.UnsubscribeByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ChatWebSocketClient) describePostBansAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribePostBansAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribePostBansAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribePostBansResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribePostBansAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribePostBansAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ChatWebSocketClient) DescribePostBansAsync(
+	request *DescribePostBansRequest,
+	callback chan<- DescribePostBansAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "chat",
+			"component":   "postBan",
+			"function":    "describePostBans",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.PageToken != nil && *request.PageToken != "" {
+		bodies["pageToken"] = *request.PageToken
+	}
+	if request.Limit != nil {
+		bodies["limit"] = *request.Limit
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describePostBansAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ChatWebSocketClient) DescribePostBans(
+	request *DescribePostBansRequest,
+) (*DescribePostBansResult, error) {
+	callback := make(chan DescribePostBansAsyncResult, 1)
+	go p.DescribePostBansAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ChatWebSocketClient) describePostBansByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribePostBansByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribePostBansByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribePostBansByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribePostBansByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribePostBansByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ChatWebSocketClient) DescribePostBansByUserIdAsync(
+	request *DescribePostBansByUserIdRequest,
+	callback chan<- DescribePostBansByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "chat",
+			"component":   "postBan",
+			"function":    "describePostBansByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.PageToken != nil && *request.PageToken != "" {
+		bodies["pageToken"] = *request.PageToken
+	}
+	if request.Limit != nil {
+		bodies["limit"] = *request.Limit
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describePostBansByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ChatWebSocketClient) DescribePostBansByUserId(
+	request *DescribePostBansByUserIdRequest,
+) (*DescribePostBansByUserIdResult, error) {
+	callback := make(chan DescribePostBansByUserIdAsyncResult, 1)
+	go p.DescribePostBansByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ChatWebSocketClient) addPostBanByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- AddPostBanByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AddPostBanByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AddPostBanByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AddPostBanByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- AddPostBanByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ChatWebSocketClient) AddPostBanByUserIdAsync(
+	request *AddPostBanByUserIdRequest,
+	callback chan<- AddPostBanByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "chat",
+			"component":   "postBan",
+			"function":    "addPostBanByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.RoomName != nil && *request.RoomName != "" {
+		bodies["roomName"] = *request.RoomName
+	}
+	if request.Reason != nil && *request.Reason != "" {
+		bodies["reason"] = *request.Reason
+	}
+	if request.ReleaseAt != nil {
+		bodies["releaseAt"] = *request.ReleaseAt
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.addPostBanByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ChatWebSocketClient) AddPostBanByUserId(
+	request *AddPostBanByUserIdRequest,
+) (*AddPostBanByUserIdResult, error) {
+	callback := make(chan AddPostBanByUserIdAsyncResult, 1)
+	go p.AddPostBanByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2ChatWebSocketClient) deletePostBanByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DeletePostBanByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeletePostBanByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeletePostBanByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeletePostBanByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DeletePostBanByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ChatWebSocketClient) DeletePostBanByUserIdAsync(
+	request *DeletePostBanByUserIdRequest,
+	callback chan<- DeletePostBanByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "chat",
+			"component":   "postBan",
+			"function":    "deletePostBanByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.PostBanName != nil && *request.PostBanName != "" {
+		bodies["postBanName"] = *request.PostBanName
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.deletePostBanByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ChatWebSocketClient) DeletePostBanByUserId(
+	request *DeletePostBanByUserIdRequest,
+) (*DeletePostBanByUserIdResult, error) {
+	callback := make(chan DeletePostBanByUserIdAsyncResult, 1)
+	go p.DeletePostBanByUserIdAsync(
 		request,
 		callback,
 	)

@@ -941,8 +941,9 @@ func (p GetCompleteByUserIdResult) Pointer() *GetCompleteByUserIdResult {
 }
 
 type EvaluateCompleteResult struct {
-	Item     *Complete            `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                       *Complete              `json:"item"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type EvaluateCompleteAsyncResult struct {
@@ -965,6 +966,12 @@ func NewEvaluateCompleteResultFromDict(data map[string]interface{}) EvaluateComp
 			}
 			return NewCompleteFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -983,6 +990,9 @@ func (p EvaluateCompleteResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -997,8 +1007,9 @@ func (p EvaluateCompleteResult) Pointer() *EvaluateCompleteResult {
 }
 
 type EvaluateCompleteByUserIdResult struct {
-	Item     *Complete            `json:"item"`
-	Metadata *core.ResultMetadata `json:"metadata"`
+	Item                       *Complete              `json:"item"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type EvaluateCompleteByUserIdAsyncResult struct {
@@ -1021,6 +1032,12 @@ func NewEvaluateCompleteByUserIdResultFromDict(data map[string]interface{}) Eval
 			}
 			return NewCompleteFromDict(core.CastMap(data["item"])).Pointer()
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1039,6 +1056,9 @@ func (p EvaluateCompleteByUserIdResult) ToDict() map[string]interface{} {
 			}
 			return p.Item.ToDict()
 		}(),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -2937,9 +2957,10 @@ func (p DescribeCountersByUserIdResult) Pointer() *DescribeCountersByUserIdResul
 }
 
 type IncreaseCounterByUserIdResult struct {
-	Item             *Counter             `json:"item"`
-	ChangedCompletes []Complete           `json:"changedCompletes"`
-	Metadata         *core.ResultMetadata `json:"metadata"`
+	Item                       *Counter               `json:"item"`
+	ChangedCompletes           []Complete             `json:"changedCompletes"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type IncreaseCounterByUserIdAsyncResult struct {
@@ -2968,6 +2989,12 @@ func NewIncreaseCounterByUserIdResultFromDict(data map[string]interface{}) Incre
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -2989,6 +3016,9 @@ func (p IncreaseCounterByUserIdResult) ToDict() map[string]interface{} {
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
 		),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3003,10 +3033,11 @@ func (p IncreaseCounterByUserIdResult) Pointer() *IncreaseCounterByUserIdResult 
 }
 
 type SetCounterByUserIdResult struct {
-	Item             *Counter             `json:"item"`
-	Old              *Counter             `json:"old"`
-	ChangedCompletes []Complete           `json:"changedCompletes"`
-	Metadata         *core.ResultMetadata `json:"metadata"`
+	Item                       *Counter               `json:"item"`
+	Old                        *Counter               `json:"old"`
+	ChangedCompletes           []Complete             `json:"changedCompletes"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type SetCounterByUserIdAsyncResult struct {
@@ -3042,6 +3073,12 @@ func NewSetCounterByUserIdResultFromDict(data map[string]interface{}) SetCounter
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3069,6 +3106,9 @@ func (p SetCounterByUserIdResult) ToDict() map[string]interface{} {
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
 		),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3083,10 +3123,11 @@ func (p SetCounterByUserIdResult) Pointer() *SetCounterByUserIdResult {
 }
 
 type DecreaseCounterResult struct {
-	Item                 *Counter             `json:"item"`
-	ChangedCompletes     []Complete           `json:"changedCompletes"`
-	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
-	Metadata             *core.ResultMetadata `json:"metadata"`
+	Item                       *Counter               `json:"item"`
+	ChangedCompletes           []Complete             `json:"changedCompletes"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	RevertAcquireActions       []AcquireAction        `json:"revertAcquireActions"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type DecreaseCounterAsyncResult struct {
@@ -3115,6 +3156,12 @@ func NewDecreaseCounterResultFromDict(data map[string]interface{}) DecreaseCount
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		RevertAcquireActions: func() []AcquireAction {
 			if data["revertAcquireActions"] == nil {
 				return nil
@@ -3142,6 +3189,9 @@ func (p DecreaseCounterResult) ToDict() map[string]interface{} {
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
 		),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
+		),
 		"revertAcquireActions": CastAcquireActionsFromDict(
 			p.RevertAcquireActions,
 		),
@@ -3159,10 +3209,11 @@ func (p DecreaseCounterResult) Pointer() *DecreaseCounterResult {
 }
 
 type DecreaseCounterByUserIdResult struct {
-	Item                 *Counter             `json:"item"`
-	ChangedCompletes     []Complete           `json:"changedCompletes"`
-	RevertAcquireActions []AcquireAction      `json:"revertAcquireActions"`
-	Metadata             *core.ResultMetadata `json:"metadata"`
+	Item                       *Counter               `json:"item"`
+	ChangedCompletes           []Complete             `json:"changedCompletes"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	RevertAcquireActions       []AcquireAction        `json:"revertAcquireActions"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type DecreaseCounterByUserIdAsyncResult struct {
@@ -3191,6 +3242,12 @@ func NewDecreaseCounterByUserIdResultFromDict(data map[string]interface{}) Decre
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		RevertAcquireActions: func() []AcquireAction {
 			if data["revertAcquireActions"] == nil {
 				return nil
@@ -3217,6 +3274,9 @@ func (p DecreaseCounterByUserIdResult) ToDict() map[string]interface{} {
 		}(),
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
+		),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
 		),
 		"revertAcquireActions": CastAcquireActionsFromDict(
 			p.RevertAcquireActions,
@@ -3703,9 +3763,10 @@ func (p DeleteCounterByUserIdResult) Pointer() *DeleteCounterByUserIdResult {
 }
 
 type IncreaseByStampSheetResult struct {
-	Item             *Counter             `json:"item"`
-	ChangedCompletes []Complete           `json:"changedCompletes"`
-	Metadata         *core.ResultMetadata `json:"metadata"`
+	Item                       *Counter               `json:"item"`
+	ChangedCompletes           []Complete             `json:"changedCompletes"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type IncreaseByStampSheetAsyncResult struct {
@@ -3734,6 +3795,12 @@ func NewIncreaseByStampSheetResultFromDict(data map[string]interface{}) Increase
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3755,6 +3822,9 @@ func (p IncreaseByStampSheetResult) ToDict() map[string]interface{} {
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
 		),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3769,10 +3839,11 @@ func (p IncreaseByStampSheetResult) Pointer() *IncreaseByStampSheetResult {
 }
 
 type SetByStampSheetResult struct {
-	Item             *Counter             `json:"item"`
-	Old              *Counter             `json:"old"`
-	ChangedCompletes []Complete           `json:"changedCompletes"`
-	Metadata         *core.ResultMetadata `json:"metadata"`
+	Item                       *Counter               `json:"item"`
+	Old                        *Counter               `json:"old"`
+	ChangedCompletes           []Complete             `json:"changedCompletes"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type SetByStampSheetAsyncResult struct {
@@ -3808,6 +3879,12 @@ func NewSetByStampSheetResultFromDict(data map[string]interface{}) SetByStampShe
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -3835,6 +3912,9 @@ func (p SetByStampSheetResult) ToDict() map[string]interface{} {
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
 		),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
+		),
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -3849,10 +3929,11 @@ func (p SetByStampSheetResult) Pointer() *SetByStampSheetResult {
 }
 
 type DecreaseByStampTaskResult struct {
-	Item             *Counter             `json:"item"`
-	ChangedCompletes []Complete           `json:"changedCompletes"`
-	NewContextStack  *string              `json:"newContextStack"`
-	Metadata         *core.ResultMetadata `json:"metadata"`
+	Item                       *Counter               `json:"item"`
+	ChangedCompletes           []Complete             `json:"changedCompletes"`
+	NewlyCompletedMissionTasks []CompletedMissionTask `json:"newlyCompletedMissionTasks"`
+	NewContextStack            *string                `json:"newContextStack"`
+	Metadata                   *core.ResultMetadata   `json:"metadata"`
 }
 
 type DecreaseByStampTaskAsyncResult struct {
@@ -3881,6 +3962,12 @@ func NewDecreaseByStampTaskResultFromDict(data map[string]interface{}) DecreaseB
 			}
 			return CastCompletes(core.CastArray(data["changedCompletes"]))
 		}(),
+		NewlyCompletedMissionTasks: func() []CompletedMissionTask {
+			if data["newlyCompletedMissionTasks"] == nil {
+				return nil
+			}
+			return CastCompletedMissionTasks(core.CastArray(data["newlyCompletedMissionTasks"]))
+		}(),
 		NewContextStack: func() *string {
 			v, ok := data["newContextStack"]
 			if !ok || v == nil {
@@ -3908,6 +3995,9 @@ func (p DecreaseByStampTaskResult) ToDict() map[string]interface{} {
 		}(),
 		"changedCompletes": CastCompletesFromDict(
 			p.ChangedCompletes,
+		),
+		"newlyCompletedMissionTasks": CastCompletedMissionTasksFromDict(
+			p.NewlyCompletedMissionTasks,
 		),
 		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {
