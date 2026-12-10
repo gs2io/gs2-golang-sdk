@@ -3695,6 +3695,9 @@ func (p Gs2ChatWebSocketClient) SubscribeAsync(
 		}
 		bodies["notificationTypes"] = _notificationTypes
 	}
+	if request.Ttl != nil {
+		bodies["ttl"] = request.Ttl.ToDict()
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -3816,6 +3819,9 @@ func (p Gs2ChatWebSocketClient) SubscribeByUserIdAsync(
 			_notificationTypes = append(_notificationTypes, item)
 		}
 		bodies["notificationTypes"] = _notificationTypes
+	}
+	if request.Ttl != nil {
+		bodies["ttl"] = request.Ttl.ToDict()
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken

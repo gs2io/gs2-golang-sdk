@@ -6408,6 +6408,7 @@ type SubscribeRequest struct {
 	Password           *string            `json:"password"`
 	AccessToken        *string            `json:"accessToken"`
 	NotificationTypes  []NotificationType `json:"notificationTypes"`
+	Ttl                *TimeSpan          `json:"ttl"`
 	DryRun             *bool              `json:"dryRun"`
 }
 
@@ -6528,6 +6529,9 @@ func (p *SubscribeRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["notificationTypes"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.NotificationTypes)
 		}
+		if v, ok := d["ttl"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Ttl)
+		}
 	}
 	return nil
 }
@@ -6577,6 +6581,13 @@ func NewSubscribeRequestFromDict(data map[string]interface{}) SubscribeRequest {
 			}
 			return CastNotificationTypes(core.CastArray(data["notificationTypes"]))
 		}(),
+		Ttl: func() *TimeSpan {
+			v, ok := data["ttl"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewTimeSpanFromDict(core.CastMap(data["ttl"])).Pointer()
+		}(),
 	}
 }
 
@@ -6589,6 +6600,12 @@ func (p SubscribeRequest) ToDict() map[string]interface{} {
 		"notificationTypes": CastNotificationTypesFromDict(
 			p.NotificationTypes,
 		),
+		"ttl": func() map[string]interface{} {
+			if p.Ttl == nil {
+				return nil
+			}
+			return p.Ttl.ToDict()
+		}(),
 	}
 }
 
@@ -6604,6 +6621,7 @@ type SubscribeByUserIdRequest struct {
 	Password           *string            `json:"password"`
 	UserId             *string            `json:"userId"`
 	NotificationTypes  []NotificationType `json:"notificationTypes"`
+	Ttl                *TimeSpan          `json:"ttl"`
 	TimeOffsetToken    *string            `json:"timeOffsetToken"`
 	DryRun             *bool              `json:"dryRun"`
 }
@@ -6725,6 +6743,9 @@ func (p *SubscribeByUserIdRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["notificationTypes"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.NotificationTypes)
 		}
+		if v, ok := d["ttl"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Ttl)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -6797,6 +6818,13 @@ func NewSubscribeByUserIdRequestFromDict(data map[string]interface{}) SubscribeB
 			}
 			return CastNotificationTypes(core.CastArray(data["notificationTypes"]))
 		}(),
+		Ttl: func() *TimeSpan {
+			v, ok := data["ttl"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewTimeSpanFromDict(core.CastMap(data["ttl"])).Pointer()
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -6816,6 +6844,12 @@ func (p SubscribeByUserIdRequest) ToDict() map[string]interface{} {
 		"notificationTypes": CastNotificationTypesFromDict(
 			p.NotificationTypes,
 		),
+		"ttl": func() map[string]interface{} {
+			if p.Ttl == nil {
+				return nil
+			}
+			return p.Ttl.ToDict()
+		}(),
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }

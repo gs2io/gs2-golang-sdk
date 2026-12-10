@@ -1060,6 +1060,7 @@ type Subscribe struct {
 	RoomName          *string            `json:"roomName"`
 	NotificationTypes []NotificationType `json:"notificationTypes"`
 	CreatedAt         *int64             `json:"createdAt"`
+	ExpiresAt         *int64             `json:"expiresAt"`
 	Revision          *int64             `json:"revision"`
 }
 
@@ -1160,6 +1161,9 @@ func (p *Subscribe) UnmarshalJSON(data []byte) error {
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
+		if v, ok := d["expiresAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ExpiresAt)
+		}
 		if v, ok := d["revision"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Revision)
 		}
@@ -1209,6 +1213,13 @@ func NewSubscribeFromDict(data map[string]interface{}) Subscribe {
 			}
 			return core.CastInt64(data["createdAt"])
 		}(),
+		ExpiresAt: func() *int64 {
+			v, ok := data["expiresAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["expiresAt"])
+		}(),
 		Revision: func() *int64 {
 			v, ok := data["revision"]
 			if !ok || v == nil {
@@ -1237,6 +1248,9 @@ func (p Subscribe) ToDict() map[string]interface{} {
 	}
 	if p.CreatedAt != nil {
 		m["createdAt"] = p.CreatedAt
+	}
+	if p.ExpiresAt != nil {
+		m["expiresAt"] = p.ExpiresAt
 	}
 	if p.Revision != nil {
 		m["revision"] = p.Revision
@@ -2130,6 +2144,113 @@ func CastNotificationTypes(data []interface{}) []NotificationType {
 }
 
 func CastNotificationTypesFromDict(data []NotificationType) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type TimeSpan struct {
+	Days    *int32 `json:"days"`
+	Hours   *int32 `json:"hours"`
+	Minutes *int32 `json:"minutes"`
+}
+
+func (p *TimeSpan) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = TimeSpan{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = TimeSpan{}
+	} else {
+		*p = TimeSpan{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["days"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Days)
+		}
+		if v, ok := d["hours"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Hours)
+		}
+		if v, ok := d["minutes"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Minutes)
+		}
+	}
+	return nil
+}
+
+func NewTimeSpanFromJson(data string) TimeSpan {
+	req := TimeSpan{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewTimeSpanFromDict(data map[string]interface{}) TimeSpan {
+	return TimeSpan{
+		Days: func() *int32 {
+			v, ok := data["days"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["days"])
+		}(),
+		Hours: func() *int32 {
+			v, ok := data["hours"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["hours"])
+		}(),
+		Minutes: func() *int32 {
+			v, ok := data["minutes"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["minutes"])
+		}(),
+	}
+}
+
+func (p TimeSpan) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Days != nil {
+		m["days"] = p.Days
+	}
+	if p.Hours != nil {
+		m["hours"] = p.Hours
+	}
+	if p.Minutes != nil {
+		m["minutes"] = p.Minutes
+	}
+	return m
+}
+
+func (p TimeSpan) Pointer() *TimeSpan {
+	return &p
+}
+
+func CastTimeSpans(data []interface{}) []TimeSpan {
+	v := make([]TimeSpan, 0)
+	for _, d := range data {
+		v = append(v, NewTimeSpanFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastTimeSpansFromDict(data []TimeSpan) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())
