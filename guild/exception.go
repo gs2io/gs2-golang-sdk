@@ -114,3 +114,14 @@ func (p CoolDownPeriod) Type() string {
 func (p CoolDownPeriod) Code() string {
 	return "user.cooldown.period"
 }
+
+type BlockedByBlackList struct {
+}
+
+func (p BlockedByBlackList) Type() string {
+	return "GuildBlockedByBlackList"
+}
+
+func (p BlockedByBlackList) Code() string {
+	return "guild.blackList.blocked"
+}

@@ -81,3 +81,14 @@ func (p AlreadyInBlackList) Type() string {
 func (p AlreadyInBlackList) Code() string {
 	return "friend.blackList.targetUserId.duplicate"
 }
+
+type BlockedByBlackList struct {
+}
+
+func (p BlockedByBlackList) Type() string {
+	return "FriendBlockedByBlackList"
+}
+
+func (p BlockedByBlackList) Code() string {
+	return "friend.blackList.targetUserId.blocked"
+}

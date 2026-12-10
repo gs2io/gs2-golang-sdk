@@ -30,6 +30,7 @@ type Namespace struct {
 	// Deprecated: should not be used
 	TransactionSetting         *TransactionSetting   `json:"transactionSetting"`
 	TransactionSettingV2       *TransactionSettingV2 `json:"transactionSettingV2"`
+	EnableBlackListRestriction *bool                 `json:"enableBlackListRestriction"`
 	FollowScript               *ScriptSetting        `json:"followScript"`
 	UnfollowScript             *ScriptSetting        `json:"unfollowScript"`
 	SendRequestScript          *ScriptSetting        `json:"sendRequestScript"`
@@ -147,6 +148,9 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 		if v, ok := d["transactionSettingV2"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSettingV2)
 		}
+		if v, ok := d["enableBlackListRestriction"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EnableBlackListRestriction)
+		}
 		if v, ok := d["followScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.FollowScript)
 		}
@@ -247,6 +251,13 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 				return nil
 			}
 			return NewTransactionSettingV2FromDict(core.CastMap(data["transactionSettingV2"])).Pointer()
+		}(),
+		EnableBlackListRestriction: func() *bool {
+			v, ok := data["enableBlackListRestriction"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["enableBlackListRestriction"])
 		}(),
 		FollowScript: func() *ScriptSetting {
 			v, ok := data["followScript"]
@@ -403,6 +414,9 @@ func (p Namespace) ToDict() map[string]interface{} {
 			}
 			return p.TransactionSettingV2.ToDict()
 		}()
+	}
+	if p.EnableBlackListRestriction != nil {
+		m["enableBlackListRestriction"] = p.EnableBlackListRestriction
 	}
 	if p.FollowScript != nil {
 		m["followScript"] = func() map[string]interface{} {

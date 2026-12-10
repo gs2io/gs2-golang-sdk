@@ -6405,6 +6405,7 @@ type SubscribeRequest struct {
 	DuplicationAvoider *string            `json:"duplicationAvoider"`
 	NamespaceName      *string            `json:"namespaceName"`
 	RoomName           *string            `json:"roomName"`
+	Password           *string            `json:"password"`
 	AccessToken        *string            `json:"accessToken"`
 	NotificationTypes  []NotificationType `json:"notificationTypes"`
 	DryRun             *bool              `json:"dryRun"`
@@ -6478,6 +6479,29 @@ func (p *SubscribeRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["password"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Password = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Password = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Password = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Password = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Password = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Password)
+				}
+			}
+		}
 		if v, ok := d["accessToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -6533,6 +6557,13 @@ func NewSubscribeRequestFromDict(data map[string]interface{}) SubscribeRequest {
 			}
 			return core.CastString(data["roomName"])
 		}(),
+		Password: func() *string {
+			v, ok := data["password"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["password"])
+		}(),
 		AccessToken: func() *string {
 			v, ok := data["accessToken"]
 			if !ok || v == nil {
@@ -6553,6 +6584,7 @@ func (p SubscribeRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"namespaceName": p.NamespaceName,
 		"roomName":      p.RoomName,
+		"password":      p.Password,
 		"accessToken":   p.AccessToken,
 		"notificationTypes": CastNotificationTypesFromDict(
 			p.NotificationTypes,
@@ -6569,6 +6601,7 @@ type SubscribeByUserIdRequest struct {
 	DuplicationAvoider *string            `json:"duplicationAvoider"`
 	NamespaceName      *string            `json:"namespaceName"`
 	RoomName           *string            `json:"roomName"`
+	Password           *string            `json:"password"`
 	UserId             *string            `json:"userId"`
 	NotificationTypes  []NotificationType `json:"notificationTypes"`
 	TimeOffsetToken    *string            `json:"timeOffsetToken"`
@@ -6640,6 +6673,29 @@ func (p *SubscribeByUserIdRequest) UnmarshalJSON(data []byte) error {
 					p.RoomName = &strValue
 				default:
 					_ = json.Unmarshal(*v, &p.RoomName)
+				}
+			}
+		}
+		if v, ok := d["password"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Password = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Password = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Password = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Password = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Password = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Password)
 				}
 			}
 		}
@@ -6721,6 +6777,13 @@ func NewSubscribeByUserIdRequestFromDict(data map[string]interface{}) SubscribeB
 			}
 			return core.CastString(data["roomName"])
 		}(),
+		Password: func() *string {
+			v, ok := data["password"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["password"])
+		}(),
 		UserId: func() *string {
 			v, ok := data["userId"]
 			if !ok || v == nil {
@@ -6748,6 +6811,7 @@ func (p SubscribeByUserIdRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"namespaceName": p.NamespaceName,
 		"roomName":      p.RoomName,
+		"password":      p.Password,
 		"userId":        p.UserId,
 		"notificationTypes": CastNotificationTypesFromDict(
 			p.NotificationTypes,

@@ -7639,6 +7639,9 @@ func (p Gs2GuildWebSocketClient) acceptRequestAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "guild.members.tooMany" {
 				asyncResult.Err = gs2err.SetClientError(MaximumMembersReached{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "guild.blackList.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
+			}
 		}
 	}
 	callback <- AcceptRequestAsyncResult{
@@ -7750,6 +7753,9 @@ func (p Gs2GuildWebSocketClient) acceptRequestByGuildNameAsyncHandler(
 			}
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "guild.members.tooMany" {
 				asyncResult.Err = gs2err.SetClientError(MaximumMembersReached{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "guild.blackList.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
 			}
 		}
 	}
@@ -8478,6 +8484,9 @@ func (p Gs2GuildWebSocketClient) sendRequestAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "guild.sendRequests.notMeetJoinRequirements" {
 				asyncResult.Err = gs2err.SetClientError(DotMeetJoinRequirements{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "guild.blackList.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
+			}
 		}
 	}
 	callback <- SendRequestAsyncResult{
@@ -8601,6 +8610,9 @@ func (p Gs2GuildWebSocketClient) sendRequestByUserIdAsyncHandler(
 			}
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "guild.sendRequests.notMeetJoinRequirements" {
 				asyncResult.Err = gs2err.SetClientError(DotMeetJoinRequirements{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "guild.blackList.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
 			}
 		}
 	}

@@ -3639,6 +3639,18 @@ func (p Gs2ChatWebSocketClient) subscribeAsyncHandler(
 		}
 	}
 	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.allowUserIds.notInclude" {
+				asyncResult.Err = gs2err.SetClientError(NoAccessPrivileges{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.require" {
+				asyncResult.Err = gs2err.SetClientError(PasswordRequired{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.invalid" {
+				asyncResult.Err = gs2err.SetClientError(PasswordIncorrect{})
+			}
+		}
 	}
 	callback <- SubscribeAsyncResult{
 		result: &result,
@@ -3669,6 +3681,9 @@ func (p Gs2ChatWebSocketClient) SubscribeAsync(
 	}
 	if request.RoomName != nil && *request.RoomName != "" {
 		bodies["roomName"] = *request.RoomName
+	}
+	if request.Password != nil && *request.Password != "" {
+		bodies["password"] = *request.Password
 	}
 	if request.AccessToken != nil && *request.AccessToken != "" {
 		bodies["accessToken"] = *request.AccessToken
@@ -3746,6 +3761,18 @@ func (p Gs2ChatWebSocketClient) subscribeByUserIdAsyncHandler(
 		}
 	}
 	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.allowUserIds.notInclude" {
+				asyncResult.Err = gs2err.SetClientError(NoAccessPrivileges{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.require" {
+				asyncResult.Err = gs2err.SetClientError(PasswordRequired{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.invalid" {
+				asyncResult.Err = gs2err.SetClientError(PasswordIncorrect{})
+			}
+		}
 	}
 	callback <- SubscribeByUserIdAsyncResult{
 		result: &result,
@@ -3776,6 +3803,9 @@ func (p Gs2ChatWebSocketClient) SubscribeByUserIdAsync(
 	}
 	if request.RoomName != nil && *request.RoomName != "" {
 		bodies["roomName"] = *request.RoomName
+	}
+	if request.Password != nil && *request.Password != "" {
+		bodies["password"] = *request.Password
 	}
 	if request.UserId != nil && *request.UserId != "" {
 		bodies["userId"] = *request.UserId

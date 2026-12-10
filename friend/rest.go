@@ -189,6 +189,9 @@ func (p Gs2FriendRestClient) CreateNamespaceAsync(
 	if request.TransactionSettingV2 != nil {
 		bodies["transactionSettingV2"] = request.TransactionSettingV2.ToDict()
 	}
+	if request.EnableBlackListRestriction != nil {
+		bodies["enableBlackListRestriction"] = *request.EnableBlackListRestriction
+	}
 	if request.FollowScript != nil {
 		bodies["followScript"] = request.FollowScript.ToDict()
 	}
@@ -515,6 +518,9 @@ func (p Gs2FriendRestClient) UpdateNamespaceAsync(
 	}
 	if request.TransactionSettingV2 != nil {
 		bodies["transactionSettingV2"] = request.TransactionSettingV2.ToDict()
+	}
+	if request.EnableBlackListRestriction != nil {
+		bodies["enableBlackListRestriction"] = *request.EnableBlackListRestriction
 	}
 	if request.FollowScript != nil {
 		bodies["followScript"] = request.FollowScript.ToDict()
@@ -4458,6 +4464,9 @@ func followAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.followUser.targetUserId.duplicate" {
 				asyncResult.Err = gs2err.SetClientError(AlreadyFollowing{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.blackList.targetUserId.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
+			}
 		}
 		callback <- FollowAsyncResult{
 			err: asyncResult.Err,
@@ -4565,6 +4574,9 @@ func followByUserIdAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.followUser.targetUserId.duplicate" {
 				asyncResult.Err = gs2err.SetClientError(AlreadyFollowing{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.blackList.targetUserId.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
 			}
 		}
 		callback <- FollowByUserIdAsyncResult{
@@ -5953,6 +5965,9 @@ func sendRequestAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.sendFriendRequest.targetUserId.duplicate" {
 				asyncResult.Err = gs2err.SetClientError(DuplicateFriendRequest{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.blackList.targetUserId.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
+			}
 		}
 		callback <- SendRequestAsyncResult{
 			err: asyncResult.Err,
@@ -6069,6 +6084,9 @@ func sendRequestByUserIdAsyncHandler(
 			}
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.sendFriendRequest.targetUserId.duplicate" {
 				asyncResult.Err = gs2err.SetClientError(DuplicateFriendRequest{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.blackList.targetUserId.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
 			}
 		}
 		callback <- SendRequestByUserIdAsyncResult{
@@ -6815,6 +6833,9 @@ func acceptRequestAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.friend.targetUserId.duplicate" {
 				asyncResult.Err = gs2err.SetClientError(AlreadyFriend{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.blackList.targetUserId.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
+			}
 		}
 		callback <- AcceptRequestAsyncResult{
 			err: asyncResult.Err,
@@ -6922,6 +6943,9 @@ func acceptRequestByUserIdAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.friend.targetUserId.duplicate" {
 				asyncResult.Err = gs2err.SetClientError(AlreadyFriend{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.blackList.targetUserId.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
 			}
 		}
 		callback <- AcceptRequestByUserIdAsyncResult{

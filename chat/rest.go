@@ -3748,6 +3748,18 @@ func subscribeAsyncHandler(
 	asyncResult := <-internalCallback
 	var result SubscribeResult
 	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.allowUserIds.notInclude" {
+				asyncResult.Err = gs2err.SetClientError(NoAccessPrivileges{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.require" {
+				asyncResult.Err = gs2err.SetClientError(PasswordRequired{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.invalid" {
+				asyncResult.Err = gs2err.SetClientError(PasswordIncorrect{})
+			}
+		}
 		callback <- SubscribeAsyncResult{
 			err: asyncResult.Err,
 		}
@@ -3787,6 +3799,9 @@ func (p Gs2ChatRestClient) SubscribeAsync(
 
 	replacer := strings.NewReplacer()
 	var bodies = core.Bodies{}
+	if request.Password != nil && *request.Password != "" {
+		bodies["password"] = *request.Password
+	}
 	if request.NotificationTypes != nil {
 		var _notificationTypes []interface{}
 		for _, item := range request.NotificationTypes {
@@ -3857,6 +3872,18 @@ func subscribeByUserIdAsyncHandler(
 	asyncResult := <-internalCallback
 	var result SubscribeByUserIdResult
 	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.allowUserIds.notInclude" {
+				asyncResult.Err = gs2err.SetClientError(NoAccessPrivileges{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.require" {
+				asyncResult.Err = gs2err.SetClientError(PasswordRequired{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "room.password.invalid" {
+				asyncResult.Err = gs2err.SetClientError(PasswordIncorrect{})
+			}
+		}
 		callback <- SubscribeByUserIdAsyncResult{
 			err: asyncResult.Err,
 		}
@@ -3901,6 +3928,9 @@ func (p Gs2ChatRestClient) SubscribeByUserIdAsync(
 
 	replacer := strings.NewReplacer()
 	var bodies = core.Bodies{}
+	if request.Password != nil && *request.Password != "" {
+		bodies["password"] = *request.Password
+	}
 	if request.NotificationTypes != nil {
 		var _notificationTypes []interface{}
 		for _, item := range request.NotificationTypes {
