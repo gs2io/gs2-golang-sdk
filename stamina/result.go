@@ -2982,6 +2982,94 @@ func (p RecoverStaminaByUserIdResult) Pointer() *RecoverStaminaByUserIdResult {
 	return &p
 }
 
+type RecoverStaminaByRateByUserIdResult struct {
+	Item          *Stamina             `json:"item"`
+	StaminaModel  *StaminaModel        `json:"staminaModel"`
+	RecoverValue  *int32               `json:"recoverValue"`
+	OverflowValue *int32               `json:"overflowValue"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type RecoverStaminaByRateByUserIdAsyncResult struct {
+	result *RecoverStaminaByRateByUserIdResult
+	err    error
+}
+
+func NewRecoverStaminaByRateByUserIdResultFromJson(data string) RecoverStaminaByRateByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRecoverStaminaByRateByUserIdResultFromDict(dict)
+}
+
+func NewRecoverStaminaByRateByUserIdResultFromDict(data map[string]interface{}) RecoverStaminaByRateByUserIdResult {
+	return RecoverStaminaByRateByUserIdResult{
+		Item: func() *Stamina {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStaminaFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		StaminaModel: func() *StaminaModel {
+			v, ok := data["staminaModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStaminaModelFromDict(core.CastMap(data["staminaModel"])).Pointer()
+		}(),
+		RecoverValue: func() *int32 {
+			v, ok := data["recoverValue"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["recoverValue"])
+		}(),
+		OverflowValue: func() *int32 {
+			v, ok := data["overflowValue"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["overflowValue"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RecoverStaminaByRateByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"staminaModel": func() map[string]interface{} {
+			if p.StaminaModel == nil {
+				return nil
+			}
+			return p.StaminaModel.ToDict()
+		}(),
+		"recoverValue":  p.RecoverValue,
+		"overflowValue": p.OverflowValue,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RecoverStaminaByRateByUserIdResult) Pointer() *RecoverStaminaByRateByUserIdResult {
+	return &p
+}
+
 type RaiseMaxValueByUserIdResult struct {
 	Item         *Stamina             `json:"item"`
 	StaminaModel *StaminaModel        `json:"staminaModel"`
@@ -4408,6 +4496,94 @@ func (p RecoverStaminaByStampSheetResult) ToDict() map[string]interface{} {
 }
 
 func (p RecoverStaminaByStampSheetResult) Pointer() *RecoverStaminaByStampSheetResult {
+	return &p
+}
+
+type RecoverStaminaByRateByStampSheetResult struct {
+	Item          *Stamina             `json:"item"`
+	StaminaModel  *StaminaModel        `json:"staminaModel"`
+	RecoverValue  *int32               `json:"recoverValue"`
+	OverflowValue *int32               `json:"overflowValue"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type RecoverStaminaByRateByStampSheetAsyncResult struct {
+	result *RecoverStaminaByRateByStampSheetResult
+	err    error
+}
+
+func NewRecoverStaminaByRateByStampSheetResultFromJson(data string) RecoverStaminaByRateByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewRecoverStaminaByRateByStampSheetResultFromDict(dict)
+}
+
+func NewRecoverStaminaByRateByStampSheetResultFromDict(data map[string]interface{}) RecoverStaminaByRateByStampSheetResult {
+	return RecoverStaminaByRateByStampSheetResult{
+		Item: func() *Stamina {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStaminaFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		StaminaModel: func() *StaminaModel {
+			v, ok := data["staminaModel"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStaminaModelFromDict(core.CastMap(data["staminaModel"])).Pointer()
+		}(),
+		RecoverValue: func() *int32 {
+			v, ok := data["recoverValue"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["recoverValue"])
+		}(),
+		OverflowValue: func() *int32 {
+			v, ok := data["overflowValue"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["overflowValue"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p RecoverStaminaByRateByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"staminaModel": func() map[string]interface{} {
+			if p.StaminaModel == nil {
+				return nil
+			}
+			return p.StaminaModel.ToDict()
+		}(),
+		"recoverValue":  p.RecoverValue,
+		"overflowValue": p.OverflowValue,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p RecoverStaminaByRateByStampSheetResult) Pointer() *RecoverStaminaByRateByStampSheetResult {
 	return &p
 }
 

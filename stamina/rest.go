@@ -5209,6 +5209,116 @@ func (p Gs2StaminaRestClient) RecoverStaminaByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func recoverStaminaByRateByUserIdAsyncHandler(
+	client Gs2StaminaRestClient,
+	job *core.NetworkJob,
+	callback chan<- RecoverStaminaByRateByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RecoverStaminaByRateByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RecoverStaminaByRateByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- RecoverStaminaByRateByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RecoverStaminaByRateByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RecoverStaminaByRateByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StaminaRestClient) RecoverStaminaByRateByUserIdAsync(
+	request *RecoverStaminaByRateByUserIdRequest,
+	callback chan<- RecoverStaminaByRateByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/stamina/{staminaName}/recover/rate"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.StaminaName != nil && *request.StaminaName != "" {
+		path = strings.ReplaceAll(path, "{staminaName}", core.ToString(*request.StaminaName))
+	} else {
+		path = strings.ReplaceAll(path, "{staminaName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.RecoverRate != nil {
+		bodies["recoverRate"] = *request.RecoverRate
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go recoverStaminaByRateByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("stamina", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StaminaRestClient) RecoverStaminaByRateByUserId(
+	request *RecoverStaminaByRateByUserIdRequest,
+) (*RecoverStaminaByRateByUserIdResult, error) {
+	callback := make(chan RecoverStaminaByRateByUserIdAsyncResult, 1)
+	go p.RecoverStaminaByRateByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func raiseMaxValueByUserIdAsyncHandler(
 	client Gs2StaminaRestClient,
 	job *core.NetworkJob,
@@ -7544,6 +7654,98 @@ func (p Gs2StaminaRestClient) RecoverStaminaByStampSheet(
 ) (*RecoverStaminaByStampSheetResult, error) {
 	callback := make(chan RecoverStaminaByStampSheetAsyncResult, 1)
 	go p.RecoverStaminaByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func recoverStaminaByRateByStampSheetAsyncHandler(
+	client Gs2StaminaRestClient,
+	job *core.NetworkJob,
+	callback chan<- RecoverStaminaByRateByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RecoverStaminaByRateByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RecoverStaminaByRateByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- RecoverStaminaByRateByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RecoverStaminaByRateByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RecoverStaminaByRateByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StaminaRestClient) RecoverStaminaByRateByStampSheetAsync(
+	request *RecoverStaminaByRateByStampSheetRequest,
+	callback chan<- RecoverStaminaByRateByStampSheetAsyncResult,
+) {
+	path := "/stamina/recover/rate"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go recoverStaminaByRateByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("stamina", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StaminaRestClient) RecoverStaminaByRateByStampSheet(
+	request *RecoverStaminaByRateByStampSheetRequest,
+) (*RecoverStaminaByRateByStampSheetResult, error) {
+	callback := make(chan RecoverStaminaByRateByStampSheetAsyncResult, 1)
+	go p.RecoverStaminaByRateByStampSheetAsync(
 		request,
 		callback,
 	)

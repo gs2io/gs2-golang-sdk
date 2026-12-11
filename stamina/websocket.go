@@ -4984,6 +4984,109 @@ func (p Gs2StaminaWebSocketClient) RecoverStaminaByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2StaminaWebSocketClient) recoverStaminaByRateByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RecoverStaminaByRateByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RecoverStaminaByRateByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RecoverStaminaByRateByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RecoverStaminaByRateByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RecoverStaminaByRateByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StaminaWebSocketClient) RecoverStaminaByRateByUserIdAsync(
+	request *RecoverStaminaByRateByUserIdRequest,
+	callback chan<- RecoverStaminaByRateByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "stamina",
+			"component":   "stamina",
+			"function":    "recoverStaminaByRateByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.StaminaName != nil && *request.StaminaName != "" {
+		bodies["staminaName"] = *request.StaminaName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.RecoverRate != nil {
+		bodies["recoverRate"] = *request.RecoverRate
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.recoverStaminaByRateByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StaminaWebSocketClient) RecoverStaminaByRateByUserId(
+	request *RecoverStaminaByRateByUserIdRequest,
+) (*RecoverStaminaByRateByUserIdResult, error) {
+	callback := make(chan RecoverStaminaByRateByUserIdAsyncResult, 1)
+	go p.RecoverStaminaByRateByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2StaminaWebSocketClient) raiseMaxValueByUserIdAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- RaiseMaxValueByUserIdAsyncResult,
@@ -7203,6 +7306,97 @@ func (p Gs2StaminaWebSocketClient) RecoverStaminaByStampSheet(
 ) (*RecoverStaminaByStampSheetResult, error) {
 	callback := make(chan RecoverStaminaByStampSheetAsyncResult, 1)
 	go p.RecoverStaminaByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2StaminaWebSocketClient) recoverStaminaByRateByStampSheetAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RecoverStaminaByRateByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RecoverStaminaByRateByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RecoverStaminaByRateByStampSheetResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RecoverStaminaByRateByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RecoverStaminaByRateByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StaminaWebSocketClient) RecoverStaminaByRateByStampSheetAsync(
+	request *RecoverStaminaByRateByStampSheetRequest,
+	callback chan<- RecoverStaminaByRateByStampSheetAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "stamina",
+			"component":   "stamina",
+			"function":    "recoverStaminaByRateByStampSheet",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.recoverStaminaByRateByStampSheetAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StaminaWebSocketClient) RecoverStaminaByRateByStampSheet(
+	request *RecoverStaminaByRateByStampSheetRequest,
+) (*RecoverStaminaByRateByStampSheetResult, error) {
+	callback := make(chan RecoverStaminaByRateByStampSheetAsyncResult, 1)
+	go p.RecoverStaminaByRateByStampSheetAsync(
 		request,
 		callback,
 	)
