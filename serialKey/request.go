@@ -2167,6 +2167,156 @@ func (p IssueRequest) Pointer() *IssueRequest {
 	return &p
 }
 
+type InvalidateIssueJobRequest struct {
+	ContextStack      *string `json:"contextStack"`
+	NamespaceName     *string `json:"namespaceName"`
+	CampaignModelName *string `json:"campaignModelName"`
+	IssueJobName      *string `json:"issueJobName"`
+	DryRun            *bool   `json:"dryRun"`
+}
+
+func (p *InvalidateIssueJobRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = InvalidateIssueJobRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = InvalidateIssueJobRequest{}
+	} else {
+		*p = InvalidateIssueJobRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["campaignModelName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.CampaignModelName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.CampaignModelName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.CampaignModelName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.CampaignModelName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.CampaignModelName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.CampaignModelName)
+				}
+			}
+		}
+		if v, ok := d["issueJobName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.IssueJobName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.IssueJobName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.IssueJobName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.IssueJobName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.IssueJobName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.IssueJobName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewInvalidateIssueJobRequestFromJson(data string) (InvalidateIssueJobRequest, error) {
+	req := InvalidateIssueJobRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return InvalidateIssueJobRequest{}, err
+	}
+	return req, nil
+}
+
+func NewInvalidateIssueJobRequestFromDict(data map[string]interface{}) InvalidateIssueJobRequest {
+	return InvalidateIssueJobRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		CampaignModelName: func() *string {
+			v, ok := data["campaignModelName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["campaignModelName"])
+		}(),
+		IssueJobName: func() *string {
+			v, ok := data["issueJobName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["issueJobName"])
+		}(),
+	}
+}
+
+func (p InvalidateIssueJobRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":     p.NamespaceName,
+		"campaignModelName": p.CampaignModelName,
+		"issueJobName":      p.IssueJobName,
+	}
+}
+
+func (p InvalidateIssueJobRequest) Pointer() *InvalidateIssueJobRequest {
+	return &p
+}
+
 type DescribeSerialKeysRequest struct {
 	ContextStack      *string `json:"contextStack"`
 	NamespaceName     *string `json:"namespaceName"`
@@ -3755,6 +3905,242 @@ func (p RevertUseByUserIdRequest) ToDict() map[string]interface{} {
 }
 
 func (p RevertUseByUserIdRequest) Pointer() *RevertUseByUserIdRequest {
+	return &p
+}
+
+type InvalidateSerialKeyRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	Code          *string `json:"code"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *InvalidateSerialKeyRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = InvalidateSerialKeyRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = InvalidateSerialKeyRequest{}
+	} else {
+		*p = InvalidateSerialKeyRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["code"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Code = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Code = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Code = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Code = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Code = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Code)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewInvalidateSerialKeyRequestFromJson(data string) (InvalidateSerialKeyRequest, error) {
+	req := InvalidateSerialKeyRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return InvalidateSerialKeyRequest{}, err
+	}
+	return req, nil
+}
+
+func NewInvalidateSerialKeyRequestFromDict(data map[string]interface{}) InvalidateSerialKeyRequest {
+	return InvalidateSerialKeyRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		Code: func() *string {
+			v, ok := data["code"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["code"])
+		}(),
+	}
+}
+
+func (p InvalidateSerialKeyRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"code":          p.Code,
+	}
+}
+
+func (p InvalidateSerialKeyRequest) Pointer() *InvalidateSerialKeyRequest {
+	return &p
+}
+
+type ActivateSerialKeyRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	Code          *string `json:"code"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *ActivateSerialKeyRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = ActivateSerialKeyRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = ActivateSerialKeyRequest{}
+	} else {
+		*p = ActivateSerialKeyRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["code"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Code = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Code = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Code = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Code = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Code = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Code)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewActivateSerialKeyRequestFromJson(data string) (ActivateSerialKeyRequest, error) {
+	req := ActivateSerialKeyRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return ActivateSerialKeyRequest{}, err
+	}
+	return req, nil
+}
+
+func NewActivateSerialKeyRequestFromDict(data map[string]interface{}) ActivateSerialKeyRequest {
+	return ActivateSerialKeyRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		Code: func() *string {
+			v, ok := data["code"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["code"])
+		}(),
+	}
+}
+
+func (p ActivateSerialKeyRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"code":          p.Code,
+	}
+}
+
+func (p ActivateSerialKeyRequest) Pointer() *ActivateSerialKeyRequest {
 	return &p
 }
 

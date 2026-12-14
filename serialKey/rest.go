@@ -1663,6 +1663,107 @@ func (p Gs2SerialKeyRestClient) Issue(
 	return asyncResult.result, asyncResult.err
 }
 
+func invalidateIssueJobAsyncHandler(
+	client Gs2SerialKeyRestClient,
+	job *core.NetworkJob,
+	callback chan<- InvalidateIssueJobAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- InvalidateIssueJobAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result InvalidateIssueJobResult
+	if asyncResult.Err != nil {
+		callback <- InvalidateIssueJobAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- InvalidateIssueJobAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- InvalidateIssueJobAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyRestClient) InvalidateIssueJobAsync(
+	request *InvalidateIssueJobRequest,
+	callback chan<- InvalidateIssueJobAsyncResult,
+) {
+	path := "/{namespaceName}/campaign/{campaignModelName}/issue/{issueJobName}/invalidate"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.CampaignModelName != nil && *request.CampaignModelName != "" {
+		path = strings.ReplaceAll(path, "{campaignModelName}", core.ToString(*request.CampaignModelName))
+	} else {
+		path = strings.ReplaceAll(path, "{campaignModelName}", "null")
+	}
+	if request.IssueJobName != nil && *request.IssueJobName != "" {
+		path = strings.ReplaceAll(path, "{issueJobName}", core.ToString(*request.IssueJobName))
+	} else {
+		path = strings.ReplaceAll(path, "{issueJobName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go invalidateIssueJobAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("serial-key", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyRestClient) InvalidateIssueJob(
+	request *InvalidateIssueJobRequest,
+) (*InvalidateIssueJobResult, error) {
+	callback := make(chan InvalidateIssueJobAsyncResult, 1)
+	go p.InvalidateIssueJobAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func describeSerialKeysAsyncHandler(
 	client Gs2SerialKeyRestClient,
 	job *core.NetworkJob,
@@ -2604,6 +2705,216 @@ func (p Gs2SerialKeyRestClient) RevertUseByUserId(
 ) (*RevertUseByUserIdResult, error) {
 	callback := make(chan RevertUseByUserIdAsyncResult, 1)
 	go p.RevertUseByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func invalidateSerialKeyAsyncHandler(
+	client Gs2SerialKeyRestClient,
+	job *core.NetworkJob,
+	callback chan<- InvalidateSerialKeyAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- InvalidateSerialKeyAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result InvalidateSerialKeyResult
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.status.invalid" {
+				asyncResult.Err = gs2err.SetClientError(AlreadyUsed{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
+				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
+			}
+		}
+		callback <- InvalidateSerialKeyAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- InvalidateSerialKeyAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- InvalidateSerialKeyAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyRestClient) InvalidateSerialKeyAsync(
+	request *InvalidateSerialKeyRequest,
+	callback chan<- InvalidateSerialKeyAsyncResult,
+) {
+	path := "/{namespaceName}/serialKey/{code}/invalidate"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.Code != nil && *request.Code != "" {
+		path = strings.ReplaceAll(path, "{code}", core.ToString(*request.Code))
+	} else {
+		path = strings.ReplaceAll(path, "{code}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go invalidateSerialKeyAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("serial-key", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyRestClient) InvalidateSerialKey(
+	request *InvalidateSerialKeyRequest,
+) (*InvalidateSerialKeyResult, error) {
+	callback := make(chan InvalidateSerialKeyAsyncResult, 1)
+	go p.InvalidateSerialKeyAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func activateSerialKeyAsyncHandler(
+	client Gs2SerialKeyRestClient,
+	job *core.NetworkJob,
+	callback chan<- ActivateSerialKeyAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- ActivateSerialKeyAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result ActivateSerialKeyResult
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.status.invalid" {
+				asyncResult.Err = gs2err.SetClientError(AlreadyUsed{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
+				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
+			}
+		}
+		callback <- ActivateSerialKeyAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- ActivateSerialKeyAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- ActivateSerialKeyAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyRestClient) ActivateSerialKeyAsync(
+	request *ActivateSerialKeyRequest,
+	callback chan<- ActivateSerialKeyAsyncResult,
+) {
+	path := "/{namespaceName}/serialKey/{code}/activate"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.Code != nil && *request.Code != "" {
+		path = strings.ReplaceAll(path, "{code}", core.ToString(*request.Code))
+	} else {
+		path = strings.ReplaceAll(path, "{code}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go activateSerialKeyAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("serial-key", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyRestClient) ActivateSerialKey(
+	request *ActivateSerialKeyRequest,
+) (*ActivateSerialKeyResult, error) {
+	callback := make(chan ActivateSerialKeyAsyncResult, 1)
+	go p.ActivateSerialKeyAsync(
 		request,
 		callback,
 	)

@@ -1605,6 +1605,100 @@ func (p Gs2SerialKeyWebSocketClient) Issue(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2SerialKeyWebSocketClient) invalidateIssueJobAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- InvalidateIssueJobAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- InvalidateIssueJobAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result InvalidateIssueJobResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- InvalidateIssueJobAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- InvalidateIssueJobAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyWebSocketClient) InvalidateIssueJobAsync(
+	request *InvalidateIssueJobRequest,
+	callback chan<- InvalidateIssueJobAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "serial_key",
+			"component":   "issueJob",
+			"function":    "invalidateIssueJob",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.CampaignModelName != nil && *request.CampaignModelName != "" {
+		bodies["campaignModelName"] = *request.CampaignModelName
+	}
+	if request.IssueJobName != nil && *request.IssueJobName != "" {
+		bodies["issueJobName"] = *request.IssueJobName
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.invalidateIssueJobAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyWebSocketClient) InvalidateIssueJob(
+	request *InvalidateIssueJobRequest,
+) (*InvalidateIssueJobResult, error) {
+	callback := make(chan InvalidateIssueJobAsyncResult, 1)
+	go p.InvalidateIssueJobAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2SerialKeyWebSocketClient) describeSerialKeysAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- DescribeSerialKeysAsyncResult,
@@ -2507,6 +2601,206 @@ func (p Gs2SerialKeyWebSocketClient) RevertUseByUserId(
 ) (*RevertUseByUserIdResult, error) {
 	callback := make(chan RevertUseByUserIdAsyncResult, 1)
 	go p.RevertUseByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2SerialKeyWebSocketClient) invalidateSerialKeyAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- InvalidateSerialKeyAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- InvalidateSerialKeyAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result InvalidateSerialKeyResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- InvalidateSerialKeyAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.status.invalid" {
+				asyncResult.Err = gs2err.SetClientError(AlreadyUsed{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
+				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
+			}
+		}
+	}
+	callback <- InvalidateSerialKeyAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyWebSocketClient) InvalidateSerialKeyAsync(
+	request *InvalidateSerialKeyRequest,
+	callback chan<- InvalidateSerialKeyAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "serial_key",
+			"component":   "serialKey",
+			"function":    "invalidateSerialKey",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.Code != nil && *request.Code != "" {
+		bodies["code"] = *request.Code
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.invalidateSerialKeyAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyWebSocketClient) InvalidateSerialKey(
+	request *InvalidateSerialKeyRequest,
+) (*InvalidateSerialKeyResult, error) {
+	callback := make(chan InvalidateSerialKeyAsyncResult, 1)
+	go p.InvalidateSerialKeyAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2SerialKeyWebSocketClient) activateSerialKeyAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- ActivateSerialKeyAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- ActivateSerialKeyAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result ActivateSerialKeyResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- ActivateSerialKeyAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.status.invalid" {
+				asyncResult.Err = gs2err.SetClientError(AlreadyUsed{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
+				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
+			}
+		}
+	}
+	callback <- ActivateSerialKeyAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyWebSocketClient) ActivateSerialKeyAsync(
+	request *ActivateSerialKeyRequest,
+	callback chan<- ActivateSerialKeyAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "serial_key",
+			"component":   "serialKey",
+			"function":    "activateSerialKey",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.Code != nil && *request.Code != "" {
+		bodies["code"] = *request.Code
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.activateSerialKeyAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyWebSocketClient) ActivateSerialKey(
+	request *ActivateSerialKeyRequest,
+) (*ActivateSerialKeyResult, error) {
+	callback := make(chan ActivateSerialKeyAsyncResult, 1)
+	go p.ActivateSerialKeyAsync(
 		request,
 		callback,
 	)

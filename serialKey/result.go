@@ -912,6 +912,62 @@ func (p IssueResult) Pointer() *IssueResult {
 	return &p
 }
 
+type InvalidateIssueJobResult struct {
+	Item     *IssueJob            `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type InvalidateIssueJobAsyncResult struct {
+	result *InvalidateIssueJobResult
+	err    error
+}
+
+func NewInvalidateIssueJobResultFromJson(data string) InvalidateIssueJobResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewInvalidateIssueJobResultFromDict(dict)
+}
+
+func NewInvalidateIssueJobResultFromDict(data map[string]interface{}) InvalidateIssueJobResult {
+	return InvalidateIssueJobResult{
+		Item: func() *IssueJob {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewIssueJobFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p InvalidateIssueJobResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p InvalidateIssueJobResult) Pointer() *InvalidateIssueJobResult {
+	return &p
+}
+
 type DescribeSerialKeysResult struct {
 	Items         []SerialKey          `json:"items"`
 	NextPageToken *string              `json:"nextPageToken"`
@@ -1517,6 +1573,118 @@ func (p RevertUseByUserIdResult) ToDict() map[string]interface{} {
 }
 
 func (p RevertUseByUserIdResult) Pointer() *RevertUseByUserIdResult {
+	return &p
+}
+
+type InvalidateSerialKeyResult struct {
+	Item     *SerialKey           `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type InvalidateSerialKeyAsyncResult struct {
+	result *InvalidateSerialKeyResult
+	err    error
+}
+
+func NewInvalidateSerialKeyResultFromJson(data string) InvalidateSerialKeyResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewInvalidateSerialKeyResultFromDict(dict)
+}
+
+func NewInvalidateSerialKeyResultFromDict(data map[string]interface{}) InvalidateSerialKeyResult {
+	return InvalidateSerialKeyResult{
+		Item: func() *SerialKey {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewSerialKeyFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p InvalidateSerialKeyResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p InvalidateSerialKeyResult) Pointer() *InvalidateSerialKeyResult {
+	return &p
+}
+
+type ActivateSerialKeyResult struct {
+	Item     *SerialKey           `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type ActivateSerialKeyAsyncResult struct {
+	result *ActivateSerialKeyResult
+	err    error
+}
+
+func NewActivateSerialKeyResultFromJson(data string) ActivateSerialKeyResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewActivateSerialKeyResultFromDict(dict)
+}
+
+func NewActivateSerialKeyResultFromDict(data map[string]interface{}) ActivateSerialKeyResult {
+	return ActivateSerialKeyResult{
+		Item: func() *SerialKey {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewSerialKeyFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p ActivateSerialKeyResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p ActivateSerialKeyResult) Pointer() *ActivateSerialKeyResult {
 	return &p
 }
 
