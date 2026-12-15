@@ -154,9 +154,10 @@ func (p DescribeNamespacesRequest) Pointer() *DescribeNamespacesRequest {
 }
 
 type CreateNamespaceRequest struct {
-	ContextStack *string `json:"contextStack"`
-	Name         *string `json:"name"`
-	Description  *string `json:"description"`
+	ContextStack   *string         `json:"contextStack"`
+	Name           *string         `json:"name"`
+	Description    *string         `json:"description"`
+	LockoutSetting *LockoutSetting `json:"lockoutSetting"`
 	// Deprecated: should not be used
 	TransactionSetting   *TransactionSetting   `json:"transactionSetting"`
 	TransactionSettingV2 *TransactionSettingV2 `json:"transactionSettingV2"`
@@ -232,6 +233,9 @@ func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["lockoutSetting"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.LockoutSetting)
+		}
 		if v, ok := d["transactionSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSetting)
 		}
@@ -270,6 +274,13 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 			}
 			return core.CastString(data["description"])
 		}(),
+		LockoutSetting: func() *LockoutSetting {
+			v, ok := data["lockoutSetting"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLockoutSettingFromDict(core.CastMap(data["lockoutSetting"])).Pointer()
+		}(),
 		TransactionSetting: func() *TransactionSetting {
 			v, ok := data["transactionSetting"]
 			if !ok || v == nil {
@@ -298,6 +309,12 @@ func (p CreateNamespaceRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"name":        p.Name,
 		"description": p.Description,
+		"lockoutSetting": func() map[string]interface{} {
+			if p.LockoutSetting == nil {
+				return nil
+			}
+			return p.LockoutSetting.ToDict()
+		}(),
 		"transactionSetting": func() map[string]interface{} {
 			if p.TransactionSetting == nil {
 				return nil
@@ -496,9 +513,10 @@ func (p GetNamespaceRequest) Pointer() *GetNamespaceRequest {
 }
 
 type UpdateNamespaceRequest struct {
-	ContextStack  *string `json:"contextStack"`
-	NamespaceName *string `json:"namespaceName"`
-	Description   *string `json:"description"`
+	ContextStack   *string         `json:"contextStack"`
+	NamespaceName  *string         `json:"namespaceName"`
+	Description    *string         `json:"description"`
+	LockoutSetting *LockoutSetting `json:"lockoutSetting"`
 	// Deprecated: should not be used
 	TransactionSetting   *TransactionSetting   `json:"transactionSetting"`
 	TransactionSettingV2 *TransactionSettingV2 `json:"transactionSettingV2"`
@@ -574,6 +592,9 @@ func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["lockoutSetting"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.LockoutSetting)
+		}
 		if v, ok := d["transactionSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSetting)
 		}
@@ -612,6 +633,13 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 			}
 			return core.CastString(data["description"])
 		}(),
+		LockoutSetting: func() *LockoutSetting {
+			v, ok := data["lockoutSetting"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLockoutSettingFromDict(core.CastMap(data["lockoutSetting"])).Pointer()
+		}(),
 		TransactionSetting: func() *TransactionSetting {
 			v, ok := data["transactionSetting"]
 			if !ok || v == nil {
@@ -640,6 +668,12 @@ func (p UpdateNamespaceRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"namespaceName": p.NamespaceName,
 		"description":   p.Description,
+		"lockoutSetting": func() map[string]interface{} {
+			if p.LockoutSetting == nil {
+				return nil
+			}
+			return p.LockoutSetting.ToDict()
+		}(),
 		"transactionSetting": func() map[string]interface{} {
 			if p.TransactionSetting == nil {
 				return nil

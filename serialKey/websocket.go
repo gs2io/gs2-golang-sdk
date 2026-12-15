@@ -184,6 +184,9 @@ func (p Gs2SerialKeyWebSocketClient) CreateNamespaceAsync(
 	if request.Description != nil && *request.Description != "" {
 		bodies["description"] = *request.Description
 	}
+	if request.LockoutSetting != nil {
+		bodies["lockoutSetting"] = request.LockoutSetting.ToDict()
+	}
 	if request.TransactionSetting != nil {
 		bodies["transactionSetting"] = request.TransactionSetting.ToDict()
 	}
@@ -459,6 +462,9 @@ func (p Gs2SerialKeyWebSocketClient) UpdateNamespaceAsync(
 	}
 	if request.Description != nil && *request.Description != "" {
 		bodies["description"] = *request.Description
+	}
+	if request.LockoutSetting != nil {
+		bodies["lockoutSetting"] = request.LockoutSetting.ToDict()
 	}
 	if request.TransactionSetting != nil {
 		bodies["transactionSetting"] = request.TransactionSetting.ToDict()
@@ -2106,6 +2112,12 @@ func (p Gs2SerialKeyWebSocketClient) verifyCodeAsyncHandler(
 		}
 	}
 	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.failedAttempt.locked" {
+				asyncResult.Err = gs2err.SetClientError(TooManyFailedAttempts{})
+			}
+		}
 	}
 	callback <- VerifyCodeAsyncResult{
 		result: &result,
@@ -2212,6 +2224,12 @@ func (p Gs2SerialKeyWebSocketClient) verifyCodeByUserIdAsyncHandler(
 		}
 	}
 	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.failedAttempt.locked" {
+				asyncResult.Err = gs2err.SetClientError(TooManyFailedAttempts{})
+			}
+		}
 	}
 	callback <- VerifyCodeByUserIdAsyncResult{
 		result: &result,
@@ -2326,6 +2344,9 @@ func (p Gs2SerialKeyWebSocketClient) useAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
 				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.failedAttempt.locked" {
+				asyncResult.Err = gs2err.SetClientError(TooManyFailedAttempts{})
+			}
 		}
 	}
 	callback <- UseAsyncResult{
@@ -2434,6 +2455,9 @@ func (p Gs2SerialKeyWebSocketClient) useByUserIdAsyncHandler(
 			}
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
 				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.failedAttempt.locked" {
+				asyncResult.Err = gs2err.SetClientError(TooManyFailedAttempts{})
 			}
 		}
 	}

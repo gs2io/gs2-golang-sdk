@@ -24,9 +24,10 @@ import (
 )
 
 type Namespace struct {
-	NamespaceId *string `json:"namespaceId"`
-	Name        *string `json:"name"`
-	Description *string `json:"description"`
+	NamespaceId    *string         `json:"namespaceId"`
+	Name           *string         `json:"name"`
+	Description    *string         `json:"description"`
+	LockoutSetting *LockoutSetting `json:"lockoutSetting"`
 	// Deprecated: should not be used
 	TransactionSetting   *TransactionSetting   `json:"transactionSetting"`
 	TransactionSettingV2 *TransactionSettingV2 `json:"transactionSettingV2"`
@@ -127,6 +128,9 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["lockoutSetting"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.LockoutSetting)
+		}
 		if v, ok := d["transactionSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSetting)
 		}
@@ -177,6 +181,13 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 				return nil
 			}
 			return core.CastString(data["description"])
+		}(),
+		LockoutSetting: func() *LockoutSetting {
+			v, ok := data["lockoutSetting"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewLockoutSettingFromDict(core.CastMap(data["lockoutSetting"])).Pointer()
 		}(),
 		TransactionSetting: func() *TransactionSetting {
 			v, ok := data["transactionSetting"]
@@ -233,6 +244,14 @@ func (p Namespace) ToDict() map[string]interface{} {
 	}
 	if p.Description != nil {
 		m["description"] = p.Description
+	}
+	if p.LockoutSetting != nil {
+		m["lockoutSetting"] = func() map[string]interface{} {
+			if p.LockoutSetting == nil {
+				return nil
+			}
+			return p.LockoutSetting.ToDict()
+		}()
 	}
 	if p.TransactionSetting != nil {
 		m["transactionSetting"] = func() map[string]interface{} {
@@ -1569,6 +1588,113 @@ func CastCurrentCampaignMasters(data []interface{}) []CurrentCampaignMaster {
 }
 
 func CastCurrentCampaignMastersFromDict(data []CurrentCampaignMaster) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type LockoutSetting struct {
+	MaxFailedAttempts     *int32 `json:"maxFailedAttempts"`
+	CountingPeriodMinutes *int32 `json:"countingPeriodMinutes"`
+	LockoutMinutes        *int32 `json:"lockoutMinutes"`
+}
+
+func (p *LockoutSetting) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = LockoutSetting{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = LockoutSetting{}
+	} else {
+		*p = LockoutSetting{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["maxFailedAttempts"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.MaxFailedAttempts)
+		}
+		if v, ok := d["countingPeriodMinutes"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CountingPeriodMinutes)
+		}
+		if v, ok := d["lockoutMinutes"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.LockoutMinutes)
+		}
+	}
+	return nil
+}
+
+func NewLockoutSettingFromJson(data string) LockoutSetting {
+	req := LockoutSetting{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewLockoutSettingFromDict(data map[string]interface{}) LockoutSetting {
+	return LockoutSetting{
+		MaxFailedAttempts: func() *int32 {
+			v, ok := data["maxFailedAttempts"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["maxFailedAttempts"])
+		}(),
+		CountingPeriodMinutes: func() *int32 {
+			v, ok := data["countingPeriodMinutes"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["countingPeriodMinutes"])
+		}(),
+		LockoutMinutes: func() *int32 {
+			v, ok := data["lockoutMinutes"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["lockoutMinutes"])
+		}(),
+	}
+}
+
+func (p LockoutSetting) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.MaxFailedAttempts != nil {
+		m["maxFailedAttempts"] = p.MaxFailedAttempts
+	}
+	if p.CountingPeriodMinutes != nil {
+		m["countingPeriodMinutes"] = p.CountingPeriodMinutes
+	}
+	if p.LockoutMinutes != nil {
+		m["lockoutMinutes"] = p.LockoutMinutes
+	}
+	return m
+}
+
+func (p LockoutSetting) Pointer() *LockoutSetting {
+	return &p
+}
+
+func CastLockoutSettings(data []interface{}) []LockoutSetting {
+	v := make([]LockoutSetting, 0)
+	for _, d := range data {
+		v = append(v, NewLockoutSettingFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastLockoutSettingsFromDict(data []LockoutSetting) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())

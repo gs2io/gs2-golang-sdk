@@ -184,6 +184,9 @@ func (p Gs2SerialKeyRestClient) CreateNamespaceAsync(
 	if request.Description != nil && *request.Description != "" {
 		bodies["description"] = *request.Description
 	}
+	if request.LockoutSetting != nil {
+		bodies["lockoutSetting"] = request.LockoutSetting.ToDict()
+	}
 	if request.TransactionSetting != nil {
 		bodies["transactionSetting"] = request.TransactionSetting.ToDict()
 	}
@@ -468,6 +471,9 @@ func (p Gs2SerialKeyRestClient) UpdateNamespaceAsync(
 	var bodies = core.Bodies{}
 	if request.Description != nil && *request.Description != "" {
 		bodies["description"] = *request.Description
+	}
+	if request.LockoutSetting != nil {
+		bodies["lockoutSetting"] = request.LockoutSetting.ToDict()
 	}
 	if request.TransactionSetting != nil {
 		bodies["transactionSetting"] = request.TransactionSetting.ToDict()
@@ -2187,6 +2193,12 @@ func verifyCodeAsyncHandler(
 	asyncResult := <-internalCallback
 	var result VerifyCodeResult
 	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.failedAttempt.locked" {
+				asyncResult.Err = gs2err.SetClientError(TooManyFailedAttempts{})
+			}
+		}
 		callback <- VerifyCodeAsyncResult{
 			err: asyncResult.Err,
 		}
@@ -2293,6 +2305,12 @@ func verifyCodeByUserIdAsyncHandler(
 	asyncResult := <-internalCallback
 	var result VerifyCodeByUserIdResult
 	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.failedAttempt.locked" {
+				asyncResult.Err = gs2err.SetClientError(TooManyFailedAttempts{})
+			}
+		}
 		callback <- VerifyCodeByUserIdAsyncResult{
 			err: asyncResult.Err,
 		}
@@ -2412,6 +2430,9 @@ func useAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
 				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.failedAttempt.locked" {
+				asyncResult.Err = gs2err.SetClientError(TooManyFailedAttempts{})
+			}
 		}
 		callback <- UseAsyncResult{
 			err: asyncResult.Err,
@@ -2520,6 +2541,9 @@ func useByUserIdAsyncHandler(
 			}
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
 				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.failedAttempt.locked" {
+				asyncResult.Err = gs2err.SetClientError(TooManyFailedAttempts{})
 			}
 		}
 		callback <- UseByUserIdAsyncResult{

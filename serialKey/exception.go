@@ -37,3 +37,14 @@ func (p CodeNotFound) Type() string {
 func (p CodeNotFound) Code() string {
 	return "code.code.notFound"
 }
+
+type TooManyFailedAttempts struct {
+}
+
+func (p TooManyFailedAttempts) Type() string {
+	return "SerialKeyTooManyFailedAttempts"
+}
+
+func (p TooManyFailedAttempts) Code() string {
+	return "code.failedAttempt.locked"
+}
