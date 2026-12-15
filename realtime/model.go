@@ -438,6 +438,7 @@ type Room struct {
 	RoomId              *string   `json:"roomId"`
 	Name                *string   `json:"name"`
 	IpAddress           *string   `json:"ipAddress"`
+	HostName            *string   `json:"hostName"`
 	Port                *int32    `json:"port"`
 	EncryptionKey       *string   `json:"encryptionKey"`
 	NotificationUserIds []*string `json:"notificationUserIds"`
@@ -537,6 +538,29 @@ func (p *Room) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["hostName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.HostName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.HostName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.HostName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.HostName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.HostName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.HostName)
+				}
+			}
+		}
 		if v, ok := d["port"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Port)
 		}
@@ -631,6 +655,13 @@ func NewRoomFromDict(data map[string]interface{}) Room {
 			}
 			return core.CastString(data["ipAddress"])
 		}(),
+		HostName: func() *string {
+			v, ok := data["hostName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["hostName"])
+		}(),
 		Port: func() *int32 {
 			v, ok := data["port"]
 			if !ok || v == nil {
@@ -686,6 +717,9 @@ func (p Room) ToDict() map[string]interface{} {
 	}
 	if p.IpAddress != nil {
 		m["ipAddress"] = p.IpAddress
+	}
+	if p.HostName != nil {
+		m["hostName"] = p.HostName
 	}
 	if p.Port != nil {
 		m["port"] = p.Port
