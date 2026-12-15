@@ -1538,6 +1538,62 @@ func (p ReportByUserIdResult) Pointer() *ReportByUserIdResult {
 	return &p
 }
 
+type DeleteStatusResult struct {
+	Item     *Status              `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type DeleteStatusAsyncResult struct {
+	result *DeleteStatusResult
+	err    error
+}
+
+func NewDeleteStatusResultFromJson(data string) DeleteStatusResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDeleteStatusResultFromDict(dict)
+}
+
+func NewDeleteStatusResultFromDict(data map[string]interface{}) DeleteStatusResult {
+	return DeleteStatusResult{
+		Item: func() *Status {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DeleteStatusResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DeleteStatusResult) Pointer() *DeleteStatusResult {
+	return &p
+}
+
 type DeleteStatusByUserIdResult struct {
 	Item     *Status              `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`

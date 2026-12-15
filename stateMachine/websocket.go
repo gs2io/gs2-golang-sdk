@@ -205,6 +205,9 @@ func (p Gs2StateMachineWebSocketClient) CreateNamespaceAsync(
 	if request.LowestStateMachineVersion != nil {
 		bodies["lowestStateMachineVersion"] = *request.LowestStateMachineVersion
 	}
+	if request.AllowDeleteStatus != nil {
+		bodies["allowDeleteStatus"] = *request.AllowDeleteStatus
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -495,6 +498,9 @@ func (p Gs2StateMachineWebSocketClient) UpdateNamespaceAsync(
 	}
 	if request.LowestStateMachineVersion != nil {
 		bodies["lowestStateMachineVersion"] = *request.LowestStateMachineVersion
+	}
+	if request.AllowDeleteStatus != nil {
+		bodies["allowDeleteStatus"] = *request.AllowDeleteStatus
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
@@ -2736,6 +2742,106 @@ func (p Gs2StateMachineWebSocketClient) ReportByUserId(
 ) (*ReportByUserIdResult, error) {
 	callback := make(chan ReportByUserIdAsyncResult, 1)
 	go p.ReportByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2StateMachineWebSocketClient) deleteStatusAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DeleteStatusAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteStatusAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteStatusResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteStatusAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DeleteStatusAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StateMachineWebSocketClient) DeleteStatusAsync(
+	request *DeleteStatusRequest,
+	callback chan<- DeleteStatusAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "state_machine",
+			"component":   "status",
+			"function":    "deleteStatus",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.StatusName != nil && *request.StatusName != "" {
+		bodies["statusName"] = *request.StatusName
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.deleteStatusAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StateMachineWebSocketClient) DeleteStatus(
+	request *DeleteStatusRequest,
+) (*DeleteStatusResult, error) {
+	callback := make(chan DeleteStatusAsyncResult, 1)
+	go p.DeleteStatusAsync(
 		request,
 		callback,
 	)

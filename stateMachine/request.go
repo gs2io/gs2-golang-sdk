@@ -165,6 +165,7 @@ type CreateNamespaceRequest struct {
 	PassScript                *ScriptSetting        `json:"passScript"`
 	ErrorScript               *ScriptSetting        `json:"errorScript"`
 	LowestStateMachineVersion *int64                `json:"lowestStateMachineVersion"`
+	AllowDeleteStatus         *bool                 `json:"allowDeleteStatus"`
 	LogSetting                *LogSetting           `json:"logSetting"`
 	DryRun                    *bool                 `json:"dryRun"`
 }
@@ -278,6 +279,9 @@ func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["lowestStateMachineVersion"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LowestStateMachineVersion)
 		}
+		if v, ok := d["allowDeleteStatus"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.AllowDeleteStatus)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -359,6 +363,13 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 			}
 			return core.CastInt64(data["lowestStateMachineVersion"])
 		}(),
+		AllowDeleteStatus: func() *bool {
+			v, ok := data["allowDeleteStatus"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["allowDeleteStatus"])
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -405,6 +416,7 @@ func (p CreateNamespaceRequest) ToDict() map[string]interface{} {
 			return p.ErrorScript.ToDict()
 		}(),
 		"lowestStateMachineVersion": p.LowestStateMachineVersion,
+		"allowDeleteStatus":         p.AllowDeleteStatus,
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
 				return nil
@@ -602,6 +614,7 @@ type UpdateNamespaceRequest struct {
 	PassScript                *ScriptSetting        `json:"passScript"`
 	ErrorScript               *ScriptSetting        `json:"errorScript"`
 	LowestStateMachineVersion *int64                `json:"lowestStateMachineVersion"`
+	AllowDeleteStatus         *bool                 `json:"allowDeleteStatus"`
 	LogSetting                *LogSetting           `json:"logSetting"`
 	DryRun                    *bool                 `json:"dryRun"`
 }
@@ -715,6 +728,9 @@ func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["lowestStateMachineVersion"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LowestStateMachineVersion)
 		}
+		if v, ok := d["allowDeleteStatus"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.AllowDeleteStatus)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -796,6 +812,13 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 			}
 			return core.CastInt64(data["lowestStateMachineVersion"])
 		}(),
+		AllowDeleteStatus: func() *bool {
+			v, ok := data["allowDeleteStatus"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["allowDeleteStatus"])
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -842,6 +865,7 @@ func (p UpdateNamespaceRequest) ToDict() map[string]interface{} {
 			return p.ErrorScript.ToDict()
 		}(),
 		"lowestStateMachineVersion": p.LowestStateMachineVersion,
+		"allowDeleteStatus":         p.AllowDeleteStatus,
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
 				return nil
@@ -4243,6 +4267,157 @@ func (p ReportByUserIdRequest) ToDict() map[string]interface{} {
 }
 
 func (p ReportByUserIdRequest) Pointer() *ReportByUserIdRequest {
+	return &p
+}
+
+type DeleteStatusRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	AccessToken        *string `json:"accessToken"`
+	StatusName         *string `json:"statusName"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *DeleteStatusRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DeleteStatusRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DeleteStatusRequest{}
+	} else {
+		*p = DeleteStatusRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["accessToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AccessToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AccessToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AccessToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AccessToken)
+				}
+			}
+		}
+		if v, ok := d["statusName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.StatusName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.StatusName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.StatusName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.StatusName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.StatusName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.StatusName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewDeleteStatusRequestFromJson(data string) (DeleteStatusRequest, error) {
+	req := DeleteStatusRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DeleteStatusRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDeleteStatusRequestFromDict(data map[string]interface{}) DeleteStatusRequest {
+	return DeleteStatusRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		AccessToken: func() *string {
+			v, ok := data["accessToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["accessToken"])
+		}(),
+		StatusName: func() *string {
+			v, ok := data["statusName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["statusName"])
+		}(),
+	}
+}
+
+func (p DeleteStatusRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"accessToken":   p.AccessToken,
+		"statusName":    p.StatusName,
+	}
+}
+
+func (p DeleteStatusRequest) Pointer() *DeleteStatusRequest {
 	return &p
 }
 

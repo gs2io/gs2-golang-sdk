@@ -204,6 +204,9 @@ func (p Gs2StateMachineRestClient) CreateNamespaceAsync(
 	if request.LowestStateMachineVersion != nil {
 		bodies["lowestStateMachineVersion"] = *request.LowestStateMachineVersion
 	}
+	if request.AllowDeleteStatus != nil {
+		bodies["allowDeleteStatus"] = *request.AllowDeleteStatus
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -503,6 +506,9 @@ func (p Gs2StateMachineRestClient) UpdateNamespaceAsync(
 	}
 	if request.LowestStateMachineVersion != nil {
 		bodies["lowestStateMachineVersion"] = *request.LowestStateMachineVersion
+	}
+	if request.AllowDeleteStatus != nil {
+		bodies["allowDeleteStatus"] = *request.AllowDeleteStatus
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
@@ -2830,6 +2836,108 @@ func (p Gs2StateMachineRestClient) ReportByUserId(
 ) (*ReportByUserIdResult, error) {
 	callback := make(chan ReportByUserIdAsyncResult, 1)
 	go p.ReportByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func deleteStatusAsyncHandler(
+	client Gs2StateMachineRestClient,
+	job *core.NetworkJob,
+	callback chan<- DeleteStatusAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteStatusAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteStatusResult
+	if asyncResult.Err != nil {
+		callback <- DeleteStatusAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteStatusAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeleteStatusAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StateMachineRestClient) DeleteStatusAsync(
+	request *DeleteStatusRequest,
+	callback chan<- DeleteStatusAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/status/{statusName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.StatusName != nil && *request.StatusName != "" {
+		path = strings.ReplaceAll(path, "{statusName}", core.ToString(*request.StatusName))
+	} else {
+		path = strings.ReplaceAll(path, "{statusName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deleteStatusAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("state-machine", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Delete,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StateMachineRestClient) DeleteStatus(
+	request *DeleteStatusRequest,
+) (*DeleteStatusResult, error) {
+	callback := make(chan DeleteStatusAsyncResult, 1)
+	go p.DeleteStatusAsync(
 		request,
 		callback,
 	)

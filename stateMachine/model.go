@@ -35,6 +35,7 @@ type Namespace struct {
 	PassScript                *ScriptSetting        `json:"passScript"`
 	ErrorScript               *ScriptSetting        `json:"errorScript"`
 	LowestStateMachineVersion *int64                `json:"lowestStateMachineVersion"`
+	AllowDeleteStatus         *bool                 `json:"allowDeleteStatus"`
 	LogSetting                *LogSetting           `json:"logSetting"`
 	CreatedAt                 *int64                `json:"createdAt"`
 	UpdatedAt                 *int64                `json:"updatedAt"`
@@ -173,6 +174,9 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 		if v, ok := d["lowestStateMachineVersion"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LowestStateMachineVersion)
 		}
+		if v, ok := d["allowDeleteStatus"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.AllowDeleteStatus)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -267,6 +271,13 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 			}
 			return core.CastInt64(data["lowestStateMachineVersion"])
 		}(),
+		AllowDeleteStatus: func() *bool {
+			v, ok := data["allowDeleteStatus"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["allowDeleteStatus"])
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -354,6 +365,9 @@ func (p Namespace) ToDict() map[string]interface{} {
 	}
 	if p.LowestStateMachineVersion != nil {
 		m["lowestStateMachineVersion"] = p.LowestStateMachineVersion
+	}
+	if p.AllowDeleteStatus != nil {
+		m["allowDeleteStatus"] = p.AllowDeleteStatus
 	}
 	if p.LogSetting != nil {
 		m["logSetting"] = func() map[string]interface{} {
