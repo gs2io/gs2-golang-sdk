@@ -5554,6 +5554,97 @@ func (p Gs2ExperienceWebSocketClient) SetRankCapByStampSheet(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2ExperienceWebSocketClient) deleteStatusByStampTaskAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DeleteStatusByStampTaskAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteStatusByStampTaskAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteStatusByStampTaskResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteStatusByStampTaskAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DeleteStatusByStampTaskAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceWebSocketClient) DeleteStatusByStampTaskAsync(
+	request *DeleteStatusByStampTaskRequest,
+	callback chan<- DeleteStatusByStampTaskAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "experience",
+			"component":   "status",
+			"function":    "deleteStatusByStampTask",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampTask != nil && *request.StampTask != "" {
+		bodies["stampTask"] = *request.StampTask
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.deleteStatusByStampTaskAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceWebSocketClient) DeleteStatusByStampTask(
+	request *DeleteStatusByStampTaskRequest,
+) (*DeleteStatusByStampTaskResult, error) {
+	callback := make(chan DeleteStatusByStampTaskAsyncResult, 1)
+	go p.DeleteStatusByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2ExperienceWebSocketClient) multiplyAcquireActionsByUserIdAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- MultiplyAcquireActionsByUserIdAsyncResult,

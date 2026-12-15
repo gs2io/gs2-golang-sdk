@@ -3247,6 +3247,71 @@ func (p SetRankCapByStampSheetResult) Pointer() *SetRankCapByStampSheetResult {
 	return &p
 }
 
+type DeleteStatusByStampTaskResult struct {
+	Item            *Status              `json:"item"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
+}
+
+type DeleteStatusByStampTaskAsyncResult struct {
+	result *DeleteStatusByStampTaskResult
+	err    error
+}
+
+func NewDeleteStatusByStampTaskResultFromJson(data string) DeleteStatusByStampTaskResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDeleteStatusByStampTaskResultFromDict(dict)
+}
+
+func NewDeleteStatusByStampTaskResultFromDict(data map[string]interface{}) DeleteStatusByStampTaskResult {
+	return DeleteStatusByStampTaskResult{
+		Item: func() *Status {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewStatusFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DeleteStatusByStampTaskResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"newContextStack": p.NewContextStack,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DeleteStatusByStampTaskResult) Pointer() *DeleteStatusByStampTaskResult {
+	return &p
+}
+
 type MultiplyAcquireActionsByUserIdResult struct {
 	Items                     []AcquireAction         `json:"items"`
 	TransactionId             *string                 `json:"transactionId"`

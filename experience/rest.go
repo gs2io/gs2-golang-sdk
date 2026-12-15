@@ -5825,6 +5825,98 @@ func (p Gs2ExperienceRestClient) SetRankCapByStampSheet(
 	return asyncResult.result, asyncResult.err
 }
 
+func deleteStatusByStampTaskAsyncHandler(
+	client Gs2ExperienceRestClient,
+	job *core.NetworkJob,
+	callback chan<- DeleteStatusByStampTaskAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteStatusByStampTaskAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteStatusByStampTaskResult
+	if asyncResult.Err != nil {
+		callback <- DeleteStatusByStampTaskAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteStatusByStampTaskAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeleteStatusByStampTaskAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2ExperienceRestClient) DeleteStatusByStampTaskAsync(
+	request *DeleteStatusByStampTaskRequest,
+	callback chan<- DeleteStatusByStampTaskAsyncResult,
+) {
+	path := "/stamp/status/delete"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampTask != nil && *request.StampTask != "" {
+		bodies["stampTask"] = *request.StampTask
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deleteStatusByStampTaskAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("experience", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2ExperienceRestClient) DeleteStatusByStampTask(
+	request *DeleteStatusByStampTaskRequest,
+) (*DeleteStatusByStampTaskResult, error) {
+	callback := make(chan DeleteStatusByStampTaskAsyncResult, 1)
+	go p.DeleteStatusByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func multiplyAcquireActionsByUserIdAsyncHandler(
 	client Gs2ExperienceRestClient,
 	job *core.NetworkJob,
