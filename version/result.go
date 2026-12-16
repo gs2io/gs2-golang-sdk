@@ -1703,10 +1703,11 @@ func (p DeleteAcceptVersionByUserIdResult) Pointer() *DeleteAcceptVersionByUserI
 }
 
 type CheckVersionResult struct {
-	ProjectToken *string              `json:"projectToken"`
-	Warnings     []Status             `json:"warnings"`
-	Errors       []Status             `json:"errors"`
-	Metadata     *core.ResultMetadata `json:"metadata"`
+	ProjectToken    *string              `json:"projectToken"`
+	Warnings        []Status             `json:"warnings"`
+	Errors          []Status             `json:"errors"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
 }
 
 type CheckVersionAsyncResult struct {
@@ -1741,6 +1742,13 @@ func NewCheckVersionResultFromDict(data map[string]interface{}) CheckVersionResu
 			}
 			return CastStatuses(core.CastArray(data["errors"]))
 		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1760,6 +1768,7 @@ func (p CheckVersionResult) ToDict() map[string]interface{} {
 		"errors": CastStatusesFromDict(
 			p.Errors,
 		),
+		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil
@@ -1774,10 +1783,11 @@ func (p CheckVersionResult) Pointer() *CheckVersionResult {
 }
 
 type CheckVersionByUserIdResult struct {
-	ProjectToken *string              `json:"projectToken"`
-	Warnings     []Status             `json:"warnings"`
-	Errors       []Status             `json:"errors"`
-	Metadata     *core.ResultMetadata `json:"metadata"`
+	ProjectToken    *string              `json:"projectToken"`
+	Warnings        []Status             `json:"warnings"`
+	Errors          []Status             `json:"errors"`
+	NewContextStack *string              `json:"newContextStack"`
+	Metadata        *core.ResultMetadata `json:"metadata"`
 }
 
 type CheckVersionByUserIdAsyncResult struct {
@@ -1812,6 +1822,13 @@ func NewCheckVersionByUserIdResultFromDict(data map[string]interface{}) CheckVer
 			}
 			return CastStatuses(core.CastArray(data["errors"]))
 		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
 		Metadata: func() *core.ResultMetadata {
 			if data["metadata"] == nil {
 				return nil
@@ -1831,6 +1848,7 @@ func (p CheckVersionByUserIdResult) ToDict() map[string]interface{} {
 		"errors": CastStatusesFromDict(
 			p.Errors,
 		),
+		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
 				return nil

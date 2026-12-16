@@ -297,6 +297,8 @@ func createExceptionByStatusCode(statusCode int, errors []RequestError, metadata
 		return NotFoundException{Errors: errors, Metadata: metadata}
 	case 409:
 		return ConflictException{Errors: errors, Metadata: metadata}
+	case 426:
+		return UpgradeRequiredException{Errors: errors, Metadata: metadata}
 	case 500:
 		return InternalServerErrorException{Errors: errors, Metadata: metadata}
 	case 502:

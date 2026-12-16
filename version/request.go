@@ -158,13 +158,15 @@ type CreateNamespaceRequest struct {
 	Name         *string `json:"name"`
 	Description  *string `json:"description"`
 	// Deprecated: should not be used
-	TransactionSetting          *TransactionSetting   `json:"transactionSetting"`
-	TransactionSettingV2        *TransactionSettingV2 `json:"transactionSettingV2"`
-	AssumeUserId                *string               `json:"assumeUserId"`
-	AcceptVersionScript         *ScriptSetting        `json:"acceptVersionScript"`
-	CheckVersionTriggerScriptId *string               `json:"checkVersionTriggerScriptId"`
-	LogSetting                  *LogSetting           `json:"logSetting"`
-	DryRun                      *bool                 `json:"dryRun"`
+	TransactionSetting                *TransactionSetting   `json:"transactionSetting"`
+	TransactionSettingV2              *TransactionSettingV2 `json:"transactionSettingV2"`
+	AssumeUserId                      *string               `json:"assumeUserId"`
+	EnforceOnAllRequests              *bool                 `json:"enforceOnAllRequests"`
+	EnforcementExemptSecurityPolicyId *string               `json:"enforcementExemptSecurityPolicyId"`
+	AcceptVersionScript               *ScriptSetting        `json:"acceptVersionScript"`
+	CheckVersionTriggerScriptId       *string               `json:"checkVersionTriggerScriptId"`
+	LogSetting                        *LogSetting           `json:"logSetting"`
+	DryRun                            *bool                 `json:"dryRun"`
 }
 
 func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
@@ -264,6 +266,32 @@ func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["enforceOnAllRequests"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EnforceOnAllRequests)
+		}
+		if v, ok := d["enforcementExemptSecurityPolicyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnforcementExemptSecurityPolicyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnforcementExemptSecurityPolicyId)
+				}
+			}
+		}
 		if v, ok := d["acceptVersionScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcceptVersionScript)
 		}
@@ -343,6 +371,20 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 			}
 			return core.CastString(data["assumeUserId"])
 		}(),
+		EnforceOnAllRequests: func() *bool {
+			v, ok := data["enforceOnAllRequests"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["enforceOnAllRequests"])
+		}(),
+		EnforcementExemptSecurityPolicyId: func() *string {
+			v, ok := data["enforcementExemptSecurityPolicyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enforcementExemptSecurityPolicyId"])
+		}(),
 		AcceptVersionScript: func() *ScriptSetting {
 			v, ok := data["acceptVersionScript"]
 			if !ok || v == nil {
@@ -383,7 +425,9 @@ func (p CreateNamespaceRequest) ToDict() map[string]interface{} {
 			}
 			return p.TransactionSettingV2.ToDict()
 		}(),
-		"assumeUserId": p.AssumeUserId,
+		"assumeUserId":                      p.AssumeUserId,
+		"enforceOnAllRequests":              p.EnforceOnAllRequests,
+		"enforcementExemptSecurityPolicyId": p.EnforcementExemptSecurityPolicyId,
 		"acceptVersionScript": func() map[string]interface{} {
 			if p.AcceptVersionScript == nil {
 				return nil
@@ -581,13 +625,15 @@ type UpdateNamespaceRequest struct {
 	NamespaceName *string `json:"namespaceName"`
 	Description   *string `json:"description"`
 	// Deprecated: should not be used
-	TransactionSetting          *TransactionSetting   `json:"transactionSetting"`
-	TransactionSettingV2        *TransactionSettingV2 `json:"transactionSettingV2"`
-	AssumeUserId                *string               `json:"assumeUserId"`
-	AcceptVersionScript         *ScriptSetting        `json:"acceptVersionScript"`
-	CheckVersionTriggerScriptId *string               `json:"checkVersionTriggerScriptId"`
-	LogSetting                  *LogSetting           `json:"logSetting"`
-	DryRun                      *bool                 `json:"dryRun"`
+	TransactionSetting                *TransactionSetting   `json:"transactionSetting"`
+	TransactionSettingV2              *TransactionSettingV2 `json:"transactionSettingV2"`
+	AssumeUserId                      *string               `json:"assumeUserId"`
+	EnforceOnAllRequests              *bool                 `json:"enforceOnAllRequests"`
+	EnforcementExemptSecurityPolicyId *string               `json:"enforcementExemptSecurityPolicyId"`
+	AcceptVersionScript               *ScriptSetting        `json:"acceptVersionScript"`
+	CheckVersionTriggerScriptId       *string               `json:"checkVersionTriggerScriptId"`
+	LogSetting                        *LogSetting           `json:"logSetting"`
+	DryRun                            *bool                 `json:"dryRun"`
 }
 
 func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
@@ -687,6 +733,32 @@ func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["enforceOnAllRequests"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EnforceOnAllRequests)
+		}
+		if v, ok := d["enforcementExemptSecurityPolicyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnforcementExemptSecurityPolicyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnforcementExemptSecurityPolicyId)
+				}
+			}
+		}
 		if v, ok := d["acceptVersionScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcceptVersionScript)
 		}
@@ -766,6 +838,20 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 			}
 			return core.CastString(data["assumeUserId"])
 		}(),
+		EnforceOnAllRequests: func() *bool {
+			v, ok := data["enforceOnAllRequests"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["enforceOnAllRequests"])
+		}(),
+		EnforcementExemptSecurityPolicyId: func() *string {
+			v, ok := data["enforcementExemptSecurityPolicyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enforcementExemptSecurityPolicyId"])
+		}(),
 		AcceptVersionScript: func() *ScriptSetting {
 			v, ok := data["acceptVersionScript"]
 			if !ok || v == nil {
@@ -806,7 +892,9 @@ func (p UpdateNamespaceRequest) ToDict() map[string]interface{} {
 			}
 			return p.TransactionSettingV2.ToDict()
 		}(),
-		"assumeUserId": p.AssumeUserId,
+		"assumeUserId":                      p.AssumeUserId,
+		"enforceOnAllRequests":              p.EnforceOnAllRequests,
+		"enforcementExemptSecurityPolicyId": p.EnforcementExemptSecurityPolicyId,
 		"acceptVersionScript": func() map[string]interface{} {
 			if p.AcceptVersionScript == nil {
 				return nil

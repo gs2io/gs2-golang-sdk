@@ -193,6 +193,12 @@ func (p Gs2VersionRestClient) CreateNamespaceAsync(
 	if request.AssumeUserId != nil && *request.AssumeUserId != "" {
 		bodies["assumeUserId"] = *request.AssumeUserId
 	}
+	if request.EnforceOnAllRequests != nil {
+		bodies["enforceOnAllRequests"] = *request.EnforceOnAllRequests
+	}
+	if request.EnforcementExemptSecurityPolicyId != nil && *request.EnforcementExemptSecurityPolicyId != "" {
+		bodies["enforcementExemptSecurityPolicyId"] = *request.EnforcementExemptSecurityPolicyId
+	}
 	if request.AcceptVersionScript != nil {
 		bodies["acceptVersionScript"] = request.AcceptVersionScript.ToDict()
 	}
@@ -486,6 +492,12 @@ func (p Gs2VersionRestClient) UpdateNamespaceAsync(
 	}
 	if request.AssumeUserId != nil && *request.AssumeUserId != "" {
 		bodies["assumeUserId"] = *request.AssumeUserId
+	}
+	if request.EnforceOnAllRequests != nil {
+		bodies["enforceOnAllRequests"] = *request.EnforceOnAllRequests
+	}
+	if request.EnforcementExemptSecurityPolicyId != nil && *request.EnforcementExemptSecurityPolicyId != "" {
+		bodies["enforcementExemptSecurityPolicyId"] = *request.EnforcementExemptSecurityPolicyId
 	}
 	if request.AcceptVersionScript != nil {
 		bodies["acceptVersionScript"] = request.AcceptVersionScript.ToDict()

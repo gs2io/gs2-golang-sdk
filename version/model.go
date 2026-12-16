@@ -28,15 +28,17 @@ type Namespace struct {
 	Name        *string `json:"name"`
 	Description *string `json:"description"`
 	// Deprecated: should not be used
-	TransactionSetting          *TransactionSetting   `json:"transactionSetting"`
-	TransactionSettingV2        *TransactionSettingV2 `json:"transactionSettingV2"`
-	AssumeUserId                *string               `json:"assumeUserId"`
-	AcceptVersionScript         *ScriptSetting        `json:"acceptVersionScript"`
-	CheckVersionTriggerScriptId *string               `json:"checkVersionTriggerScriptId"`
-	LogSetting                  *LogSetting           `json:"logSetting"`
-	CreatedAt                   *int64                `json:"createdAt"`
-	UpdatedAt                   *int64                `json:"updatedAt"`
-	Revision                    *int64                `json:"revision"`
+	TransactionSetting                *TransactionSetting   `json:"transactionSetting"`
+	TransactionSettingV2              *TransactionSettingV2 `json:"transactionSettingV2"`
+	AssumeUserId                      *string               `json:"assumeUserId"`
+	EnforceOnAllRequests              *bool                 `json:"enforceOnAllRequests"`
+	EnforcementExemptSecurityPolicyId *string               `json:"enforcementExemptSecurityPolicyId"`
+	AcceptVersionScript               *ScriptSetting        `json:"acceptVersionScript"`
+	CheckVersionTriggerScriptId       *string               `json:"checkVersionTriggerScriptId"`
+	LogSetting                        *LogSetting           `json:"logSetting"`
+	CreatedAt                         *int64                `json:"createdAt"`
+	UpdatedAt                         *int64                `json:"updatedAt"`
+	Revision                          *int64                `json:"revision"`
 }
 
 func (p *Namespace) UnmarshalJSON(data []byte) error {
@@ -159,6 +161,32 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["enforceOnAllRequests"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EnforceOnAllRequests)
+		}
+		if v, ok := d["enforcementExemptSecurityPolicyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.EnforcementExemptSecurityPolicyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.EnforcementExemptSecurityPolicyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.EnforcementExemptSecurityPolicyId)
+				}
+			}
+		}
 		if v, ok := d["acceptVersionScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.AcceptVersionScript)
 		}
@@ -251,6 +279,20 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 			}
 			return core.CastString(data["assumeUserId"])
 		}(),
+		EnforceOnAllRequests: func() *bool {
+			v, ok := data["enforceOnAllRequests"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["enforceOnAllRequests"])
+		}(),
+		EnforcementExemptSecurityPolicyId: func() *string {
+			v, ok := data["enforcementExemptSecurityPolicyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enforcementExemptSecurityPolicyId"])
+		}(),
 		AcceptVersionScript: func() *ScriptSetting {
 			v, ok := data["acceptVersionScript"]
 			if !ok || v == nil {
@@ -325,6 +367,12 @@ func (p Namespace) ToDict() map[string]interface{} {
 	}
 	if p.AssumeUserId != nil {
 		m["assumeUserId"] = p.AssumeUserId
+	}
+	if p.EnforceOnAllRequests != nil {
+		m["enforceOnAllRequests"] = p.EnforceOnAllRequests
+	}
+	if p.EnforcementExemptSecurityPolicyId != nil {
+		m["enforcementExemptSecurityPolicyId"] = p.EnforcementExemptSecurityPolicyId
 	}
 	if p.AcceptVersionScript != nil {
 		m["acceptVersionScript"] = func() map[string]interface{} {

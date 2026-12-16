@@ -166,6 +166,14 @@ func parseWebSocketResponse(response WebSocketMessageContainer) (string, error) 
 		return "", ConflictException{
 			Errors: errors,
 		}
+	case 426:
+		errors, err := readWebSocketErrors(response.Body)
+		if err != nil {
+			return "", UpgradeRequiredException{}
+		}
+		return "", UpgradeRequiredException{
+			Errors: errors,
+		}
 	case 500:
 		errors, err := readWebSocketErrors(response.Body)
 		if err != nil {

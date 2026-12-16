@@ -108,6 +108,33 @@ func (p ConflictException) ClientError() *ClientError {
 	return p.clientErr
 }
 
+// UpgradeRequiredException: the client version is too old (status 426), when the project enforces GS2-Version's
+// version check on all APIs. The reason in the error details: "required" means the version check must be run
+// again; "outdated" means the app must be updated.
+type UpgradeRequiredException struct {
+	Errors    []RequestError  `json:"errors"`
+	Metadata  *ResultMetadata `json:"metadata,omitempty"`
+	clientErr *ClientError
+}
+
+func (p UpgradeRequiredException) RequestErrors() []RequestError {
+	return p.Errors
+}
+
+func (p UpgradeRequiredException) Error() string {
+	Message, _ := json.Marshal(p.Errors)
+	return string(Message)
+}
+
+func (p UpgradeRequiredException) SetClientError(err ClientError) Gs2Exception {
+	p.clientErr = &err
+	return p
+}
+
+func (p UpgradeRequiredException) ClientError() *ClientError {
+	return p.clientErr
+}
+
 type InternalServerErrorException struct {
 	Errors    []RequestError  `json:"errors"`
 	Metadata  *ResultMetadata `json:"metadata,omitempty"`
