@@ -2816,6 +2816,67 @@ func (p DescribeUserDataByUserIdResult) Pointer() *DescribeUserDataByUserIdResul
 	return &p
 }
 
+type DescribeMasterDataResult struct {
+	Items         []MasterDataEntry    `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeMasterDataAsyncResult struct {
+	result *DescribeMasterDataResult
+	err    error
+}
+
+func NewDescribeMasterDataResultFromJson(data string) DescribeMasterDataResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeMasterDataResultFromDict(dict)
+}
+
+func NewDescribeMasterDataResultFromDict(data map[string]interface{}) DescribeMasterDataResult {
+	return DescribeMasterDataResult{
+		Items: func() []MasterDataEntry {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastMasterDataEntries(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeMasterDataResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastMasterDataEntriesFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeMasterDataResult) Pointer() *DescribeMasterDataResult {
+	return &p
+}
+
 type RunTransactionResult struct {
 	Item     *TransactionResult   `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`

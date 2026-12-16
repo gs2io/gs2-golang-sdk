@@ -4665,6 +4665,102 @@ func (p Gs2DistributorRestClient) DescribeUserDataByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func describeMasterDataAsyncHandler(
+	client Gs2DistributorRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeMasterDataAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeMasterDataAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeMasterDataResult
+	if asyncResult.Err != nil {
+		callback <- DescribeMasterDataAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeMasterDataAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeMasterDataAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2DistributorRestClient) DescribeMasterDataAsync(
+	request *DescribeMasterDataRequest,
+	callback chan<- DescribeMasterDataAsyncResult,
+) {
+	path := "/masterdata/describe"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Targets != nil {
+		var _targets []interface{}
+		for _, item := range request.Targets {
+			_targets = append(_targets, item)
+		}
+		bodies["targets"] = _targets
+	}
+	if request.PageToken != nil && *request.PageToken != "" {
+		bodies["pageToken"] = *request.PageToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeMasterDataAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("distributor", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2DistributorRestClient) DescribeMasterData(
+	request *DescribeMasterDataRequest,
+) (*DescribeMasterDataResult, error) {
+	callback := make(chan DescribeMasterDataAsyncResult, 1)
+	go p.DescribeMasterDataAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func runTransactionAsyncHandler(
 	client Gs2DistributorRestClient,
 	job *core.NetworkJob,

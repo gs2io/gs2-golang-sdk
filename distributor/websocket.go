@@ -4518,6 +4518,101 @@ func (p Gs2DistributorWebSocketClient) DescribeUserDataByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2DistributorWebSocketClient) describeMasterDataAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribeMasterDataAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeMasterDataAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeMasterDataResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeMasterDataAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribeMasterDataAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2DistributorWebSocketClient) DescribeMasterDataAsync(
+	request *DescribeMasterDataRequest,
+	callback chan<- DescribeMasterDataAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "distributor",
+			"component":   "masterDataEntry",
+			"function":    "describeMasterData",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.Targets != nil {
+		var _targets []interface{}
+		for _, item := range request.Targets {
+			_targets = append(_targets, item)
+		}
+		bodies["targets"] = _targets
+	}
+	if request.PageToken != nil && *request.PageToken != "" {
+		bodies["pageToken"] = *request.PageToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describeMasterDataAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2DistributorWebSocketClient) DescribeMasterData(
+	request *DescribeMasterDataRequest,
+) (*DescribeMasterDataResult, error) {
+	callback := make(chan DescribeMasterDataAsyncResult, 1)
+	go p.DescribeMasterDataAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2DistributorWebSocketClient) runTransactionAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- RunTransactionAsyncResult,

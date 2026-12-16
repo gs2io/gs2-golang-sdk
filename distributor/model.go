@@ -2036,6 +2036,340 @@ func CastUserDataEntriesFromDict(data []UserDataEntry) []interface{} {
 	return v
 }
 
+type MasterDataEntry struct {
+	Service       *string `json:"service"`
+	NamespaceName *string `json:"namespaceName"`
+	Kind          *string `json:"kind"`
+	Payload       *string `json:"payload"`
+}
+
+func (p *MasterDataEntry) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = MasterDataEntry{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = MasterDataEntry{}
+	} else {
+		*p = MasterDataEntry{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["service"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Service = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Service = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Service = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Service = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Service = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Service)
+				}
+			}
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["kind"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Kind = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Kind = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Kind = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Kind = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Kind = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Kind)
+				}
+			}
+		}
+		if v, ok := d["payload"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Payload = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Payload = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Payload = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Payload = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Payload = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Payload)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewMasterDataEntryFromJson(data string) MasterDataEntry {
+	req := MasterDataEntry{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewMasterDataEntryFromDict(data map[string]interface{}) MasterDataEntry {
+	return MasterDataEntry{
+		Service: func() *string {
+			v, ok := data["service"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["service"])
+		}(),
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		Kind: func() *string {
+			v, ok := data["kind"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["kind"])
+		}(),
+		Payload: func() *string {
+			v, ok := data["payload"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["payload"])
+		}(),
+	}
+}
+
+func (p MasterDataEntry) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Service != nil {
+		m["service"] = p.Service
+	}
+	if p.NamespaceName != nil {
+		m["namespaceName"] = p.NamespaceName
+	}
+	if p.Kind != nil {
+		m["kind"] = p.Kind
+	}
+	if p.Payload != nil {
+		m["payload"] = p.Payload
+	}
+	return m
+}
+
+func (p MasterDataEntry) Pointer() *MasterDataEntry {
+	return &p
+}
+
+func CastMasterDataEntries(data []interface{}) []MasterDataEntry {
+	v := make([]MasterDataEntry, 0)
+	for _, d := range data {
+		v = append(v, NewMasterDataEntryFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastMasterDataEntriesFromDict(data []MasterDataEntry) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type MasterDataTarget struct {
+	Service       *string `json:"service"`
+	NamespaceName *string `json:"namespaceName"`
+}
+
+func (p *MasterDataTarget) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = MasterDataTarget{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = MasterDataTarget{}
+	} else {
+		*p = MasterDataTarget{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["service"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Service = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Service = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Service = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Service = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Service = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Service)
+				}
+			}
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewMasterDataTargetFromJson(data string) MasterDataTarget {
+	req := MasterDataTarget{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewMasterDataTargetFromDict(data map[string]interface{}) MasterDataTarget {
+	return MasterDataTarget{
+		Service: func() *string {
+			v, ok := data["service"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["service"])
+		}(),
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+	}
+}
+
+func (p MasterDataTarget) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Service != nil {
+		m["service"] = p.Service
+	}
+	if p.NamespaceName != nil {
+		m["namespaceName"] = p.NamespaceName
+	}
+	return m
+}
+
+func (p MasterDataTarget) Pointer() *MasterDataTarget {
+	return &p
+}
+
+func CastMasterDataTargets(data []interface{}) []MasterDataTarget {
+	v := make([]MasterDataTarget, 0)
+	for _, d := range data {
+		v = append(v, NewMasterDataTargetFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastMasterDataTargetsFromDict(data []MasterDataTarget) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
 type AcquireAction struct {
 	Action  *string `json:"action"`
 	Request *string `json:"request"`
