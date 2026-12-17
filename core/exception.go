@@ -16,7 +16,10 @@ package core
  * permissions and limitations under the License.
  */
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"strings"
+)
 
 type ClientError interface {
 	Type() string
@@ -133,6 +136,30 @@ func (p UpgradeRequiredException) SetClientError(err ClientError) Gs2Exception {
 
 func (p UpgradeRequiredException) ClientError() *ClientError {
 	return p.clientErr
+}
+
+// MaintenanceException: a request stopped by a GS2-Version maintenance (status 426 whose detail is
+// "version.maintenance.<name>.error.maintenance"). It embeds UpgradeRequiredException (same errors and handling):
+// go back to the title and run the version check again, whose result carries the running maintenances.
+type MaintenanceException struct {
+	UpgradeRequiredException
+}
+
+func (p MaintenanceException) SetClientError(err ClientError) Gs2Exception {
+	p.clientErr = &err
+	return p
+}
+
+// NewUpgradeRequiredException is the exception of a 426: MaintenanceException for a GS2-Version maintenance,
+// UpgradeRequiredException otherwise.
+func NewUpgradeRequiredException(errors []RequestError, metadata *ResultMetadata) Gs2Exception {
+	upgradeRequired := UpgradeRequiredException{Errors: errors, Metadata: metadata}
+	for _, e := range errors {
+		if e.Message != nil && strings.HasPrefix(*e.Message, "version.maintenance.") {
+			return MaintenanceException{UpgradeRequiredException: upgradeRequired}
+		}
+	}
+	return upgradeRequired
 }
 
 type InternalServerErrorException struct {

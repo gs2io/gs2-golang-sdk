@@ -2061,6 +2061,684 @@ func (p Gs2VersionWebSocketClient) GetVersionModel(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2VersionWebSocketClient) describeMaintenanceModelMastersAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribeMaintenanceModelMastersAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeMaintenanceModelMastersAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeMaintenanceModelMastersResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeMaintenanceModelMastersAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribeMaintenanceModelMastersAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionWebSocketClient) DescribeMaintenanceModelMastersAsync(
+	request *DescribeMaintenanceModelMastersRequest,
+	callback chan<- DescribeMaintenanceModelMastersAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "version",
+			"component":   "maintenanceModelMaster",
+			"function":    "describeMaintenanceModelMasters",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.NamePrefix != nil && *request.NamePrefix != "" {
+		bodies["namePrefix"] = *request.NamePrefix
+	}
+	if request.PageToken != nil && *request.PageToken != "" {
+		bodies["pageToken"] = *request.PageToken
+	}
+	if request.Limit != nil {
+		bodies["limit"] = *request.Limit
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describeMaintenanceModelMastersAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionWebSocketClient) DescribeMaintenanceModelMasters(
+	request *DescribeMaintenanceModelMastersRequest,
+) (*DescribeMaintenanceModelMastersResult, error) {
+	callback := make(chan DescribeMaintenanceModelMastersAsyncResult, 1)
+	go p.DescribeMaintenanceModelMastersAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2VersionWebSocketClient) createMaintenanceModelMasterAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- CreateMaintenanceModelMasterAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- CreateMaintenanceModelMasterAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result CreateMaintenanceModelMasterResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- CreateMaintenanceModelMasterAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- CreateMaintenanceModelMasterAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionWebSocketClient) CreateMaintenanceModelMasterAsync(
+	request *CreateMaintenanceModelMasterRequest,
+	callback chan<- CreateMaintenanceModelMasterAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "version",
+			"component":   "maintenanceModelMaster",
+			"function":    "createMaintenanceModelMaster",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.Name != nil && *request.Name != "" {
+		bodies["name"] = *request.Name
+	}
+	if request.Description != nil && *request.Description != "" {
+		bodies["description"] = *request.Description
+	}
+	if request.Metadata != nil && *request.Metadata != "" {
+		bodies["metadata"] = *request.Metadata
+	}
+	if request.ScheduleEventId != nil && *request.ScheduleEventId != "" {
+		bodies["scheduleEventId"] = *request.ScheduleEventId
+	}
+	if request.DenySecurityPolicyId != nil && *request.DenySecurityPolicyId != "" {
+		bodies["denySecurityPolicyId"] = *request.DenySecurityPolicyId
+	}
+	if request.AllowUserIds != nil {
+		var _allowUserIds []interface{}
+		for _, item := range request.AllowUserIds {
+			_allowUserIds = append(_allowUserIds, item)
+		}
+		bodies["allowUserIds"] = _allowUserIds
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.createMaintenanceModelMasterAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionWebSocketClient) CreateMaintenanceModelMaster(
+	request *CreateMaintenanceModelMasterRequest,
+) (*CreateMaintenanceModelMasterResult, error) {
+	callback := make(chan CreateMaintenanceModelMasterAsyncResult, 1)
+	go p.CreateMaintenanceModelMasterAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2VersionWebSocketClient) getMaintenanceModelMasterAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- GetMaintenanceModelMasterAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetMaintenanceModelMasterAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetMaintenanceModelMasterResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetMaintenanceModelMasterAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- GetMaintenanceModelMasterAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionWebSocketClient) GetMaintenanceModelMasterAsync(
+	request *GetMaintenanceModelMasterRequest,
+	callback chan<- GetMaintenanceModelMasterAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "version",
+			"component":   "maintenanceModelMaster",
+			"function":    "getMaintenanceModelMaster",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.MaintenanceName != nil && *request.MaintenanceName != "" {
+		bodies["maintenanceName"] = *request.MaintenanceName
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.getMaintenanceModelMasterAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionWebSocketClient) GetMaintenanceModelMaster(
+	request *GetMaintenanceModelMasterRequest,
+) (*GetMaintenanceModelMasterResult, error) {
+	callback := make(chan GetMaintenanceModelMasterAsyncResult, 1)
+	go p.GetMaintenanceModelMasterAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2VersionWebSocketClient) updateMaintenanceModelMasterAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- UpdateMaintenanceModelMasterAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- UpdateMaintenanceModelMasterAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result UpdateMaintenanceModelMasterResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- UpdateMaintenanceModelMasterAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- UpdateMaintenanceModelMasterAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionWebSocketClient) UpdateMaintenanceModelMasterAsync(
+	request *UpdateMaintenanceModelMasterRequest,
+	callback chan<- UpdateMaintenanceModelMasterAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "version",
+			"component":   "maintenanceModelMaster",
+			"function":    "updateMaintenanceModelMaster",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.MaintenanceName != nil && *request.MaintenanceName != "" {
+		bodies["maintenanceName"] = *request.MaintenanceName
+	}
+	if request.Description != nil && *request.Description != "" {
+		bodies["description"] = *request.Description
+	}
+	if request.Metadata != nil && *request.Metadata != "" {
+		bodies["metadata"] = *request.Metadata
+	}
+	if request.ScheduleEventId != nil && *request.ScheduleEventId != "" {
+		bodies["scheduleEventId"] = *request.ScheduleEventId
+	}
+	if request.DenySecurityPolicyId != nil && *request.DenySecurityPolicyId != "" {
+		bodies["denySecurityPolicyId"] = *request.DenySecurityPolicyId
+	}
+	if request.AllowUserIds != nil {
+		var _allowUserIds []interface{}
+		for _, item := range request.AllowUserIds {
+			_allowUserIds = append(_allowUserIds, item)
+		}
+		bodies["allowUserIds"] = _allowUserIds
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.updateMaintenanceModelMasterAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionWebSocketClient) UpdateMaintenanceModelMaster(
+	request *UpdateMaintenanceModelMasterRequest,
+) (*UpdateMaintenanceModelMasterResult, error) {
+	callback := make(chan UpdateMaintenanceModelMasterAsyncResult, 1)
+	go p.UpdateMaintenanceModelMasterAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2VersionWebSocketClient) deleteMaintenanceModelMasterAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DeleteMaintenanceModelMasterAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteMaintenanceModelMasterAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteMaintenanceModelMasterResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteMaintenanceModelMasterAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DeleteMaintenanceModelMasterAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionWebSocketClient) DeleteMaintenanceModelMasterAsync(
+	request *DeleteMaintenanceModelMasterRequest,
+	callback chan<- DeleteMaintenanceModelMasterAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "version",
+			"component":   "maintenanceModelMaster",
+			"function":    "deleteMaintenanceModelMaster",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.MaintenanceName != nil && *request.MaintenanceName != "" {
+		bodies["maintenanceName"] = *request.MaintenanceName
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.deleteMaintenanceModelMasterAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionWebSocketClient) DeleteMaintenanceModelMaster(
+	request *DeleteMaintenanceModelMasterRequest,
+) (*DeleteMaintenanceModelMasterResult, error) {
+	callback := make(chan DeleteMaintenanceModelMasterAsyncResult, 1)
+	go p.DeleteMaintenanceModelMasterAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2VersionWebSocketClient) describeMaintenanceModelsAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribeMaintenanceModelsAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeMaintenanceModelsAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeMaintenanceModelsResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeMaintenanceModelsAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribeMaintenanceModelsAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionWebSocketClient) DescribeMaintenanceModelsAsync(
+	request *DescribeMaintenanceModelsRequest,
+	callback chan<- DescribeMaintenanceModelsAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "version",
+			"component":   "maintenanceModel",
+			"function":    "describeMaintenanceModels",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describeMaintenanceModelsAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionWebSocketClient) DescribeMaintenanceModels(
+	request *DescribeMaintenanceModelsRequest,
+) (*DescribeMaintenanceModelsResult, error) {
+	callback := make(chan DescribeMaintenanceModelsAsyncResult, 1)
+	go p.DescribeMaintenanceModelsAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2VersionWebSocketClient) getMaintenanceModelAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- GetMaintenanceModelAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetMaintenanceModelAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetMaintenanceModelResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetMaintenanceModelAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- GetMaintenanceModelAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionWebSocketClient) GetMaintenanceModelAsync(
+	request *GetMaintenanceModelRequest,
+	callback chan<- GetMaintenanceModelAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "version",
+			"component":   "maintenanceModel",
+			"function":    "getMaintenanceModel",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.MaintenanceName != nil && *request.MaintenanceName != "" {
+		bodies["maintenanceName"] = *request.MaintenanceName
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.getMaintenanceModelAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionWebSocketClient) GetMaintenanceModel(
+	request *GetMaintenanceModelRequest,
+) (*GetMaintenanceModelResult, error) {
+	callback := make(chan GetMaintenanceModelAsyncResult, 1)
+	go p.GetMaintenanceModelAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2VersionWebSocketClient) describeAcceptVersionsAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- DescribeAcceptVersionsAsyncResult,

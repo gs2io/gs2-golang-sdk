@@ -171,9 +171,7 @@ func parseWebSocketResponse(response WebSocketMessageContainer) (string, error) 
 		if err != nil {
 			return "", UpgradeRequiredException{}
 		}
-		return "", UpgradeRequiredException{
-			Errors: errors,
-		}
+		return "", NewUpgradeRequiredException(errors, nil)
 	case 500:
 		errors, err := readWebSocketErrors(response.Body)
 		if err != nil {

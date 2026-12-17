@@ -1132,6 +1132,399 @@ func (p GetVersionModelResult) Pointer() *GetVersionModelResult {
 	return &p
 }
 
+type DescribeMaintenanceModelMastersResult struct {
+	Items         []MaintenanceModelMaster `json:"items"`
+	NextPageToken *string                  `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata     `json:"metadata"`
+}
+
+type DescribeMaintenanceModelMastersAsyncResult struct {
+	result *DescribeMaintenanceModelMastersResult
+	err    error
+}
+
+func NewDescribeMaintenanceModelMastersResultFromJson(data string) DescribeMaintenanceModelMastersResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeMaintenanceModelMastersResultFromDict(dict)
+}
+
+func NewDescribeMaintenanceModelMastersResultFromDict(data map[string]interface{}) DescribeMaintenanceModelMastersResult {
+	return DescribeMaintenanceModelMastersResult{
+		Items: func() []MaintenanceModelMaster {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastMaintenanceModelMasters(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeMaintenanceModelMastersResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastMaintenanceModelMastersFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeMaintenanceModelMastersResult) Pointer() *DescribeMaintenanceModelMastersResult {
+	return &p
+}
+
+type CreateMaintenanceModelMasterResult struct {
+	Item     *MaintenanceModelMaster `json:"item"`
+	Metadata *core.ResultMetadata    `json:"metadata"`
+}
+
+type CreateMaintenanceModelMasterAsyncResult struct {
+	result *CreateMaintenanceModelMasterResult
+	err    error
+}
+
+func NewCreateMaintenanceModelMasterResultFromJson(data string) CreateMaintenanceModelMasterResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewCreateMaintenanceModelMasterResultFromDict(dict)
+}
+
+func NewCreateMaintenanceModelMasterResultFromDict(data map[string]interface{}) CreateMaintenanceModelMasterResult {
+	return CreateMaintenanceModelMasterResult{
+		Item: func() *MaintenanceModelMaster {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMaintenanceModelMasterFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p CreateMaintenanceModelMasterResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p CreateMaintenanceModelMasterResult) Pointer() *CreateMaintenanceModelMasterResult {
+	return &p
+}
+
+type GetMaintenanceModelMasterResult struct {
+	Item     *MaintenanceModelMaster `json:"item"`
+	Metadata *core.ResultMetadata    `json:"metadata"`
+}
+
+type GetMaintenanceModelMasterAsyncResult struct {
+	result *GetMaintenanceModelMasterResult
+	err    error
+}
+
+func NewGetMaintenanceModelMasterResultFromJson(data string) GetMaintenanceModelMasterResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetMaintenanceModelMasterResultFromDict(dict)
+}
+
+func NewGetMaintenanceModelMasterResultFromDict(data map[string]interface{}) GetMaintenanceModelMasterResult {
+	return GetMaintenanceModelMasterResult{
+		Item: func() *MaintenanceModelMaster {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMaintenanceModelMasterFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetMaintenanceModelMasterResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetMaintenanceModelMasterResult) Pointer() *GetMaintenanceModelMasterResult {
+	return &p
+}
+
+type UpdateMaintenanceModelMasterResult struct {
+	Item     *MaintenanceModelMaster `json:"item"`
+	Metadata *core.ResultMetadata    `json:"metadata"`
+}
+
+type UpdateMaintenanceModelMasterAsyncResult struct {
+	result *UpdateMaintenanceModelMasterResult
+	err    error
+}
+
+func NewUpdateMaintenanceModelMasterResultFromJson(data string) UpdateMaintenanceModelMasterResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewUpdateMaintenanceModelMasterResultFromDict(dict)
+}
+
+func NewUpdateMaintenanceModelMasterResultFromDict(data map[string]interface{}) UpdateMaintenanceModelMasterResult {
+	return UpdateMaintenanceModelMasterResult{
+		Item: func() *MaintenanceModelMaster {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMaintenanceModelMasterFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p UpdateMaintenanceModelMasterResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p UpdateMaintenanceModelMasterResult) Pointer() *UpdateMaintenanceModelMasterResult {
+	return &p
+}
+
+type DeleteMaintenanceModelMasterResult struct {
+	Item     *MaintenanceModelMaster `json:"item"`
+	Metadata *core.ResultMetadata    `json:"metadata"`
+}
+
+type DeleteMaintenanceModelMasterAsyncResult struct {
+	result *DeleteMaintenanceModelMasterResult
+	err    error
+}
+
+func NewDeleteMaintenanceModelMasterResultFromJson(data string) DeleteMaintenanceModelMasterResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDeleteMaintenanceModelMasterResultFromDict(dict)
+}
+
+func NewDeleteMaintenanceModelMasterResultFromDict(data map[string]interface{}) DeleteMaintenanceModelMasterResult {
+	return DeleteMaintenanceModelMasterResult{
+		Item: func() *MaintenanceModelMaster {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMaintenanceModelMasterFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DeleteMaintenanceModelMasterResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DeleteMaintenanceModelMasterResult) Pointer() *DeleteMaintenanceModelMasterResult {
+	return &p
+}
+
+type DescribeMaintenanceModelsResult struct {
+	Items    []MaintenanceModel   `json:"items"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeMaintenanceModelsAsyncResult struct {
+	result *DescribeMaintenanceModelsResult
+	err    error
+}
+
+func NewDescribeMaintenanceModelsResultFromJson(data string) DescribeMaintenanceModelsResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeMaintenanceModelsResultFromDict(dict)
+}
+
+func NewDescribeMaintenanceModelsResultFromDict(data map[string]interface{}) DescribeMaintenanceModelsResult {
+	return DescribeMaintenanceModelsResult{
+		Items: func() []MaintenanceModel {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastMaintenanceModels(core.CastArray(data["items"]))
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeMaintenanceModelsResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastMaintenanceModelsFromDict(
+			p.Items,
+		),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeMaintenanceModelsResult) Pointer() *DescribeMaintenanceModelsResult {
+	return &p
+}
+
+type GetMaintenanceModelResult struct {
+	Item     *MaintenanceModel    `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type GetMaintenanceModelAsyncResult struct {
+	result *GetMaintenanceModelResult
+	err    error
+}
+
+func NewGetMaintenanceModelResultFromJson(data string) GetMaintenanceModelResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetMaintenanceModelResultFromDict(dict)
+}
+
+func NewGetMaintenanceModelResultFromDict(data map[string]interface{}) GetMaintenanceModelResult {
+	return GetMaintenanceModelResult{
+		Item: func() *MaintenanceModel {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewMaintenanceModelFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetMaintenanceModelResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetMaintenanceModelResult) Pointer() *GetMaintenanceModelResult {
+	return &p
+}
+
 type DescribeAcceptVersionsResult struct {
 	Items         []AcceptVersion      `json:"items"`
 	NextPageToken *string              `json:"nextPageToken"`
@@ -1706,6 +2099,7 @@ type CheckVersionResult struct {
 	ProjectToken    *string              `json:"projectToken"`
 	Warnings        []Status             `json:"warnings"`
 	Errors          []Status             `json:"errors"`
+	Maintenances    []Maintenance        `json:"maintenances"`
 	NewContextStack *string              `json:"newContextStack"`
 	Metadata        *core.ResultMetadata `json:"metadata"`
 }
@@ -1742,6 +2136,12 @@ func NewCheckVersionResultFromDict(data map[string]interface{}) CheckVersionResu
 			}
 			return CastStatuses(core.CastArray(data["errors"]))
 		}(),
+		Maintenances: func() []Maintenance {
+			if data["maintenances"] == nil {
+				return nil
+			}
+			return CastMaintenances(core.CastArray(data["maintenances"]))
+		}(),
 		NewContextStack: func() *string {
 			v, ok := data["newContextStack"]
 			if !ok || v == nil {
@@ -1768,6 +2168,9 @@ func (p CheckVersionResult) ToDict() map[string]interface{} {
 		"errors": CastStatusesFromDict(
 			p.Errors,
 		),
+		"maintenances": CastMaintenancesFromDict(
+			p.Maintenances,
+		),
 		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {
 			if p.Metadata == nil {
@@ -1786,6 +2189,7 @@ type CheckVersionByUserIdResult struct {
 	ProjectToken    *string              `json:"projectToken"`
 	Warnings        []Status             `json:"warnings"`
 	Errors          []Status             `json:"errors"`
+	Maintenances    []Maintenance        `json:"maintenances"`
 	NewContextStack *string              `json:"newContextStack"`
 	Metadata        *core.ResultMetadata `json:"metadata"`
 }
@@ -1822,6 +2226,12 @@ func NewCheckVersionByUserIdResultFromDict(data map[string]interface{}) CheckVer
 			}
 			return CastStatuses(core.CastArray(data["errors"]))
 		}(),
+		Maintenances: func() []Maintenance {
+			if data["maintenances"] == nil {
+				return nil
+			}
+			return CastMaintenances(core.CastArray(data["maintenances"]))
+		}(),
 		NewContextStack: func() *string {
 			v, ok := data["newContextStack"]
 			if !ok || v == nil {
@@ -1847,6 +2257,9 @@ func (p CheckVersionByUserIdResult) ToDict() map[string]interface{} {
 		),
 		"errors": CastStatusesFromDict(
 			p.Errors,
+		),
+		"maintenances": CastMaintenancesFromDict(
+			p.Maintenances,
 		),
 		"newContextStack": p.NewContextStack,
 		"metadata": func() map[string]interface{} {

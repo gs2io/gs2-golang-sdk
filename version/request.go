@@ -3317,6 +3317,1174 @@ func (p GetVersionModelRequest) Pointer() *GetVersionModelRequest {
 	return &p
 }
 
+type DescribeMaintenanceModelMastersRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	NamePrefix    *string `json:"namePrefix"`
+	PageToken     *string `json:"pageToken"`
+	Limit         *int32  `json:"limit"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *DescribeMaintenanceModelMastersRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribeMaintenanceModelMastersRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribeMaintenanceModelMastersRequest{}
+	} else {
+		*p = DescribeMaintenanceModelMastersRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["namePrefix"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamePrefix = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamePrefix = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamePrefix = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamePrefix = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamePrefix = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamePrefix)
+				}
+			}
+		}
+		if v, ok := d["pageToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PageToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PageToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PageToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PageToken)
+				}
+			}
+		}
+		if v, ok := d["limit"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Limit)
+		}
+	}
+	return nil
+}
+
+func NewDescribeMaintenanceModelMastersRequestFromJson(data string) (DescribeMaintenanceModelMastersRequest, error) {
+	req := DescribeMaintenanceModelMastersRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribeMaintenanceModelMastersRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribeMaintenanceModelMastersRequestFromDict(data map[string]interface{}) DescribeMaintenanceModelMastersRequest {
+	return DescribeMaintenanceModelMastersRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		NamePrefix: func() *string {
+			v, ok := data["namePrefix"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namePrefix"])
+		}(),
+		PageToken: func() *string {
+			v, ok := data["pageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pageToken"])
+		}(),
+		Limit: func() *int32 {
+			v, ok := data["limit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["limit"])
+		}(),
+	}
+}
+
+func (p DescribeMaintenanceModelMastersRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"namePrefix":    p.NamePrefix,
+		"pageToken":     p.PageToken,
+		"limit":         p.Limit,
+	}
+}
+
+func (p DescribeMaintenanceModelMastersRequest) Pointer() *DescribeMaintenanceModelMastersRequest {
+	return &p
+}
+
+type CreateMaintenanceModelMasterRequest struct {
+	ContextStack         *string   `json:"contextStack"`
+	NamespaceName        *string   `json:"namespaceName"`
+	Name                 *string   `json:"name"`
+	Description          *string   `json:"description"`
+	Metadata             *string   `json:"metadata"`
+	ScheduleEventId      *string   `json:"scheduleEventId"`
+	DenySecurityPolicyId *string   `json:"denySecurityPolicyId"`
+	AllowUserIds         []*string `json:"allowUserIds"`
+	DryRun               *bool     `json:"dryRun"`
+}
+
+func (p *CreateMaintenanceModelMasterRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = CreateMaintenanceModelMasterRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = CreateMaintenanceModelMasterRequest{}
+	} else {
+		*p = CreateMaintenanceModelMasterRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["name"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Name = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Name = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Name = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Name = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Name = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Name)
+				}
+			}
+		}
+		if v, ok := d["description"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Description = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Description = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Description = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Description = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Description = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Description)
+				}
+			}
+		}
+		if v, ok := d["metadata"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Metadata = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Metadata = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Metadata = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Metadata = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Metadata = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Metadata)
+				}
+			}
+		}
+		if v, ok := d["scheduleEventId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ScheduleEventId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ScheduleEventId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ScheduleEventId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ScheduleEventId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ScheduleEventId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ScheduleEventId)
+				}
+			}
+		}
+		if v, ok := d["denySecurityPolicyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.DenySecurityPolicyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.DenySecurityPolicyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.DenySecurityPolicyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.DenySecurityPolicyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.DenySecurityPolicyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.DenySecurityPolicyId)
+				}
+			}
+		}
+		if v, ok := d["allowUserIds"]; ok && v != nil {
+			var v2 []interface{}
+			if err := json.Unmarshal(*v, &v2); err == nil {
+				l := make([]*string, len(v2))
+				for i, v3 := range v2 {
+					switch v4 := v3.(type) {
+					case string:
+						l[i] = &v4
+					case float64:
+						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
+						l[i] = &strValue
+					case int:
+						strValue := strconv.Itoa(v4)
+						l[i] = &strValue
+					case int32:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					case int64:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					default:
+					}
+				}
+				p.AllowUserIds = l
+			}
+		}
+	}
+	return nil
+}
+
+func NewCreateMaintenanceModelMasterRequestFromJson(data string) (CreateMaintenanceModelMasterRequest, error) {
+	req := CreateMaintenanceModelMasterRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return CreateMaintenanceModelMasterRequest{}, err
+	}
+	return req, nil
+}
+
+func NewCreateMaintenanceModelMasterRequestFromDict(data map[string]interface{}) CreateMaintenanceModelMasterRequest {
+	return CreateMaintenanceModelMasterRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		Name: func() *string {
+			v, ok := data["name"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["name"])
+		}(),
+		Description: func() *string {
+			v, ok := data["description"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["description"])
+		}(),
+		Metadata: func() *string {
+			v, ok := data["metadata"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["metadata"])
+		}(),
+		ScheduleEventId: func() *string {
+			v, ok := data["scheduleEventId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["scheduleEventId"])
+		}(),
+		DenySecurityPolicyId: func() *string {
+			v, ok := data["denySecurityPolicyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["denySecurityPolicyId"])
+		}(),
+		AllowUserIds: func() []*string {
+			v, ok := data["allowUserIds"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastStrings(core.CastArray(v))
+		}(),
+	}
+}
+
+func (p CreateMaintenanceModelMasterRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":        p.NamespaceName,
+		"name":                 p.Name,
+		"description":          p.Description,
+		"metadata":             p.Metadata,
+		"scheduleEventId":      p.ScheduleEventId,
+		"denySecurityPolicyId": p.DenySecurityPolicyId,
+		"allowUserIds": core.CastStringsFromDict(
+			p.AllowUserIds,
+		),
+	}
+}
+
+func (p CreateMaintenanceModelMasterRequest) Pointer() *CreateMaintenanceModelMasterRequest {
+	return &p
+}
+
+type GetMaintenanceModelMasterRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	MaintenanceName *string `json:"maintenanceName"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *GetMaintenanceModelMasterRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = GetMaintenanceModelMasterRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = GetMaintenanceModelMasterRequest{}
+	} else {
+		*p = GetMaintenanceModelMasterRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["maintenanceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.MaintenanceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.MaintenanceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.MaintenanceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.MaintenanceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.MaintenanceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.MaintenanceName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewGetMaintenanceModelMasterRequestFromJson(data string) (GetMaintenanceModelMasterRequest, error) {
+	req := GetMaintenanceModelMasterRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return GetMaintenanceModelMasterRequest{}, err
+	}
+	return req, nil
+}
+
+func NewGetMaintenanceModelMasterRequestFromDict(data map[string]interface{}) GetMaintenanceModelMasterRequest {
+	return GetMaintenanceModelMasterRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		MaintenanceName: func() *string {
+			v, ok := data["maintenanceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["maintenanceName"])
+		}(),
+	}
+}
+
+func (p GetMaintenanceModelMasterRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"maintenanceName": p.MaintenanceName,
+	}
+}
+
+func (p GetMaintenanceModelMasterRequest) Pointer() *GetMaintenanceModelMasterRequest {
+	return &p
+}
+
+type UpdateMaintenanceModelMasterRequest struct {
+	ContextStack         *string   `json:"contextStack"`
+	NamespaceName        *string   `json:"namespaceName"`
+	MaintenanceName      *string   `json:"maintenanceName"`
+	Description          *string   `json:"description"`
+	Metadata             *string   `json:"metadata"`
+	ScheduleEventId      *string   `json:"scheduleEventId"`
+	DenySecurityPolicyId *string   `json:"denySecurityPolicyId"`
+	AllowUserIds         []*string `json:"allowUserIds"`
+	DryRun               *bool     `json:"dryRun"`
+}
+
+func (p *UpdateMaintenanceModelMasterRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = UpdateMaintenanceModelMasterRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = UpdateMaintenanceModelMasterRequest{}
+	} else {
+		*p = UpdateMaintenanceModelMasterRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["maintenanceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.MaintenanceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.MaintenanceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.MaintenanceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.MaintenanceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.MaintenanceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.MaintenanceName)
+				}
+			}
+		}
+		if v, ok := d["description"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Description = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Description = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Description = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Description = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Description = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Description)
+				}
+			}
+		}
+		if v, ok := d["metadata"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Metadata = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Metadata = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Metadata = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Metadata = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Metadata = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Metadata)
+				}
+			}
+		}
+		if v, ok := d["scheduleEventId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ScheduleEventId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ScheduleEventId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ScheduleEventId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ScheduleEventId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ScheduleEventId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ScheduleEventId)
+				}
+			}
+		}
+		if v, ok := d["denySecurityPolicyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.DenySecurityPolicyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.DenySecurityPolicyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.DenySecurityPolicyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.DenySecurityPolicyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.DenySecurityPolicyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.DenySecurityPolicyId)
+				}
+			}
+		}
+		if v, ok := d["allowUserIds"]; ok && v != nil {
+			var v2 []interface{}
+			if err := json.Unmarshal(*v, &v2); err == nil {
+				l := make([]*string, len(v2))
+				for i, v3 := range v2 {
+					switch v4 := v3.(type) {
+					case string:
+						l[i] = &v4
+					case float64:
+						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
+						l[i] = &strValue
+					case int:
+						strValue := strconv.Itoa(v4)
+						l[i] = &strValue
+					case int32:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					case int64:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					default:
+					}
+				}
+				p.AllowUserIds = l
+			}
+		}
+	}
+	return nil
+}
+
+func NewUpdateMaintenanceModelMasterRequestFromJson(data string) (UpdateMaintenanceModelMasterRequest, error) {
+	req := UpdateMaintenanceModelMasterRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return UpdateMaintenanceModelMasterRequest{}, err
+	}
+	return req, nil
+}
+
+func NewUpdateMaintenanceModelMasterRequestFromDict(data map[string]interface{}) UpdateMaintenanceModelMasterRequest {
+	return UpdateMaintenanceModelMasterRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		MaintenanceName: func() *string {
+			v, ok := data["maintenanceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["maintenanceName"])
+		}(),
+		Description: func() *string {
+			v, ok := data["description"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["description"])
+		}(),
+		Metadata: func() *string {
+			v, ok := data["metadata"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["metadata"])
+		}(),
+		ScheduleEventId: func() *string {
+			v, ok := data["scheduleEventId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["scheduleEventId"])
+		}(),
+		DenySecurityPolicyId: func() *string {
+			v, ok := data["denySecurityPolicyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["denySecurityPolicyId"])
+		}(),
+		AllowUserIds: func() []*string {
+			v, ok := data["allowUserIds"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastStrings(core.CastArray(v))
+		}(),
+	}
+}
+
+func (p UpdateMaintenanceModelMasterRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":        p.NamespaceName,
+		"maintenanceName":      p.MaintenanceName,
+		"description":          p.Description,
+		"metadata":             p.Metadata,
+		"scheduleEventId":      p.ScheduleEventId,
+		"denySecurityPolicyId": p.DenySecurityPolicyId,
+		"allowUserIds": core.CastStringsFromDict(
+			p.AllowUserIds,
+		),
+	}
+}
+
+func (p UpdateMaintenanceModelMasterRequest) Pointer() *UpdateMaintenanceModelMasterRequest {
+	return &p
+}
+
+type DeleteMaintenanceModelMasterRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	MaintenanceName *string `json:"maintenanceName"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *DeleteMaintenanceModelMasterRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DeleteMaintenanceModelMasterRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DeleteMaintenanceModelMasterRequest{}
+	} else {
+		*p = DeleteMaintenanceModelMasterRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["maintenanceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.MaintenanceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.MaintenanceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.MaintenanceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.MaintenanceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.MaintenanceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.MaintenanceName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewDeleteMaintenanceModelMasterRequestFromJson(data string) (DeleteMaintenanceModelMasterRequest, error) {
+	req := DeleteMaintenanceModelMasterRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DeleteMaintenanceModelMasterRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDeleteMaintenanceModelMasterRequestFromDict(data map[string]interface{}) DeleteMaintenanceModelMasterRequest {
+	return DeleteMaintenanceModelMasterRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		MaintenanceName: func() *string {
+			v, ok := data["maintenanceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["maintenanceName"])
+		}(),
+	}
+}
+
+func (p DeleteMaintenanceModelMasterRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"maintenanceName": p.MaintenanceName,
+	}
+}
+
+func (p DeleteMaintenanceModelMasterRequest) Pointer() *DeleteMaintenanceModelMasterRequest {
+	return &p
+}
+
+type DescribeMaintenanceModelsRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *DescribeMaintenanceModelsRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribeMaintenanceModelsRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribeMaintenanceModelsRequest{}
+	} else {
+		*p = DescribeMaintenanceModelsRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewDescribeMaintenanceModelsRequestFromJson(data string) (DescribeMaintenanceModelsRequest, error) {
+	req := DescribeMaintenanceModelsRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribeMaintenanceModelsRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribeMaintenanceModelsRequestFromDict(data map[string]interface{}) DescribeMaintenanceModelsRequest {
+	return DescribeMaintenanceModelsRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+	}
+}
+
+func (p DescribeMaintenanceModelsRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+	}
+}
+
+func (p DescribeMaintenanceModelsRequest) Pointer() *DescribeMaintenanceModelsRequest {
+	return &p
+}
+
+type GetMaintenanceModelRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	MaintenanceName *string `json:"maintenanceName"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *GetMaintenanceModelRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = GetMaintenanceModelRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = GetMaintenanceModelRequest{}
+	} else {
+		*p = GetMaintenanceModelRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["maintenanceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.MaintenanceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.MaintenanceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.MaintenanceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.MaintenanceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.MaintenanceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.MaintenanceName)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewGetMaintenanceModelRequestFromJson(data string) (GetMaintenanceModelRequest, error) {
+	req := GetMaintenanceModelRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return GetMaintenanceModelRequest{}, err
+	}
+	return req, nil
+}
+
+func NewGetMaintenanceModelRequestFromDict(data map[string]interface{}) GetMaintenanceModelRequest {
+	return GetMaintenanceModelRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		MaintenanceName: func() *string {
+			v, ok := data["maintenanceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["maintenanceName"])
+		}(),
+	}
+}
+
+func (p GetMaintenanceModelRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"maintenanceName": p.MaintenanceName,
+	}
+}
+
+func (p GetMaintenanceModelRequest) Pointer() *GetMaintenanceModelRequest {
+	return &p
+}
+
 type DescribeAcceptVersionsRequest struct {
 	ContextStack  *string `json:"contextStack"`
 	NamespaceName *string `json:"namespaceName"`

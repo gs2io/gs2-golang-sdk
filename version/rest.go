@@ -2131,6 +2131,713 @@ func (p Gs2VersionRestClient) GetVersionModel(
 	return asyncResult.result, asyncResult.err
 }
 
+func describeMaintenanceModelMastersAsyncHandler(
+	client Gs2VersionRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeMaintenanceModelMastersAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeMaintenanceModelMastersAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeMaintenanceModelMastersResult
+	if asyncResult.Err != nil {
+		callback <- DescribeMaintenanceModelMastersAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeMaintenanceModelMastersAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeMaintenanceModelMastersAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionRestClient) DescribeMaintenanceModelMastersAsync(
+	request *DescribeMaintenanceModelMastersRequest,
+	callback chan<- DescribeMaintenanceModelMastersAsyncResult,
+) {
+	path := "/{namespaceName}/master/maintenance"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.NamePrefix != nil {
+		queryStrings["namePrefix"] = core.ToString(*request.NamePrefix)
+	}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeMaintenanceModelMastersAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("version", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionRestClient) DescribeMaintenanceModelMasters(
+	request *DescribeMaintenanceModelMastersRequest,
+) (*DescribeMaintenanceModelMastersResult, error) {
+	callback := make(chan DescribeMaintenanceModelMastersAsyncResult, 1)
+	go p.DescribeMaintenanceModelMastersAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func createMaintenanceModelMasterAsyncHandler(
+	client Gs2VersionRestClient,
+	job *core.NetworkJob,
+	callback chan<- CreateMaintenanceModelMasterAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- CreateMaintenanceModelMasterAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result CreateMaintenanceModelMasterResult
+	if asyncResult.Err != nil {
+		callback <- CreateMaintenanceModelMasterAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- CreateMaintenanceModelMasterAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- CreateMaintenanceModelMasterAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionRestClient) CreateMaintenanceModelMasterAsync(
+	request *CreateMaintenanceModelMasterRequest,
+	callback chan<- CreateMaintenanceModelMasterAsyncResult,
+) {
+	path := "/{namespaceName}/master/maintenance"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Name != nil && *request.Name != "" {
+		bodies["name"] = *request.Name
+	}
+	if request.Description != nil && *request.Description != "" {
+		bodies["description"] = *request.Description
+	}
+	if request.Metadata != nil && *request.Metadata != "" {
+		bodies["metadata"] = *request.Metadata
+	}
+	if request.ScheduleEventId != nil && *request.ScheduleEventId != "" {
+		bodies["scheduleEventId"] = *request.ScheduleEventId
+	}
+	if request.DenySecurityPolicyId != nil && *request.DenySecurityPolicyId != "" {
+		bodies["denySecurityPolicyId"] = *request.DenySecurityPolicyId
+	}
+	if request.AllowUserIds != nil {
+		var _allowUserIds []interface{}
+		for _, item := range request.AllowUserIds {
+			_allowUserIds = append(_allowUserIds, item)
+		}
+		bodies["allowUserIds"] = _allowUserIds
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go createMaintenanceModelMasterAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("version", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionRestClient) CreateMaintenanceModelMaster(
+	request *CreateMaintenanceModelMasterRequest,
+) (*CreateMaintenanceModelMasterResult, error) {
+	callback := make(chan CreateMaintenanceModelMasterAsyncResult, 1)
+	go p.CreateMaintenanceModelMasterAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getMaintenanceModelMasterAsyncHandler(
+	client Gs2VersionRestClient,
+	job *core.NetworkJob,
+	callback chan<- GetMaintenanceModelMasterAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetMaintenanceModelMasterAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetMaintenanceModelMasterResult
+	if asyncResult.Err != nil {
+		callback <- GetMaintenanceModelMasterAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetMaintenanceModelMasterAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetMaintenanceModelMasterAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionRestClient) GetMaintenanceModelMasterAsync(
+	request *GetMaintenanceModelMasterRequest,
+	callback chan<- GetMaintenanceModelMasterAsyncResult,
+) {
+	path := "/{namespaceName}/master/maintenance/{maintenanceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.MaintenanceName != nil && *request.MaintenanceName != "" {
+		path = strings.ReplaceAll(path, "{maintenanceName}", core.ToString(*request.MaintenanceName))
+	} else {
+		path = strings.ReplaceAll(path, "{maintenanceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getMaintenanceModelMasterAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("version", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionRestClient) GetMaintenanceModelMaster(
+	request *GetMaintenanceModelMasterRequest,
+) (*GetMaintenanceModelMasterResult, error) {
+	callback := make(chan GetMaintenanceModelMasterAsyncResult, 1)
+	go p.GetMaintenanceModelMasterAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func updateMaintenanceModelMasterAsyncHandler(
+	client Gs2VersionRestClient,
+	job *core.NetworkJob,
+	callback chan<- UpdateMaintenanceModelMasterAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- UpdateMaintenanceModelMasterAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result UpdateMaintenanceModelMasterResult
+	if asyncResult.Err != nil {
+		callback <- UpdateMaintenanceModelMasterAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- UpdateMaintenanceModelMasterAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- UpdateMaintenanceModelMasterAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionRestClient) UpdateMaintenanceModelMasterAsync(
+	request *UpdateMaintenanceModelMasterRequest,
+	callback chan<- UpdateMaintenanceModelMasterAsyncResult,
+) {
+	path := "/{namespaceName}/master/maintenance/{maintenanceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.MaintenanceName != nil && *request.MaintenanceName != "" {
+		path = strings.ReplaceAll(path, "{maintenanceName}", core.ToString(*request.MaintenanceName))
+	} else {
+		path = strings.ReplaceAll(path, "{maintenanceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Description != nil && *request.Description != "" {
+		bodies["description"] = *request.Description
+	}
+	if request.Metadata != nil && *request.Metadata != "" {
+		bodies["metadata"] = *request.Metadata
+	}
+	if request.ScheduleEventId != nil && *request.ScheduleEventId != "" {
+		bodies["scheduleEventId"] = *request.ScheduleEventId
+	}
+	if request.DenySecurityPolicyId != nil && *request.DenySecurityPolicyId != "" {
+		bodies["denySecurityPolicyId"] = *request.DenySecurityPolicyId
+	}
+	if request.AllowUserIds != nil {
+		var _allowUserIds []interface{}
+		for _, item := range request.AllowUserIds {
+			_allowUserIds = append(_allowUserIds, item)
+		}
+		bodies["allowUserIds"] = _allowUserIds
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go updateMaintenanceModelMasterAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("version", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Put,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionRestClient) UpdateMaintenanceModelMaster(
+	request *UpdateMaintenanceModelMasterRequest,
+) (*UpdateMaintenanceModelMasterResult, error) {
+	callback := make(chan UpdateMaintenanceModelMasterAsyncResult, 1)
+	go p.UpdateMaintenanceModelMasterAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func deleteMaintenanceModelMasterAsyncHandler(
+	client Gs2VersionRestClient,
+	job *core.NetworkJob,
+	callback chan<- DeleteMaintenanceModelMasterAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteMaintenanceModelMasterAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteMaintenanceModelMasterResult
+	if asyncResult.Err != nil {
+		callback <- DeleteMaintenanceModelMasterAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteMaintenanceModelMasterAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeleteMaintenanceModelMasterAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionRestClient) DeleteMaintenanceModelMasterAsync(
+	request *DeleteMaintenanceModelMasterRequest,
+	callback chan<- DeleteMaintenanceModelMasterAsyncResult,
+) {
+	path := "/{namespaceName}/master/maintenance/{maintenanceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.MaintenanceName != nil && *request.MaintenanceName != "" {
+		path = strings.ReplaceAll(path, "{maintenanceName}", core.ToString(*request.MaintenanceName))
+	} else {
+		path = strings.ReplaceAll(path, "{maintenanceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deleteMaintenanceModelMasterAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("version", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Delete,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionRestClient) DeleteMaintenanceModelMaster(
+	request *DeleteMaintenanceModelMasterRequest,
+) (*DeleteMaintenanceModelMasterResult, error) {
+	callback := make(chan DeleteMaintenanceModelMasterAsyncResult, 1)
+	go p.DeleteMaintenanceModelMasterAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func describeMaintenanceModelsAsyncHandler(
+	client Gs2VersionRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeMaintenanceModelsAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeMaintenanceModelsAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeMaintenanceModelsResult
+	if asyncResult.Err != nil {
+		callback <- DescribeMaintenanceModelsAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeMaintenanceModelsAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeMaintenanceModelsAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionRestClient) DescribeMaintenanceModelsAsync(
+	request *DescribeMaintenanceModelsRequest,
+	callback chan<- DescribeMaintenanceModelsAsyncResult,
+) {
+	path := "/{namespaceName}/maintenance"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeMaintenanceModelsAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("version", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionRestClient) DescribeMaintenanceModels(
+	request *DescribeMaintenanceModelsRequest,
+) (*DescribeMaintenanceModelsResult, error) {
+	callback := make(chan DescribeMaintenanceModelsAsyncResult, 1)
+	go p.DescribeMaintenanceModelsAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getMaintenanceModelAsyncHandler(
+	client Gs2VersionRestClient,
+	job *core.NetworkJob,
+	callback chan<- GetMaintenanceModelAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetMaintenanceModelAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetMaintenanceModelResult
+	if asyncResult.Err != nil {
+		callback <- GetMaintenanceModelAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetMaintenanceModelAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetMaintenanceModelAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2VersionRestClient) GetMaintenanceModelAsync(
+	request *GetMaintenanceModelRequest,
+	callback chan<- GetMaintenanceModelAsyncResult,
+) {
+	path := "/{namespaceName}/maintenance/{maintenanceName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.MaintenanceName != nil && *request.MaintenanceName != "" {
+		path = strings.ReplaceAll(path, "{maintenanceName}", core.ToString(*request.MaintenanceName))
+	} else {
+		path = strings.ReplaceAll(path, "{maintenanceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getMaintenanceModelAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("version", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2VersionRestClient) GetMaintenanceModel(
+	request *GetMaintenanceModelRequest,
+) (*GetMaintenanceModelResult, error) {
+	callback := make(chan GetMaintenanceModelAsyncResult, 1)
+	go p.GetMaintenanceModelAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func describeAcceptVersionsAsyncHandler(
 	client Gs2VersionRestClient,
 	job *core.NetworkJob,
