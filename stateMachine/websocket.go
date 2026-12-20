@@ -2949,6 +2949,109 @@ func (p Gs2StateMachineWebSocketClient) DeleteStatusByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2StateMachineWebSocketClient) restoreStatusByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RestoreStatusByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreStatusByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreStatusByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreStatusByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RestoreStatusByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StateMachineWebSocketClient) RestoreStatusByUserIdAsync(
+	request *RestoreStatusByUserIdRequest,
+	callback chan<- RestoreStatusByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "state_machine",
+			"component":   "status",
+			"function":    "restoreStatusByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.Status != nil {
+		bodies["status"] = request.Status.ToDict()
+	}
+	if request.TtlAt != nil {
+		bodies["ttlAt"] = *request.TtlAt
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.restoreStatusByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StateMachineWebSocketClient) RestoreStatusByUserId(
+	request *RestoreStatusByUserIdRequest,
+) (*RestoreStatusByUserIdResult, error) {
+	callback := make(chan RestoreStatusByUserIdAsyncResult, 1)
+	go p.RestoreStatusByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2StateMachineWebSocketClient) exitStateMachineAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- ExitStateMachineAsyncResult,
@@ -3142,6 +3245,188 @@ func (p Gs2StateMachineWebSocketClient) ExitStateMachineByUserId(
 ) (*ExitStateMachineByUserIdResult, error) {
 	callback := make(chan ExitStateMachineByUserIdAsyncResult, 1)
 	go p.ExitStateMachineByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2StateMachineWebSocketClient) restoreStatusByStampSheetAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- RestoreStatusByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreStatusByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreStatusByStampSheetResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreStatusByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- RestoreStatusByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StateMachineWebSocketClient) RestoreStatusByStampSheetAsync(
+	request *RestoreStatusByStampSheetRequest,
+	callback chan<- RestoreStatusByStampSheetAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "state_machine",
+			"component":   "status",
+			"function":    "restoreStatusByStampSheet",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.restoreStatusByStampSheetAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StateMachineWebSocketClient) RestoreStatusByStampSheet(
+	request *RestoreStatusByStampSheetRequest,
+) (*RestoreStatusByStampSheetResult, error) {
+	callback := make(chan RestoreStatusByStampSheetAsyncResult, 1)
+	go p.RestoreStatusByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2StateMachineWebSocketClient) deleteStatusByStampTaskAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DeleteStatusByStampTaskAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteStatusByStampTaskAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteStatusByStampTaskResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteStatusByStampTaskAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DeleteStatusByStampTaskAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StateMachineWebSocketClient) DeleteStatusByStampTaskAsync(
+	request *DeleteStatusByStampTaskRequest,
+	callback chan<- DeleteStatusByStampTaskAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "state_machine",
+			"component":   "status",
+			"function":    "deleteStatusByStampTask",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampTask != nil && *request.StampTask != "" {
+		bodies["stampTask"] = *request.StampTask
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.deleteStatusByStampTaskAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StateMachineWebSocketClient) DeleteStatusByStampTask(
+	request *DeleteStatusByStampTaskRequest,
+) (*DeleteStatusByStampTaskResult, error) {
+	callback := make(chan DeleteStatusByStampTaskAsyncResult, 1)
+	go p.DeleteStatusByStampTaskAsync(
 		request,
 		callback,
 	)

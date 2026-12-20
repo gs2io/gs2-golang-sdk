@@ -3052,6 +3052,114 @@ func (p Gs2StateMachineRestClient) DeleteStatusByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func restoreStatusByUserIdAsyncHandler(
+	client Gs2StateMachineRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreStatusByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreStatusByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreStatusByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- RestoreStatusByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreStatusByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreStatusByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StateMachineRestClient) RestoreStatusByUserIdAsync(
+	request *RestoreStatusByUserIdRequest,
+	callback chan<- RestoreStatusByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/status/restore"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Status != nil {
+		bodies["status"] = request.Status.ToDict()
+	}
+	if request.TtlAt != nil {
+		bodies["ttlAt"] = *request.TtlAt
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreStatusByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("state-machine", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StateMachineRestClient) RestoreStatusByUserId(
+	request *RestoreStatusByUserIdRequest,
+) (*RestoreStatusByUserIdResult, error) {
+	callback := make(chan RestoreStatusByUserIdAsyncResult, 1)
+	go p.RestoreStatusByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func exitStateMachineAsyncHandler(
 	client Gs2StateMachineRestClient,
 	job *core.NetworkJob,
@@ -3254,6 +3362,190 @@ func (p Gs2StateMachineRestClient) ExitStateMachineByUserId(
 ) (*ExitStateMachineByUserIdResult, error) {
 	callback := make(chan ExitStateMachineByUserIdAsyncResult, 1)
 	go p.ExitStateMachineByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func restoreStatusByStampSheetAsyncHandler(
+	client Gs2StateMachineRestClient,
+	job *core.NetworkJob,
+	callback chan<- RestoreStatusByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- RestoreStatusByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result RestoreStatusByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- RestoreStatusByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- RestoreStatusByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- RestoreStatusByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StateMachineRestClient) RestoreStatusByStampSheetAsync(
+	request *RestoreStatusByStampSheetRequest,
+	callback chan<- RestoreStatusByStampSheetAsyncResult,
+) {
+	path := "/stamp/status/restore"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go restoreStatusByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("state-machine", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StateMachineRestClient) RestoreStatusByStampSheet(
+	request *RestoreStatusByStampSheetRequest,
+) (*RestoreStatusByStampSheetResult, error) {
+	callback := make(chan RestoreStatusByStampSheetAsyncResult, 1)
+	go p.RestoreStatusByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func deleteStatusByStampTaskAsyncHandler(
+	client Gs2StateMachineRestClient,
+	job *core.NetworkJob,
+	callback chan<- DeleteStatusByStampTaskAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteStatusByStampTaskAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteStatusByStampTaskResult
+	if asyncResult.Err != nil {
+		callback <- DeleteStatusByStampTaskAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteStatusByStampTaskAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeleteStatusByStampTaskAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2StateMachineRestClient) DeleteStatusByStampTaskAsync(
+	request *DeleteStatusByStampTaskRequest,
+	callback chan<- DeleteStatusByStampTaskAsyncResult,
+) {
+	path := "/stamp/status/delete"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampTask != nil && *request.StampTask != "" {
+		bodies["stampTask"] = *request.StampTask
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deleteStatusByStampTaskAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("state-machine", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2StateMachineRestClient) DeleteStatusByStampTask(
+	request *DeleteStatusByStampTaskRequest,
+) (*DeleteStatusByStampTaskResult, error) {
+	callback := make(chan DeleteStatusByStampTaskAsyncResult, 1)
+	go p.DeleteStatusByStampTaskAsync(
 		request,
 		callback,
 	)
