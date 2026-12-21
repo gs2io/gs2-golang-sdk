@@ -1946,3 +1946,860 @@ func (p CommitVoteResult) ToDict() map[string]interface{} {
 func (p CommitVoteResult) Pointer() *CommitVoteResult {
 	return &p
 }
+
+type DescribeParticipationsResult struct {
+	Items         []Participation      `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeParticipationsAsyncResult struct {
+	result *DescribeParticipationsResult
+	err    error
+}
+
+func NewDescribeParticipationsResultFromJson(data string) DescribeParticipationsResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeParticipationsResultFromDict(dict)
+}
+
+func NewDescribeParticipationsResultFromDict(data map[string]interface{}) DescribeParticipationsResult {
+	return DescribeParticipationsResult{
+		Items: func() []Participation {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastParticipations(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeParticipationsResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastParticipationsFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeParticipationsResult) Pointer() *DescribeParticipationsResult {
+	return &p
+}
+
+type DescribeParticipationsByUserIdResult struct {
+	Items         []Participation      `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeParticipationsByUserIdAsyncResult struct {
+	result *DescribeParticipationsByUserIdResult
+	err    error
+}
+
+func NewDescribeParticipationsByUserIdResultFromJson(data string) DescribeParticipationsByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeParticipationsByUserIdResultFromDict(dict)
+}
+
+func NewDescribeParticipationsByUserIdResultFromDict(data map[string]interface{}) DescribeParticipationsByUserIdResult {
+	return DescribeParticipationsByUserIdResult{
+		Items: func() []Participation {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastParticipations(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeParticipationsByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastParticipationsFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeParticipationsByUserIdResult) Pointer() *DescribeParticipationsByUserIdResult {
+	return &p
+}
+
+type GetParticipationResult struct {
+	Item     *Participation       `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type GetParticipationAsyncResult struct {
+	result *GetParticipationResult
+	err    error
+}
+
+func NewGetParticipationResultFromJson(data string) GetParticipationResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetParticipationResultFromDict(dict)
+}
+
+func NewGetParticipationResultFromDict(data map[string]interface{}) GetParticipationResult {
+	return GetParticipationResult{
+		Item: func() *Participation {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewParticipationFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetParticipationResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetParticipationResult) Pointer() *GetParticipationResult {
+	return &p
+}
+
+type GetParticipationByUserIdResult struct {
+	Item     *Participation       `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type GetParticipationByUserIdAsyncResult struct {
+	result *GetParticipationByUserIdResult
+	err    error
+}
+
+func NewGetParticipationByUserIdResultFromJson(data string) GetParticipationByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetParticipationByUserIdResultFromDict(dict)
+}
+
+func NewGetParticipationByUserIdResultFromDict(data map[string]interface{}) GetParticipationByUserIdResult {
+	return GetParticipationByUserIdResult{
+		Item: func() *Participation {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewParticipationFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetParticipationByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetParticipationByUserIdResult) Pointer() *GetParticipationByUserIdResult {
+	return &p
+}
+
+type DescribeReceivedSeasonRewardsResult struct {
+	Items         []ReceivedSeasonReward `json:"items"`
+	NextPageToken *string                `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata   `json:"metadata"`
+}
+
+type DescribeReceivedSeasonRewardsAsyncResult struct {
+	result *DescribeReceivedSeasonRewardsResult
+	err    error
+}
+
+func NewDescribeReceivedSeasonRewardsResultFromJson(data string) DescribeReceivedSeasonRewardsResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeReceivedSeasonRewardsResultFromDict(dict)
+}
+
+func NewDescribeReceivedSeasonRewardsResultFromDict(data map[string]interface{}) DescribeReceivedSeasonRewardsResult {
+	return DescribeReceivedSeasonRewardsResult{
+		Items: func() []ReceivedSeasonReward {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastReceivedSeasonRewards(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeReceivedSeasonRewardsResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastReceivedSeasonRewardsFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeReceivedSeasonRewardsResult) Pointer() *DescribeReceivedSeasonRewardsResult {
+	return &p
+}
+
+type DescribeReceivedSeasonRewardsByUserIdResult struct {
+	Items         []ReceivedSeasonReward `json:"items"`
+	NextPageToken *string                `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata   `json:"metadata"`
+}
+
+type DescribeReceivedSeasonRewardsByUserIdAsyncResult struct {
+	result *DescribeReceivedSeasonRewardsByUserIdResult
+	err    error
+}
+
+func NewDescribeReceivedSeasonRewardsByUserIdResultFromJson(data string) DescribeReceivedSeasonRewardsByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeReceivedSeasonRewardsByUserIdResultFromDict(dict)
+}
+
+func NewDescribeReceivedSeasonRewardsByUserIdResultFromDict(data map[string]interface{}) DescribeReceivedSeasonRewardsByUserIdResult {
+	return DescribeReceivedSeasonRewardsByUserIdResult{
+		Items: func() []ReceivedSeasonReward {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastReceivedSeasonRewards(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeReceivedSeasonRewardsByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastReceivedSeasonRewardsFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeReceivedSeasonRewardsByUserIdResult) Pointer() *DescribeReceivedSeasonRewardsByUserIdResult {
+	return &p
+}
+
+type GetReceivedSeasonRewardResult struct {
+	Item     *ReceivedSeasonReward `json:"item"`
+	Metadata *core.ResultMetadata  `json:"metadata"`
+}
+
+type GetReceivedSeasonRewardAsyncResult struct {
+	result *GetReceivedSeasonRewardResult
+	err    error
+}
+
+func NewGetReceivedSeasonRewardResultFromJson(data string) GetReceivedSeasonRewardResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetReceivedSeasonRewardResultFromDict(dict)
+}
+
+func NewGetReceivedSeasonRewardResultFromDict(data map[string]interface{}) GetReceivedSeasonRewardResult {
+	return GetReceivedSeasonRewardResult{
+		Item: func() *ReceivedSeasonReward {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewReceivedSeasonRewardFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetReceivedSeasonRewardResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetReceivedSeasonRewardResult) Pointer() *GetReceivedSeasonRewardResult {
+	return &p
+}
+
+type GetReceivedSeasonRewardByUserIdResult struct {
+	Item     *ReceivedSeasonReward `json:"item"`
+	Metadata *core.ResultMetadata  `json:"metadata"`
+}
+
+type GetReceivedSeasonRewardByUserIdAsyncResult struct {
+	result *GetReceivedSeasonRewardByUserIdResult
+	err    error
+}
+
+func NewGetReceivedSeasonRewardByUserIdResultFromJson(data string) GetReceivedSeasonRewardByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetReceivedSeasonRewardByUserIdResultFromDict(dict)
+}
+
+func NewGetReceivedSeasonRewardByUserIdResultFromDict(data map[string]interface{}) GetReceivedSeasonRewardByUserIdResult {
+	return GetReceivedSeasonRewardByUserIdResult{
+		Item: func() *ReceivedSeasonReward {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewReceivedSeasonRewardFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetReceivedSeasonRewardByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetReceivedSeasonRewardByUserIdResult) Pointer() *GetReceivedSeasonRewardByUserIdResult {
+	return &p
+}
+
+type ReceiveSeasonRewardResult struct {
+	Item                      *SeasonModel            `json:"item"`
+	AcquireActions            []AcquireAction         `json:"acquireActions"`
+	TransactionId             *string                 `json:"transactionId"`
+	StampSheet                *string                 `json:"stampSheet"`
+	StampSheetEncryptionKeyId *string                 `json:"stampSheetEncryptionKeyId"`
+	AutoRunStampSheet         *bool                   `json:"autoRunStampSheet"`
+	AtomicCommit              *bool                   `json:"atomicCommit"`
+	Transaction               *string                 `json:"transaction"`
+	TransactionResult         *core.TransactionResult `json:"transactionResult"`
+	Metadata                  *core.ResultMetadata    `json:"metadata"`
+}
+
+type ReceiveSeasonRewardAsyncResult struct {
+	result *ReceiveSeasonRewardResult
+	err    error
+}
+
+func NewReceiveSeasonRewardResultFromJson(data string) ReceiveSeasonRewardResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewReceiveSeasonRewardResultFromDict(dict)
+}
+
+func NewReceiveSeasonRewardResultFromDict(data map[string]interface{}) ReceiveSeasonRewardResult {
+	return ReceiveSeasonRewardResult{
+		Item: func() *SeasonModel {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewSeasonModelFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		AcquireActions: func() []AcquireAction {
+			if data["acquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["acquireActions"]))
+		}(),
+		TransactionId: func() *string {
+			v, ok := data["transactionId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transactionId"])
+		}(),
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		StampSheetEncryptionKeyId: func() *string {
+			v, ok := data["stampSheetEncryptionKeyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheetEncryptionKeyId"])
+		}(),
+		AutoRunStampSheet: func() *bool {
+			v, ok := data["autoRunStampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["autoRunStampSheet"])
+		}(),
+		AtomicCommit: func() *bool {
+			v, ok := data["atomicCommit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["atomicCommit"])
+		}(),
+		Transaction: func() *string {
+			v, ok := data["transaction"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transaction"])
+		}(),
+		TransactionResult: func() *core.TransactionResult {
+			v, ok := data["transactionResult"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.NewTransactionResultFromDict(core.CastMap(data["transactionResult"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p ReceiveSeasonRewardResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"acquireActions": CastAcquireActionsFromDict(
+			p.AcquireActions,
+		),
+		"transactionId":             p.TransactionId,
+		"stampSheet":                p.StampSheet,
+		"stampSheetEncryptionKeyId": p.StampSheetEncryptionKeyId,
+		"autoRunStampSheet":         p.AutoRunStampSheet,
+		"atomicCommit":              p.AtomicCommit,
+		"transaction":               p.Transaction,
+		"transactionResult": func() map[string]interface{} {
+			if p.TransactionResult == nil {
+				return nil
+			}
+			return p.TransactionResult.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p ReceiveSeasonRewardResult) Pointer() *ReceiveSeasonRewardResult {
+	return &p
+}
+
+type ReceiveSeasonRewardByUserIdResult struct {
+	Item                      *SeasonModel            `json:"item"`
+	AcquireActions            []AcquireAction         `json:"acquireActions"`
+	TransactionId             *string                 `json:"transactionId"`
+	StampSheet                *string                 `json:"stampSheet"`
+	StampSheetEncryptionKeyId *string                 `json:"stampSheetEncryptionKeyId"`
+	AutoRunStampSheet         *bool                   `json:"autoRunStampSheet"`
+	AtomicCommit              *bool                   `json:"atomicCommit"`
+	Transaction               *string                 `json:"transaction"`
+	TransactionResult         *core.TransactionResult `json:"transactionResult"`
+	Metadata                  *core.ResultMetadata    `json:"metadata"`
+}
+
+type ReceiveSeasonRewardByUserIdAsyncResult struct {
+	result *ReceiveSeasonRewardByUserIdResult
+	err    error
+}
+
+func NewReceiveSeasonRewardByUserIdResultFromJson(data string) ReceiveSeasonRewardByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewReceiveSeasonRewardByUserIdResultFromDict(dict)
+}
+
+func NewReceiveSeasonRewardByUserIdResultFromDict(data map[string]interface{}) ReceiveSeasonRewardByUserIdResult {
+	return ReceiveSeasonRewardByUserIdResult{
+		Item: func() *SeasonModel {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewSeasonModelFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		AcquireActions: func() []AcquireAction {
+			if data["acquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["acquireActions"]))
+		}(),
+		TransactionId: func() *string {
+			v, ok := data["transactionId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transactionId"])
+		}(),
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		StampSheetEncryptionKeyId: func() *string {
+			v, ok := data["stampSheetEncryptionKeyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheetEncryptionKeyId"])
+		}(),
+		AutoRunStampSheet: func() *bool {
+			v, ok := data["autoRunStampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["autoRunStampSheet"])
+		}(),
+		AtomicCommit: func() *bool {
+			v, ok := data["atomicCommit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["atomicCommit"])
+		}(),
+		Transaction: func() *string {
+			v, ok := data["transaction"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transaction"])
+		}(),
+		TransactionResult: func() *core.TransactionResult {
+			v, ok := data["transactionResult"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.NewTransactionResultFromDict(core.CastMap(data["transactionResult"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p ReceiveSeasonRewardByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"acquireActions": CastAcquireActionsFromDict(
+			p.AcquireActions,
+		),
+		"transactionId":             p.TransactionId,
+		"stampSheet":                p.StampSheet,
+		"stampSheetEncryptionKeyId": p.StampSheetEncryptionKeyId,
+		"autoRunStampSheet":         p.AutoRunStampSheet,
+		"atomicCommit":              p.AtomicCommit,
+		"transaction":               p.Transaction,
+		"transactionResult": func() map[string]interface{} {
+			if p.TransactionResult == nil {
+				return nil
+			}
+			return p.TransactionResult.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p ReceiveSeasonRewardByUserIdResult) Pointer() *ReceiveSeasonRewardByUserIdResult {
+	return &p
+}
+
+type MarkSeasonRewardReceivedByUserIdResult struct {
+	Item     *ReceivedSeasonReward `json:"item"`
+	Metadata *core.ResultMetadata  `json:"metadata"`
+}
+
+type MarkSeasonRewardReceivedByUserIdAsyncResult struct {
+	result *MarkSeasonRewardReceivedByUserIdResult
+	err    error
+}
+
+func NewMarkSeasonRewardReceivedByUserIdResultFromJson(data string) MarkSeasonRewardReceivedByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewMarkSeasonRewardReceivedByUserIdResultFromDict(dict)
+}
+
+func NewMarkSeasonRewardReceivedByUserIdResultFromDict(data map[string]interface{}) MarkSeasonRewardReceivedByUserIdResult {
+	return MarkSeasonRewardReceivedByUserIdResult{
+		Item: func() *ReceivedSeasonReward {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewReceivedSeasonRewardFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p MarkSeasonRewardReceivedByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p MarkSeasonRewardReceivedByUserIdResult) Pointer() *MarkSeasonRewardReceivedByUserIdResult {
+	return &p
+}
+
+type MarkSeasonRewardReceivedByStampTaskResult struct {
+	Item            *ReceivedSeasonReward `json:"item"`
+	NewContextStack *string               `json:"newContextStack"`
+	Metadata        *core.ResultMetadata  `json:"metadata"`
+}
+
+type MarkSeasonRewardReceivedByStampTaskAsyncResult struct {
+	result *MarkSeasonRewardReceivedByStampTaskResult
+	err    error
+}
+
+func NewMarkSeasonRewardReceivedByStampTaskResultFromJson(data string) MarkSeasonRewardReceivedByStampTaskResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewMarkSeasonRewardReceivedByStampTaskResultFromDict(dict)
+}
+
+func NewMarkSeasonRewardReceivedByStampTaskResultFromDict(data map[string]interface{}) MarkSeasonRewardReceivedByStampTaskResult {
+	return MarkSeasonRewardReceivedByStampTaskResult{
+		Item: func() *ReceivedSeasonReward {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewReceivedSeasonRewardFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		NewContextStack: func() *string {
+			v, ok := data["newContextStack"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["newContextStack"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p MarkSeasonRewardReceivedByStampTaskResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"newContextStack": p.NewContextStack,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p MarkSeasonRewardReceivedByStampTaskResult) Pointer() *MarkSeasonRewardReceivedByStampTaskResult {
+	return &p
+}

@@ -3489,3 +3489,1277 @@ func (p Gs2SeasonRatingRestClient) CommitVote(
 	asyncResult := <-callback
 	return asyncResult.result, asyncResult.err
 }
+
+func describeParticipationsAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeParticipationsAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeParticipationsAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeParticipationsResult
+	if asyncResult.Err != nil {
+		callback <- DescribeParticipationsAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeParticipationsAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeParticipationsAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) DescribeParticipationsAsync(
+	request *DescribeParticipationsRequest,
+	callback chan<- DescribeParticipationsAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/participation"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeParticipationsAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) DescribeParticipations(
+	request *DescribeParticipationsRequest,
+) (*DescribeParticipationsResult, error) {
+	callback := make(chan DescribeParticipationsAsyncResult, 1)
+	go p.DescribeParticipationsAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func describeParticipationsByUserIdAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeParticipationsByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeParticipationsByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeParticipationsByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- DescribeParticipationsByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeParticipationsByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeParticipationsByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) DescribeParticipationsByUserIdAsync(
+	request *DescribeParticipationsByUserIdRequest,
+	callback chan<- DescribeParticipationsByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/participation"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeParticipationsByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) DescribeParticipationsByUserId(
+	request *DescribeParticipationsByUserIdRequest,
+) (*DescribeParticipationsByUserIdResult, error) {
+	callback := make(chan DescribeParticipationsByUserIdAsyncResult, 1)
+	go p.DescribeParticipationsByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getParticipationAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- GetParticipationAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetParticipationAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetParticipationResult
+	if asyncResult.Err != nil {
+		callback <- GetParticipationAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetParticipationAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetParticipationAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) GetParticipationAsync(
+	request *GetParticipationRequest,
+	callback chan<- GetParticipationAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/participation/{seasonName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.SeasonName != nil && *request.SeasonName != "" {
+		path = strings.ReplaceAll(path, "{seasonName}", core.ToString(*request.SeasonName))
+	} else {
+		path = strings.ReplaceAll(path, "{seasonName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getParticipationAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) GetParticipation(
+	request *GetParticipationRequest,
+) (*GetParticipationResult, error) {
+	callback := make(chan GetParticipationAsyncResult, 1)
+	go p.GetParticipationAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getParticipationByUserIdAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- GetParticipationByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetParticipationByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetParticipationByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- GetParticipationByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetParticipationByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetParticipationByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) GetParticipationByUserIdAsync(
+	request *GetParticipationByUserIdRequest,
+	callback chan<- GetParticipationByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/participation/{seasonName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.SeasonName != nil && *request.SeasonName != "" {
+		path = strings.ReplaceAll(path, "{seasonName}", core.ToString(*request.SeasonName))
+	} else {
+		path = strings.ReplaceAll(path, "{seasonName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getParticipationByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) GetParticipationByUserId(
+	request *GetParticipationByUserIdRequest,
+) (*GetParticipationByUserIdResult, error) {
+	callback := make(chan GetParticipationByUserIdAsyncResult, 1)
+	go p.GetParticipationByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func describeReceivedSeasonRewardsAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeReceivedSeasonRewardsAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeReceivedSeasonRewardsAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeReceivedSeasonRewardsResult
+	if asyncResult.Err != nil {
+		callback <- DescribeReceivedSeasonRewardsAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeReceivedSeasonRewardsAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeReceivedSeasonRewardsAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) DescribeReceivedSeasonRewardsAsync(
+	request *DescribeReceivedSeasonRewardsRequest,
+	callback chan<- DescribeReceivedSeasonRewardsAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/reward/received"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeReceivedSeasonRewardsAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) DescribeReceivedSeasonRewards(
+	request *DescribeReceivedSeasonRewardsRequest,
+) (*DescribeReceivedSeasonRewardsResult, error) {
+	callback := make(chan DescribeReceivedSeasonRewardsAsyncResult, 1)
+	go p.DescribeReceivedSeasonRewardsAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func describeReceivedSeasonRewardsByUserIdAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeReceivedSeasonRewardsByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeReceivedSeasonRewardsByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeReceivedSeasonRewardsByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- DescribeReceivedSeasonRewardsByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeReceivedSeasonRewardsByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeReceivedSeasonRewardsByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) DescribeReceivedSeasonRewardsByUserIdAsync(
+	request *DescribeReceivedSeasonRewardsByUserIdRequest,
+	callback chan<- DescribeReceivedSeasonRewardsByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/reward/received"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeReceivedSeasonRewardsByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) DescribeReceivedSeasonRewardsByUserId(
+	request *DescribeReceivedSeasonRewardsByUserIdRequest,
+) (*DescribeReceivedSeasonRewardsByUserIdResult, error) {
+	callback := make(chan DescribeReceivedSeasonRewardsByUserIdAsyncResult, 1)
+	go p.DescribeReceivedSeasonRewardsByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getReceivedSeasonRewardAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- GetReceivedSeasonRewardAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetReceivedSeasonRewardAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetReceivedSeasonRewardResult
+	if asyncResult.Err != nil {
+		callback <- GetReceivedSeasonRewardAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetReceivedSeasonRewardAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetReceivedSeasonRewardAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) GetReceivedSeasonRewardAsync(
+	request *GetReceivedSeasonRewardRequest,
+	callback chan<- GetReceivedSeasonRewardAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/reward/received/{seasonName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.SeasonName != nil && *request.SeasonName != "" {
+		path = strings.ReplaceAll(path, "{seasonName}", core.ToString(*request.SeasonName))
+	} else {
+		path = strings.ReplaceAll(path, "{seasonName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getReceivedSeasonRewardAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) GetReceivedSeasonReward(
+	request *GetReceivedSeasonRewardRequest,
+) (*GetReceivedSeasonRewardResult, error) {
+	callback := make(chan GetReceivedSeasonRewardAsyncResult, 1)
+	go p.GetReceivedSeasonRewardAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getReceivedSeasonRewardByUserIdAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- GetReceivedSeasonRewardByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetReceivedSeasonRewardByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetReceivedSeasonRewardByUserIdResult
+	if asyncResult.Err != nil {
+		callback <- GetReceivedSeasonRewardByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetReceivedSeasonRewardByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetReceivedSeasonRewardByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) GetReceivedSeasonRewardByUserIdAsync(
+	request *GetReceivedSeasonRewardByUserIdRequest,
+	callback chan<- GetReceivedSeasonRewardByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/reward/received/{seasonName}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.SeasonName != nil && *request.SeasonName != "" {
+		path = strings.ReplaceAll(path, "{seasonName}", core.ToString(*request.SeasonName))
+	} else {
+		path = strings.ReplaceAll(path, "{seasonName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getReceivedSeasonRewardByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) GetReceivedSeasonRewardByUserId(
+	request *GetReceivedSeasonRewardByUserIdRequest,
+) (*GetReceivedSeasonRewardByUserIdResult, error) {
+	callback := make(chan GetReceivedSeasonRewardByUserIdAsyncResult, 1)
+	go p.GetReceivedSeasonRewardByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func receiveSeasonRewardAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- ReceiveSeasonRewardAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- ReceiveSeasonRewardAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result ReceiveSeasonRewardResult
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.seasonNotEnded" {
+				asyncResult.Err = gs2err.SetClientError(SeasonNotEnded{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.notParticipated" {
+				asyncResult.Err = gs2err.SetClientError(NotParticipated{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.alreadyReceived" {
+				asyncResult.Err = gs2err.SetClientError(RewardAlreadyReceived{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.noReward" {
+				asyncResult.Err = gs2err.SetClientError(NoReward{})
+			}
+		}
+		callback <- ReceiveSeasonRewardAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- ReceiveSeasonRewardAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- ReceiveSeasonRewardAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) ReceiveSeasonRewardAsync(
+	request *ReceiveSeasonRewardRequest,
+	callback chan<- ReceiveSeasonRewardAsyncResult,
+) {
+	path := "/{namespaceName}/user/me/reward/{seasonName}/receive"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.SeasonName != nil && *request.SeasonName != "" {
+		path = strings.ReplaceAll(path, "{seasonName}", core.ToString(*request.SeasonName))
+	} else {
+		path = strings.ReplaceAll(path, "{seasonName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Config != nil {
+		var _config []interface{}
+		for _, item := range request.Config {
+			_config = append(_config, item)
+		}
+		bodies["config"] = _config
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.AccessToken != nil {
+		headers["X-GS2-ACCESS-TOKEN"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go receiveSeasonRewardAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) ReceiveSeasonReward(
+	request *ReceiveSeasonRewardRequest,
+) (*ReceiveSeasonRewardResult, error) {
+	callback := make(chan ReceiveSeasonRewardAsyncResult, 1)
+	go p.ReceiveSeasonRewardAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func receiveSeasonRewardByUserIdAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- ReceiveSeasonRewardByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- ReceiveSeasonRewardByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result ReceiveSeasonRewardByUserIdResult
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.seasonNotEnded" {
+				asyncResult.Err = gs2err.SetClientError(SeasonNotEnded{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.notParticipated" {
+				asyncResult.Err = gs2err.SetClientError(NotParticipated{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.alreadyReceived" {
+				asyncResult.Err = gs2err.SetClientError(RewardAlreadyReceived{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.noReward" {
+				asyncResult.Err = gs2err.SetClientError(NoReward{})
+			}
+		}
+		callback <- ReceiveSeasonRewardByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- ReceiveSeasonRewardByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- ReceiveSeasonRewardByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) ReceiveSeasonRewardByUserIdAsync(
+	request *ReceiveSeasonRewardByUserIdRequest,
+	callback chan<- ReceiveSeasonRewardByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/reward/{seasonName}/receive"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.SeasonName != nil && *request.SeasonName != "" {
+		path = strings.ReplaceAll(path, "{seasonName}", core.ToString(*request.SeasonName))
+	} else {
+		path = strings.ReplaceAll(path, "{seasonName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Config != nil {
+		var _config []interface{}
+		for _, item := range request.Config {
+			_config = append(_config, item)
+		}
+		bodies["config"] = _config
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go receiveSeasonRewardByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) ReceiveSeasonRewardByUserId(
+	request *ReceiveSeasonRewardByUserIdRequest,
+) (*ReceiveSeasonRewardByUserIdResult, error) {
+	callback := make(chan ReceiveSeasonRewardByUserIdAsyncResult, 1)
+	go p.ReceiveSeasonRewardByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func markSeasonRewardReceivedByUserIdAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- MarkSeasonRewardReceivedByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- MarkSeasonRewardReceivedByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result MarkSeasonRewardReceivedByUserIdResult
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "seasonRating.reward.alreadyReceived" {
+				asyncResult.Err = gs2err.SetClientError(RewardAlreadyReceived{})
+			}
+		}
+		callback <- MarkSeasonRewardReceivedByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- MarkSeasonRewardReceivedByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- MarkSeasonRewardReceivedByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) MarkSeasonRewardReceivedByUserIdAsync(
+	request *MarkSeasonRewardReceivedByUserIdRequest,
+	callback chan<- MarkSeasonRewardReceivedByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/reward/{seasonName}/received/mark"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+	if request.SeasonName != nil && *request.SeasonName != "" {
+		path = strings.ReplaceAll(path, "{seasonName}", core.ToString(*request.SeasonName))
+	} else {
+		path = strings.ReplaceAll(path, "{seasonName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go markSeasonRewardReceivedByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) MarkSeasonRewardReceivedByUserId(
+	request *MarkSeasonRewardReceivedByUserIdRequest,
+) (*MarkSeasonRewardReceivedByUserIdResult, error) {
+	callback := make(chan MarkSeasonRewardReceivedByUserIdAsyncResult, 1)
+	go p.MarkSeasonRewardReceivedByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func markSeasonRewardReceivedByStampTaskAsyncHandler(
+	client Gs2SeasonRatingRestClient,
+	job *core.NetworkJob,
+	callback chan<- MarkSeasonRewardReceivedByStampTaskAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- MarkSeasonRewardReceivedByStampTaskAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result MarkSeasonRewardReceivedByStampTaskResult
+	if asyncResult.Err != nil {
+		callback <- MarkSeasonRewardReceivedByStampTaskAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- MarkSeasonRewardReceivedByStampTaskAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- MarkSeasonRewardReceivedByStampTaskAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SeasonRatingRestClient) MarkSeasonRewardReceivedByStampTaskAsync(
+	request *MarkSeasonRewardReceivedByStampTaskRequest,
+	callback chan<- MarkSeasonRewardReceivedByStampTaskAsyncResult,
+) {
+	path := "/stamp/reward/received/mark"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampTask != nil && *request.StampTask != "" {
+		bodies["stampTask"] = *request.StampTask
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go markSeasonRewardReceivedByStampTaskAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("season-rating", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SeasonRatingRestClient) MarkSeasonRewardReceivedByStampTask(
+	request *MarkSeasonRewardReceivedByStampTaskRequest,
+) (*MarkSeasonRewardReceivedByStampTaskResult, error) {
+	callback := make(chan MarkSeasonRewardReceivedByStampTaskAsyncResult, 1)
+	go p.MarkSeasonRewardReceivedByStampTaskAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}

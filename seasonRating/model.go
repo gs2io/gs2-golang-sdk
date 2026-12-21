@@ -1028,11 +1028,12 @@ func CastSeasonModelsFromDict(data []SeasonModel) []interface{} {
 }
 
 type TierModel struct {
-	Metadata           *string `json:"metadata"`
-	RaiseRankBonus     *int32  `json:"raiseRankBonus"`
-	EntryFee           *int32  `json:"entryFee"`
-	MinimumChangePoint *int32  `json:"minimumChangePoint"`
-	MaximumChangePoint *int32  `json:"maximumChangePoint"`
+	Metadata             *string         `json:"metadata"`
+	RaiseRankBonus       *int32          `json:"raiseRankBonus"`
+	EntryFee             *int32          `json:"entryFee"`
+	MinimumChangePoint   *int32          `json:"minimumChangePoint"`
+	MaximumChangePoint   *int32          `json:"maximumChangePoint"`
+	RewardAcquireActions []AcquireAction `json:"rewardAcquireActions"`
 }
 
 func (p *TierModel) UnmarshalJSON(data []byte) error {
@@ -1092,6 +1093,9 @@ func (p *TierModel) UnmarshalJSON(data []byte) error {
 		if v, ok := d["maximumChangePoint"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.MaximumChangePoint)
 		}
+		if v, ok := d["rewardAcquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RewardAcquireActions)
+		}
 	}
 	return nil
 }
@@ -1139,6 +1143,12 @@ func NewTierModelFromDict(data map[string]interface{}) TierModel {
 			}
 			return core.CastInt32(data["maximumChangePoint"])
 		}(),
+		RewardAcquireActions: func() []AcquireAction {
+			if data["rewardAcquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["rewardAcquireActions"]))
+		}(),
 	}
 }
 
@@ -1158,6 +1168,11 @@ func (p TierModel) ToDict() map[string]interface{} {
 	}
 	if p.MaximumChangePoint != nil {
 		m["maximumChangePoint"] = p.MaximumChangePoint
+	}
+	if p.RewardAcquireActions != nil {
+		m["rewardAcquireActions"] = CastAcquireActionsFromDict(
+			p.RewardAcquireActions,
+		)
 	}
 	return m
 }
@@ -3678,6 +3693,662 @@ func CastVotes(data []interface{}) []Vote {
 }
 
 func CastVotesFromDict(data []Vote) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type Participation struct {
+	ParticipationId *string `json:"participationId"`
+	SeasonName      *string `json:"seasonName"`
+	UserId          *string `json:"userId"`
+	CreatedAt       *int64  `json:"createdAt"`
+	Revision        *int64  `json:"revision"`
+}
+
+func (p *Participation) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = Participation{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = Participation{}
+	} else {
+		*p = Participation{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["participationId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ParticipationId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ParticipationId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ParticipationId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ParticipationId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ParticipationId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ParticipationId)
+				}
+			}
+		}
+		if v, ok := d["seasonName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.SeasonName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.SeasonName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.SeasonName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.SeasonName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.SeasonName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.SeasonName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["createdAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CreatedAt)
+		}
+		if v, ok := d["revision"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Revision)
+		}
+	}
+	return nil
+}
+
+func NewParticipationFromJson(data string) Participation {
+	req := Participation{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewParticipationFromDict(data map[string]interface{}) Participation {
+	return Participation{
+		ParticipationId: func() *string {
+			v, ok := data["participationId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["participationId"])
+		}(),
+		SeasonName: func() *string {
+			v, ok := data["seasonName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["seasonName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		CreatedAt: func() *int64 {
+			v, ok := data["createdAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["createdAt"])
+		}(),
+		Revision: func() *int64 {
+			v, ok := data["revision"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["revision"])
+		}(),
+	}
+}
+
+func (p Participation) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.ParticipationId != nil {
+		m["participationId"] = p.ParticipationId
+	}
+	if p.SeasonName != nil {
+		m["seasonName"] = p.SeasonName
+	}
+	if p.UserId != nil {
+		m["userId"] = p.UserId
+	}
+	if p.CreatedAt != nil {
+		m["createdAt"] = p.CreatedAt
+	}
+	if p.Revision != nil {
+		m["revision"] = p.Revision
+	}
+	return m
+}
+
+func (p Participation) Pointer() *Participation {
+	return &p
+}
+
+func CastParticipations(data []interface{}) []Participation {
+	v := make([]Participation, 0)
+	for _, d := range data {
+		v = append(v, NewParticipationFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastParticipationsFromDict(data []Participation) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type ReceivedSeasonReward struct {
+	ReceivedSeasonRewardId *string `json:"receivedSeasonRewardId"`
+	SeasonName             *string `json:"seasonName"`
+	UserId                 *string `json:"userId"`
+	ReceivedAt             *int64  `json:"receivedAt"`
+	Revision               *int64  `json:"revision"`
+}
+
+func (p *ReceivedSeasonReward) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = ReceivedSeasonReward{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = ReceivedSeasonReward{}
+	} else {
+		*p = ReceivedSeasonReward{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["receivedSeasonRewardId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ReceivedSeasonRewardId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ReceivedSeasonRewardId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ReceivedSeasonRewardId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ReceivedSeasonRewardId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ReceivedSeasonRewardId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ReceivedSeasonRewardId)
+				}
+			}
+		}
+		if v, ok := d["seasonName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.SeasonName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.SeasonName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.SeasonName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.SeasonName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.SeasonName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.SeasonName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["receivedAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ReceivedAt)
+		}
+		if v, ok := d["revision"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Revision)
+		}
+	}
+	return nil
+}
+
+func NewReceivedSeasonRewardFromJson(data string) ReceivedSeasonReward {
+	req := ReceivedSeasonReward{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewReceivedSeasonRewardFromDict(data map[string]interface{}) ReceivedSeasonReward {
+	return ReceivedSeasonReward{
+		ReceivedSeasonRewardId: func() *string {
+			v, ok := data["receivedSeasonRewardId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["receivedSeasonRewardId"])
+		}(),
+		SeasonName: func() *string {
+			v, ok := data["seasonName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["seasonName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		ReceivedAt: func() *int64 {
+			v, ok := data["receivedAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["receivedAt"])
+		}(),
+		Revision: func() *int64 {
+			v, ok := data["revision"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["revision"])
+		}(),
+	}
+}
+
+func (p ReceivedSeasonReward) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.ReceivedSeasonRewardId != nil {
+		m["receivedSeasonRewardId"] = p.ReceivedSeasonRewardId
+	}
+	if p.SeasonName != nil {
+		m["seasonName"] = p.SeasonName
+	}
+	if p.UserId != nil {
+		m["userId"] = p.UserId
+	}
+	if p.ReceivedAt != nil {
+		m["receivedAt"] = p.ReceivedAt
+	}
+	if p.Revision != nil {
+		m["revision"] = p.Revision
+	}
+	return m
+}
+
+func (p ReceivedSeasonReward) Pointer() *ReceivedSeasonReward {
+	return &p
+}
+
+func CastReceivedSeasonRewards(data []interface{}) []ReceivedSeasonReward {
+	v := make([]ReceivedSeasonReward, 0)
+	for _, d := range data {
+		v = append(v, NewReceivedSeasonRewardFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastReceivedSeasonRewardsFromDict(data []ReceivedSeasonReward) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type AcquireAction struct {
+	Action  *string `json:"action"`
+	Request *string `json:"request"`
+}
+
+func (p *AcquireAction) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = AcquireAction{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = AcquireAction{}
+	} else {
+		*p = AcquireAction{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["action"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Action = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Action = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Action = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Action = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Action = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Action)
+				}
+			}
+		}
+		if v, ok := d["request"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Request = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Request = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Request = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Request = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Request = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Request)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewAcquireActionFromJson(data string) AcquireAction {
+	req := AcquireAction{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewAcquireActionFromDict(data map[string]interface{}) AcquireAction {
+	return AcquireAction{
+		Action: func() *string {
+			v, ok := data["action"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["action"])
+		}(),
+		Request: func() *string {
+			v, ok := data["request"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["request"])
+		}(),
+	}
+}
+
+func (p AcquireAction) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Action != nil {
+		m["action"] = p.Action
+	}
+	if p.Request != nil {
+		m["request"] = p.Request
+	}
+	return m
+}
+
+func (p AcquireAction) Pointer() *AcquireAction {
+	return &p
+}
+
+func CastAcquireActions(data []interface{}) []AcquireAction {
+	v := make([]AcquireAction, 0)
+	for _, d := range data {
+		v = append(v, NewAcquireActionFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastAcquireActionsFromDict(data []AcquireAction) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type Config struct {
+	Key   *string `json:"key"`
+	Value *string `json:"value"`
+}
+
+func (p *Config) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = Config{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = Config{}
+	} else {
+		*p = Config{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["key"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Key = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Key = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Key = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Key = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Key = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Key)
+				}
+			}
+		}
+		if v, ok := d["value"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Value = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Value = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Value = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Value = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Value = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Value)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewConfigFromJson(data string) Config {
+	req := Config{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewConfigFromDict(data map[string]interface{}) Config {
+	return Config{
+		Key: func() *string {
+			v, ok := data["key"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["key"])
+		}(),
+		Value: func() *string {
+			v, ok := data["value"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["value"])
+		}(),
+	}
+}
+
+func (p Config) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Key != nil {
+		m["key"] = p.Key
+	}
+	if p.Value != nil {
+		m["value"] = p.Value
+	}
+	return m
+}
+
+func (p Config) Pointer() *Config {
+	return &p
+}
+
+func CastConfigs(data []interface{}) []Config {
+	v := make([]Config, 0)
+	for _, d := range data {
+		v = append(v, NewConfigFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastConfigsFromDict(data []Config) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())
