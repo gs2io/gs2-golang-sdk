@@ -1576,6 +1576,126 @@ func (p RevertUseByUserIdResult) Pointer() *RevertUseByUserIdResult {
 	return &p
 }
 
+type AcquireCampaignRewardByUserIdResult struct {
+	Items                     []AcquireAction         `json:"items"`
+	TransactionId             *string                 `json:"transactionId"`
+	StampSheet                *string                 `json:"stampSheet"`
+	StampSheetEncryptionKeyId *string                 `json:"stampSheetEncryptionKeyId"`
+	AutoRunStampSheet         *bool                   `json:"autoRunStampSheet"`
+	AtomicCommit              *bool                   `json:"atomicCommit"`
+	Transaction               *string                 `json:"transaction"`
+	TransactionResult         *core.TransactionResult `json:"transactionResult"`
+	Metadata                  *core.ResultMetadata    `json:"metadata"`
+}
+
+type AcquireCampaignRewardByUserIdAsyncResult struct {
+	result *AcquireCampaignRewardByUserIdResult
+	err    error
+}
+
+func NewAcquireCampaignRewardByUserIdResultFromJson(data string) AcquireCampaignRewardByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewAcquireCampaignRewardByUserIdResultFromDict(dict)
+}
+
+func NewAcquireCampaignRewardByUserIdResultFromDict(data map[string]interface{}) AcquireCampaignRewardByUserIdResult {
+	return AcquireCampaignRewardByUserIdResult{
+		Items: func() []AcquireAction {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["items"]))
+		}(),
+		TransactionId: func() *string {
+			v, ok := data["transactionId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transactionId"])
+		}(),
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		StampSheetEncryptionKeyId: func() *string {
+			v, ok := data["stampSheetEncryptionKeyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheetEncryptionKeyId"])
+		}(),
+		AutoRunStampSheet: func() *bool {
+			v, ok := data["autoRunStampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["autoRunStampSheet"])
+		}(),
+		AtomicCommit: func() *bool {
+			v, ok := data["atomicCommit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["atomicCommit"])
+		}(),
+		Transaction: func() *string {
+			v, ok := data["transaction"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transaction"])
+		}(),
+		TransactionResult: func() *core.TransactionResult {
+			v, ok := data["transactionResult"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.NewTransactionResultFromDict(core.CastMap(data["transactionResult"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p AcquireCampaignRewardByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastAcquireActionsFromDict(
+			p.Items,
+		),
+		"transactionId":             p.TransactionId,
+		"stampSheet":                p.StampSheet,
+		"stampSheetEncryptionKeyId": p.StampSheetEncryptionKeyId,
+		"autoRunStampSheet":         p.AutoRunStampSheet,
+		"atomicCommit":              p.AtomicCommit,
+		"transaction":               p.Transaction,
+		"transactionResult": func() map[string]interface{} {
+			if p.TransactionResult == nil {
+				return nil
+			}
+			return p.TransactionResult.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p AcquireCampaignRewardByUserIdResult) Pointer() *AcquireCampaignRewardByUserIdResult {
+	return &p
+}
+
 type InvalidateSerialKeyResult struct {
 	Item     *SerialKey           `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`
@@ -1969,6 +2089,126 @@ func (p IssueOnceByStampSheetResult) ToDict() map[string]interface{} {
 }
 
 func (p IssueOnceByStampSheetResult) Pointer() *IssueOnceByStampSheetResult {
+	return &p
+}
+
+type AcquireCampaignRewardByStampSheetResult struct {
+	Items                     []AcquireAction         `json:"items"`
+	TransactionId             *string                 `json:"transactionId"`
+	StampSheet                *string                 `json:"stampSheet"`
+	StampSheetEncryptionKeyId *string                 `json:"stampSheetEncryptionKeyId"`
+	AutoRunStampSheet         *bool                   `json:"autoRunStampSheet"`
+	AtomicCommit              *bool                   `json:"atomicCommit"`
+	Transaction               *string                 `json:"transaction"`
+	TransactionResult         *core.TransactionResult `json:"transactionResult"`
+	Metadata                  *core.ResultMetadata    `json:"metadata"`
+}
+
+type AcquireCampaignRewardByStampSheetAsyncResult struct {
+	result *AcquireCampaignRewardByStampSheetResult
+	err    error
+}
+
+func NewAcquireCampaignRewardByStampSheetResultFromJson(data string) AcquireCampaignRewardByStampSheetResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewAcquireCampaignRewardByStampSheetResultFromDict(dict)
+}
+
+func NewAcquireCampaignRewardByStampSheetResultFromDict(data map[string]interface{}) AcquireCampaignRewardByStampSheetResult {
+	return AcquireCampaignRewardByStampSheetResult{
+		Items: func() []AcquireAction {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["items"]))
+		}(),
+		TransactionId: func() *string {
+			v, ok := data["transactionId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transactionId"])
+		}(),
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		StampSheetEncryptionKeyId: func() *string {
+			v, ok := data["stampSheetEncryptionKeyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheetEncryptionKeyId"])
+		}(),
+		AutoRunStampSheet: func() *bool {
+			v, ok := data["autoRunStampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["autoRunStampSheet"])
+		}(),
+		AtomicCommit: func() *bool {
+			v, ok := data["atomicCommit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["atomicCommit"])
+		}(),
+		Transaction: func() *string {
+			v, ok := data["transaction"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["transaction"])
+		}(),
+		TransactionResult: func() *core.TransactionResult {
+			v, ok := data["transactionResult"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.NewTransactionResultFromDict(core.CastMap(data["transactionResult"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p AcquireCampaignRewardByStampSheetResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastAcquireActionsFromDict(
+			p.Items,
+		),
+		"transactionId":             p.TransactionId,
+		"stampSheet":                p.StampSheet,
+		"stampSheetEncryptionKeyId": p.StampSheetEncryptionKeyId,
+		"autoRunStampSheet":         p.AutoRunStampSheet,
+		"atomicCommit":              p.AtomicCommit,
+		"transaction":               p.Transaction,
+		"transactionResult": func() map[string]interface{} {
+			if p.TransactionResult == nil {
+				return nil
+			}
+			return p.TransactionResult.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p AcquireCampaignRewardByStampSheetResult) Pointer() *AcquireCampaignRewardByStampSheetResult {
 	return &p
 }
 

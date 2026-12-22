@@ -3942,6 +3942,189 @@ func (p RevertUseByUserIdRequest) Pointer() *RevertUseByUserIdRequest {
 	return &p
 }
 
+type AcquireCampaignRewardByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	Code               *string `json:"code"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *AcquireCampaignRewardByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = AcquireCampaignRewardByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = AcquireCampaignRewardByUserIdRequest{}
+	} else {
+		*p = AcquireCampaignRewardByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["code"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Code = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Code = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Code = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Code = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Code = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Code)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewAcquireCampaignRewardByUserIdRequestFromJson(data string) (AcquireCampaignRewardByUserIdRequest, error) {
+	req := AcquireCampaignRewardByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return AcquireCampaignRewardByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewAcquireCampaignRewardByUserIdRequestFromDict(data map[string]interface{}) AcquireCampaignRewardByUserIdRequest {
+	return AcquireCampaignRewardByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		Code: func() *string {
+			v, ok := data["code"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["code"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p AcquireCampaignRewardByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"code":            p.Code,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p AcquireCampaignRewardByUserIdRequest) Pointer() *AcquireCampaignRewardByUserIdRequest {
+	return &p
+}
+
 type InvalidateSerialKeyRequest struct {
 	ContextStack  *string `json:"contextStack"`
 	NamespaceName *string `json:"namespaceName"`
@@ -4650,6 +4833,124 @@ func (p IssueOnceByStampSheetRequest) Pointer() *IssueOnceByStampSheetRequest {
 	return &p
 }
 
+type AcquireCampaignRewardByStampSheetRequest struct {
+	ContextStack *string `json:"contextStack"`
+	StampSheet   *string `json:"stampSheet"`
+	KeyId        *string `json:"keyId"`
+	DryRun       *bool   `json:"dryRun"`
+}
+
+func (p *AcquireCampaignRewardByStampSheetRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = AcquireCampaignRewardByStampSheetRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = AcquireCampaignRewardByStampSheetRequest{}
+	} else {
+		*p = AcquireCampaignRewardByStampSheetRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["stampSheet"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.StampSheet = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.StampSheet = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.StampSheet = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.StampSheet = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.StampSheet)
+				}
+			}
+		}
+		if v, ok := d["keyId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.KeyId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.KeyId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.KeyId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.KeyId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.KeyId)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewAcquireCampaignRewardByStampSheetRequestFromJson(data string) (AcquireCampaignRewardByStampSheetRequest, error) {
+	req := AcquireCampaignRewardByStampSheetRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return AcquireCampaignRewardByStampSheetRequest{}, err
+	}
+	return req, nil
+}
+
+func NewAcquireCampaignRewardByStampSheetRequestFromDict(data map[string]interface{}) AcquireCampaignRewardByStampSheetRequest {
+	return AcquireCampaignRewardByStampSheetRequest{
+		StampSheet: func() *string {
+			v, ok := data["stampSheet"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["stampSheet"])
+		}(),
+		KeyId: func() *string {
+			v, ok := data["keyId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["keyId"])
+		}(),
+	}
+}
+
+func (p AcquireCampaignRewardByStampSheetRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"stampSheet": p.StampSheet,
+		"keyId":      p.KeyId,
+	}
+}
+
+func (p AcquireCampaignRewardByStampSheetRequest) Pointer() *AcquireCampaignRewardByStampSheetRequest {
+	return &p
+}
+
 type DescribeCampaignModelsRequest struct {
 	ContextStack  *string `json:"contextStack"`
 	NamespaceName *string `json:"namespaceName"`
@@ -5017,13 +5318,14 @@ func (p DescribeCampaignModelMastersRequest) Pointer() *DescribeCampaignModelMas
 }
 
 type CreateCampaignModelMasterRequest struct {
-	ContextStack       *string `json:"contextStack"`
-	NamespaceName      *string `json:"namespaceName"`
-	Name               *string `json:"name"`
-	Description        *string `json:"description"`
-	Metadata           *string `json:"metadata"`
-	EnableCampaignCode *bool   `json:"enableCampaignCode"`
-	DryRun             *bool   `json:"dryRun"`
+	ContextStack       *string         `json:"contextStack"`
+	NamespaceName      *string         `json:"namespaceName"`
+	Name               *string         `json:"name"`
+	Description        *string         `json:"description"`
+	Metadata           *string         `json:"metadata"`
+	EnableCampaignCode *bool           `json:"enableCampaignCode"`
+	AcquireActions     []AcquireAction `json:"acquireActions"`
+	DryRun             *bool           `json:"dryRun"`
 }
 
 func (p *CreateCampaignModelMasterRequest) UnmarshalJSON(data []byte) error {
@@ -5143,6 +5445,9 @@ func (p *CreateCampaignModelMasterRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["enableCampaignCode"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.EnableCampaignCode)
 		}
+		if v, ok := d["acquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.AcquireActions)
+		}
 	}
 	return nil
 }
@@ -5193,6 +5498,12 @@ func NewCreateCampaignModelMasterRequestFromDict(data map[string]interface{}) Cr
 			}
 			return core.CastBool(data["enableCampaignCode"])
 		}(),
+		AcquireActions: func() []AcquireAction {
+			if data["acquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["acquireActions"]))
+		}(),
 	}
 }
 
@@ -5203,6 +5514,9 @@ func (p CreateCampaignModelMasterRequest) ToDict() map[string]interface{} {
 		"description":        p.Description,
 		"metadata":           p.Metadata,
 		"enableCampaignCode": p.EnableCampaignCode,
+		"acquireActions": CastAcquireActionsFromDict(
+			p.AcquireActions,
+		),
 	}
 }
 
@@ -5329,13 +5643,14 @@ func (p GetCampaignModelMasterRequest) Pointer() *GetCampaignModelMasterRequest 
 }
 
 type UpdateCampaignModelMasterRequest struct {
-	ContextStack       *string `json:"contextStack"`
-	NamespaceName      *string `json:"namespaceName"`
-	CampaignModelName  *string `json:"campaignModelName"`
-	Description        *string `json:"description"`
-	Metadata           *string `json:"metadata"`
-	EnableCampaignCode *bool   `json:"enableCampaignCode"`
-	DryRun             *bool   `json:"dryRun"`
+	ContextStack       *string         `json:"contextStack"`
+	NamespaceName      *string         `json:"namespaceName"`
+	CampaignModelName  *string         `json:"campaignModelName"`
+	Description        *string         `json:"description"`
+	Metadata           *string         `json:"metadata"`
+	EnableCampaignCode *bool           `json:"enableCampaignCode"`
+	AcquireActions     []AcquireAction `json:"acquireActions"`
+	DryRun             *bool           `json:"dryRun"`
 }
 
 func (p *UpdateCampaignModelMasterRequest) UnmarshalJSON(data []byte) error {
@@ -5455,6 +5770,9 @@ func (p *UpdateCampaignModelMasterRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["enableCampaignCode"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.EnableCampaignCode)
 		}
+		if v, ok := d["acquireActions"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.AcquireActions)
+		}
 	}
 	return nil
 }
@@ -5505,6 +5823,12 @@ func NewUpdateCampaignModelMasterRequestFromDict(data map[string]interface{}) Up
 			}
 			return core.CastBool(data["enableCampaignCode"])
 		}(),
+		AcquireActions: func() []AcquireAction {
+			if data["acquireActions"] == nil {
+				return nil
+			}
+			return CastAcquireActions(core.CastArray(data["acquireActions"]))
+		}(),
 	}
 }
 
@@ -5515,6 +5839,9 @@ func (p UpdateCampaignModelMasterRequest) ToDict() map[string]interface{} {
 		"description":        p.Description,
 		"metadata":           p.Metadata,
 		"enableCampaignCode": p.EnableCampaignCode,
+		"acquireActions": CastAcquireActionsFromDict(
+			p.AcquireActions,
+		),
 	}
 }
 

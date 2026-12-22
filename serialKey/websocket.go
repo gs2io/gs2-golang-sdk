@@ -2632,6 +2632,118 @@ func (p Gs2SerialKeyWebSocketClient) RevertUseByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2SerialKeyWebSocketClient) acquireCampaignRewardByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- AcquireCampaignRewardByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AcquireCampaignRewardByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AcquireCampaignRewardByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AcquireCampaignRewardByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
+				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.campaignCode.disabled" {
+				asyncResult.Err = gs2err.SetClientError(CampaignCodeDisabled{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "campaign.acquireActions.empty" {
+				asyncResult.Err = gs2err.SetClientError(NoCampaignReward{})
+			}
+		}
+	}
+	callback <- AcquireCampaignRewardByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyWebSocketClient) AcquireCampaignRewardByUserIdAsync(
+	request *AcquireCampaignRewardByUserIdRequest,
+	callback chan<- AcquireCampaignRewardByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "serial_key",
+			"component":   "serialKey",
+			"function":    "acquireCampaignRewardByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.Code != nil && *request.Code != "" {
+		bodies["code"] = *request.Code
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.acquireCampaignRewardByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyWebSocketClient) AcquireCampaignRewardByUserId(
+	request *AcquireCampaignRewardByUserIdRequest,
+) (*AcquireCampaignRewardByUserIdResult, error) {
+	callback := make(chan AcquireCampaignRewardByUserIdAsyncResult, 1)
+	go p.AcquireCampaignRewardByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2SerialKeyWebSocketClient) invalidateSerialKeyAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- InvalidateSerialKeyAsyncResult,
@@ -3196,6 +3308,97 @@ func (p Gs2SerialKeyWebSocketClient) IssueOnceByStampSheet(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2SerialKeyWebSocketClient) acquireCampaignRewardByStampSheetAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- AcquireCampaignRewardByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AcquireCampaignRewardByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AcquireCampaignRewardByStampSheetResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AcquireCampaignRewardByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- AcquireCampaignRewardByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyWebSocketClient) AcquireCampaignRewardByStampSheetAsync(
+	request *AcquireCampaignRewardByStampSheetRequest,
+	callback chan<- AcquireCampaignRewardByStampSheetAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "serial_key",
+			"component":   "serialKey",
+			"function":    "acquireCampaignRewardByStampSheet",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.acquireCampaignRewardByStampSheetAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyWebSocketClient) AcquireCampaignRewardByStampSheet(
+	request *AcquireCampaignRewardByStampSheetRequest,
+) (*AcquireCampaignRewardByStampSheetResult, error) {
+	callback := make(chan AcquireCampaignRewardByStampSheetAsyncResult, 1)
+	go p.AcquireCampaignRewardByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2SerialKeyWebSocketClient) describeCampaignModelsAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- DescribeCampaignModelsAsyncResult,
@@ -3540,6 +3743,13 @@ func (p Gs2SerialKeyWebSocketClient) CreateCampaignModelMasterAsync(
 	if request.EnableCampaignCode != nil {
 		bodies["enableCampaignCode"] = *request.EnableCampaignCode
 	}
+	if request.AcquireActions != nil {
+		var _acquireActions []interface{}
+		for _, item := range request.AcquireActions {
+			_acquireActions = append(_acquireActions, item)
+		}
+		bodies["acquireActions"] = _acquireActions
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -3730,6 +3940,13 @@ func (p Gs2SerialKeyWebSocketClient) UpdateCampaignModelMasterAsync(
 	}
 	if request.EnableCampaignCode != nil {
 		bodies["enableCampaignCode"] = *request.EnableCampaignCode
+	}
+	if request.AcquireActions != nil {
+		var _acquireActions []interface{}
+		for _, item := range request.AcquireActions {
+			_acquireActions = append(_acquireActions, item)
+		}
+		bodies["acquireActions"] = _acquireActions
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack

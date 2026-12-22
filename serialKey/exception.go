@@ -48,3 +48,25 @@ func (p TooManyFailedAttempts) Type() string {
 func (p TooManyFailedAttempts) Code() string {
 	return "code.failedAttempt.locked"
 }
+
+type CampaignCodeDisabled struct {
+}
+
+func (p CampaignCodeDisabled) Type() string {
+	return "SerialKeyCampaignCodeDisabled"
+}
+
+func (p CampaignCodeDisabled) Code() string {
+	return "code.campaignCode.disabled"
+}
+
+type NoCampaignReward struct {
+}
+
+func (p NoCampaignReward) Type() string {
+	return "SerialKeyNoCampaignReward"
+}
+
+func (p NoCampaignReward) Code() string {
+	return "campaign.acquireActions.empty"
+}

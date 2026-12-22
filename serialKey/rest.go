@@ -2736,6 +2736,123 @@ func (p Gs2SerialKeyRestClient) RevertUseByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func acquireCampaignRewardByUserIdAsyncHandler(
+	client Gs2SerialKeyRestClient,
+	job *core.NetworkJob,
+	callback chan<- AcquireCampaignRewardByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AcquireCampaignRewardByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AcquireCampaignRewardByUserIdResult
+	if asyncResult.Err != nil {
+		gs2err, ok := asyncResult.Err.(core.Gs2Exception)
+		if ok {
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.code.notFound" {
+				asyncResult.Err = gs2err.SetClientError(CodeNotFound{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "code.campaignCode.disabled" {
+				asyncResult.Err = gs2err.SetClientError(CampaignCodeDisabled{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "campaign.acquireActions.empty" {
+				asyncResult.Err = gs2err.SetClientError(NoCampaignReward{})
+			}
+		}
+		callback <- AcquireCampaignRewardByUserIdAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AcquireCampaignRewardByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- AcquireCampaignRewardByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyRestClient) AcquireCampaignRewardByUserIdAsync(
+	request *AcquireCampaignRewardByUserIdRequest,
+	callback chan<- AcquireCampaignRewardByUserIdAsyncResult,
+) {
+	path := "/{namespaceName}/user/{userId}/serialKey/campaign/reward/acquire"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.Code != nil && *request.Code != "" {
+		bodies["code"] = *request.Code
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DuplicationAvoider != nil {
+		headers["X-GS2-DUPLICATION-AVOIDER"] = string(*request.DuplicationAvoider)
+	}
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go acquireCampaignRewardByUserIdAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("serial-key", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyRestClient) AcquireCampaignRewardByUserId(
+	request *AcquireCampaignRewardByUserIdRequest,
+) (*AcquireCampaignRewardByUserIdResult, error) {
+	callback := make(chan AcquireCampaignRewardByUserIdAsyncResult, 1)
+	go p.AcquireCampaignRewardByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func invalidateSerialKeyAsyncHandler(
 	client Gs2SerialKeyRestClient,
 	job *core.NetworkJob,
@@ -3314,6 +3431,98 @@ func (p Gs2SerialKeyRestClient) IssueOnceByStampSheet(
 	return asyncResult.result, asyncResult.err
 }
 
+func acquireCampaignRewardByStampSheetAsyncHandler(
+	client Gs2SerialKeyRestClient,
+	job *core.NetworkJob,
+	callback chan<- AcquireCampaignRewardByStampSheetAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AcquireCampaignRewardByStampSheetAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AcquireCampaignRewardByStampSheetResult
+	if asyncResult.Err != nil {
+		callback <- AcquireCampaignRewardByStampSheetAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AcquireCampaignRewardByStampSheetAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- AcquireCampaignRewardByStampSheetAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2SerialKeyRestClient) AcquireCampaignRewardByStampSheetAsync(
+	request *AcquireCampaignRewardByStampSheetRequest,
+	callback chan<- AcquireCampaignRewardByStampSheetAsyncResult,
+) {
+	path := "/stamp/serialKey/campaign/reward/acquire"
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.StampSheet != nil && *request.StampSheet != "" {
+		bodies["stampSheet"] = *request.StampSheet
+	}
+	if request.KeyId != nil && *request.KeyId != "" {
+		bodies["keyId"] = *request.KeyId
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go acquireCampaignRewardByStampSheetAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("serial-key", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2SerialKeyRestClient) AcquireCampaignRewardByStampSheet(
+	request *AcquireCampaignRewardByStampSheetRequest,
+) (*AcquireCampaignRewardByStampSheetResult, error) {
+	callback := make(chan AcquireCampaignRewardByStampSheetAsyncResult, 1)
+	go p.AcquireCampaignRewardByStampSheetAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func describeCampaignModelsAsyncHandler(
 	client Gs2SerialKeyRestClient,
 	job *core.NetworkJob,
@@ -3667,6 +3876,13 @@ func (p Gs2SerialKeyRestClient) CreateCampaignModelMasterAsync(
 	if request.EnableCampaignCode != nil {
 		bodies["enableCampaignCode"] = *request.EnableCampaignCode
 	}
+	if request.AcquireActions != nil {
+		var _acquireActions []interface{}
+		for _, item := range request.AcquireActions {
+			_acquireActions = append(_acquireActions, item)
+		}
+		bodies["acquireActions"] = _acquireActions
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -3867,6 +4083,13 @@ func (p Gs2SerialKeyRestClient) UpdateCampaignModelMasterAsync(
 	}
 	if request.EnableCampaignCode != nil {
 		bodies["enableCampaignCode"] = *request.EnableCampaignCode
+	}
+	if request.AcquireActions != nil {
+		var _acquireActions []interface{}
+		for _, item := range request.AcquireActions {
+			_acquireActions = append(_acquireActions, item)
+		}
+		bodies["acquireActions"] = _acquireActions
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
