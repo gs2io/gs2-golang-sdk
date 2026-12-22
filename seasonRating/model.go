@@ -28,12 +28,13 @@ type Namespace struct {
 	Name        *string `json:"name"`
 	Description *string `json:"description"`
 	// Deprecated: should not be used
-	TransactionSetting   *TransactionSetting   `json:"transactionSetting"`
-	TransactionSettingV2 *TransactionSettingV2 `json:"transactionSettingV2"`
-	LogSetting           *LogSetting           `json:"logSetting"`
-	CreatedAt            *int64                `json:"createdAt"`
-	UpdatedAt            *int64                `json:"updatedAt"`
-	Revision             *int64                `json:"revision"`
+	TransactionSetting       *TransactionSetting   `json:"transactionSetting"`
+	TransactionSettingV2     *TransactionSettingV2 `json:"transactionSettingV2"`
+	ChangeRatingNotification *NotificationSetting  `json:"changeRatingNotification"`
+	LogSetting               *LogSetting           `json:"logSetting"`
+	CreatedAt                *int64                `json:"createdAt"`
+	UpdatedAt                *int64                `json:"updatedAt"`
+	Revision                 *int64                `json:"revision"`
 }
 
 func (p *Namespace) UnmarshalJSON(data []byte) error {
@@ -133,6 +134,9 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 		if v, ok := d["transactionSettingV2"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSettingV2)
 		}
+		if v, ok := d["changeRatingNotification"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ChangeRatingNotification)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -192,6 +196,13 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 			}
 			return NewTransactionSettingV2FromDict(core.CastMap(data["transactionSettingV2"])).Pointer()
 		}(),
+		ChangeRatingNotification: func() *NotificationSetting {
+			v, ok := data["changeRatingNotification"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewNotificationSettingFromDict(core.CastMap(data["changeRatingNotification"])).Pointer()
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -248,6 +259,14 @@ func (p Namespace) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.TransactionSettingV2.ToDict()
+		}()
+	}
+	if p.ChangeRatingNotification != nil {
+		m["changeRatingNotification"] = func() map[string]interface{} {
+			if p.ChangeRatingNotification == nil {
+				return nil
+			}
+			return p.ChangeRatingNotification.ToDict()
 		}()
 	}
 	if p.LogSetting != nil {
@@ -2541,6 +2560,369 @@ func CastScriptSettings(data []interface{}) []ScriptSetting {
 }
 
 func CastScriptSettingsFromDict(data []ScriptSetting) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type NotificationSetting struct {
+	GatewayNamespaceId               *string                     `json:"gatewayNamespaceId"`
+	EnableTransferMobileNotification *bool                       `json:"enableTransferMobileNotification"`
+	Sound                            *string                     `json:"sound"`
+	MobileNotificationMessages       []MobileNotificationMessage `json:"mobileNotificationMessages"`
+	Enable                           *string                     `json:"enable"`
+}
+
+func (p *NotificationSetting) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = NotificationSetting{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = NotificationSetting{}
+	} else {
+		*p = NotificationSetting{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["gatewayNamespaceId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.GatewayNamespaceId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.GatewayNamespaceId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.GatewayNamespaceId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.GatewayNamespaceId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.GatewayNamespaceId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.GatewayNamespaceId)
+				}
+			}
+		}
+		if v, ok := d["enableTransferMobileNotification"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.EnableTransferMobileNotification)
+		}
+		if v, ok := d["sound"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Sound = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Sound = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Sound = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Sound = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Sound = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Sound)
+				}
+			}
+		}
+		if v, ok := d["mobileNotificationMessages"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.MobileNotificationMessages)
+		}
+		if v, ok := d["enable"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Enable = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Enable = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Enable = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Enable = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Enable = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Enable)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewNotificationSettingFromJson(data string) NotificationSetting {
+	req := NotificationSetting{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewNotificationSettingFromDict(data map[string]interface{}) NotificationSetting {
+	return NotificationSetting{
+		GatewayNamespaceId: func() *string {
+			v, ok := data["gatewayNamespaceId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["gatewayNamespaceId"])
+		}(),
+		EnableTransferMobileNotification: func() *bool {
+			v, ok := data["enableTransferMobileNotification"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["enableTransferMobileNotification"])
+		}(),
+		Sound: func() *string {
+			v, ok := data["sound"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["sound"])
+		}(),
+		MobileNotificationMessages: func() []MobileNotificationMessage {
+			if data["mobileNotificationMessages"] == nil {
+				return nil
+			}
+			return CastMobileNotificationMessages(core.CastArray(data["mobileNotificationMessages"]))
+		}(),
+		Enable: func() *string {
+			v, ok := data["enable"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["enable"])
+		}(),
+	}
+}
+
+func (p NotificationSetting) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.GatewayNamespaceId != nil {
+		m["gatewayNamespaceId"] = p.GatewayNamespaceId
+	}
+	if p.EnableTransferMobileNotification != nil {
+		m["enableTransferMobileNotification"] = p.EnableTransferMobileNotification
+	}
+	if p.Sound != nil {
+		m["sound"] = p.Sound
+	}
+	if p.MobileNotificationMessages != nil {
+		m["mobileNotificationMessages"] = CastMobileNotificationMessagesFromDict(
+			p.MobileNotificationMessages,
+		)
+	}
+	if p.Enable != nil {
+		m["enable"] = p.Enable
+	}
+	return m
+}
+
+func (p NotificationSetting) Pointer() *NotificationSetting {
+	return &p
+}
+
+func CastNotificationSettings(data []interface{}) []NotificationSetting {
+	v := make([]NotificationSetting, 0)
+	for _, d := range data {
+		v = append(v, NewNotificationSettingFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastNotificationSettingsFromDict(data []NotificationSetting) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type MobileNotificationMessage struct {
+	Locale  *string `json:"locale"`
+	Title   *string `json:"title"`
+	Message *string `json:"message"`
+}
+
+func (p *MobileNotificationMessage) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = MobileNotificationMessage{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = MobileNotificationMessage{}
+	} else {
+		*p = MobileNotificationMessage{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["locale"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Locale = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Locale = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Locale = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Locale = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Locale = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Locale)
+				}
+			}
+		}
+		if v, ok := d["title"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Title = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Title = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Title = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Title = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Title = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Title)
+				}
+			}
+		}
+		if v, ok := d["message"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Message = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Message = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Message = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Message = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Message = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Message)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewMobileNotificationMessageFromJson(data string) MobileNotificationMessage {
+	req := MobileNotificationMessage{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewMobileNotificationMessageFromDict(data map[string]interface{}) MobileNotificationMessage {
+	return MobileNotificationMessage{
+		Locale: func() *string {
+			v, ok := data["locale"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["locale"])
+		}(),
+		Title: func() *string {
+			v, ok := data["title"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["title"])
+		}(),
+		Message: func() *string {
+			v, ok := data["message"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["message"])
+		}(),
+	}
+}
+
+func (p MobileNotificationMessage) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Locale != nil {
+		m["locale"] = p.Locale
+	}
+	if p.Title != nil {
+		m["title"] = p.Title
+	}
+	if p.Message != nil {
+		m["message"] = p.Message
+	}
+	return m
+}
+
+func (p MobileNotificationMessage) Pointer() *MobileNotificationMessage {
+	return &p
+}
+
+func CastMobileNotificationMessages(data []interface{}) []MobileNotificationMessage {
+	v := make([]MobileNotificationMessage, 0)
+	for _, d := range data {
+		v = append(v, NewMobileNotificationMessageFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastMobileNotificationMessagesFromDict(data []MobileNotificationMessage) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())

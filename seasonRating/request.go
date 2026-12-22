@@ -158,10 +158,11 @@ type CreateNamespaceRequest struct {
 	Name         *string `json:"name"`
 	Description  *string `json:"description"`
 	// Deprecated: should not be used
-	TransactionSetting   *TransactionSetting   `json:"transactionSetting"`
-	TransactionSettingV2 *TransactionSettingV2 `json:"transactionSettingV2"`
-	LogSetting           *LogSetting           `json:"logSetting"`
-	DryRun               *bool                 `json:"dryRun"`
+	TransactionSetting       *TransactionSetting   `json:"transactionSetting"`
+	TransactionSettingV2     *TransactionSettingV2 `json:"transactionSettingV2"`
+	ChangeRatingNotification *NotificationSetting  `json:"changeRatingNotification"`
+	LogSetting               *LogSetting           `json:"logSetting"`
+	DryRun                   *bool                 `json:"dryRun"`
 }
 
 func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
@@ -238,6 +239,9 @@ func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["transactionSettingV2"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSettingV2)
 		}
+		if v, ok := d["changeRatingNotification"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ChangeRatingNotification)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -284,6 +288,13 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 			}
 			return NewTransactionSettingV2FromDict(core.CastMap(data["transactionSettingV2"])).Pointer()
 		}(),
+		ChangeRatingNotification: func() *NotificationSetting {
+			v, ok := data["changeRatingNotification"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewNotificationSettingFromDict(core.CastMap(data["changeRatingNotification"])).Pointer()
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -309,6 +320,12 @@ func (p CreateNamespaceRequest) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.TransactionSettingV2.ToDict()
+		}(),
+		"changeRatingNotification": func() map[string]interface{} {
+			if p.ChangeRatingNotification == nil {
+				return nil
+			}
+			return p.ChangeRatingNotification.ToDict()
 		}(),
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
@@ -500,10 +517,11 @@ type UpdateNamespaceRequest struct {
 	NamespaceName *string `json:"namespaceName"`
 	Description   *string `json:"description"`
 	// Deprecated: should not be used
-	TransactionSetting   *TransactionSetting   `json:"transactionSetting"`
-	TransactionSettingV2 *TransactionSettingV2 `json:"transactionSettingV2"`
-	LogSetting           *LogSetting           `json:"logSetting"`
-	DryRun               *bool                 `json:"dryRun"`
+	TransactionSetting       *TransactionSetting   `json:"transactionSetting"`
+	TransactionSettingV2     *TransactionSettingV2 `json:"transactionSettingV2"`
+	ChangeRatingNotification *NotificationSetting  `json:"changeRatingNotification"`
+	LogSetting               *LogSetting           `json:"logSetting"`
+	DryRun                   *bool                 `json:"dryRun"`
 }
 
 func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
@@ -580,6 +598,9 @@ func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["transactionSettingV2"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSettingV2)
 		}
+		if v, ok := d["changeRatingNotification"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ChangeRatingNotification)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -626,6 +647,13 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 			}
 			return NewTransactionSettingV2FromDict(core.CastMap(data["transactionSettingV2"])).Pointer()
 		}(),
+		ChangeRatingNotification: func() *NotificationSetting {
+			v, ok := data["changeRatingNotification"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewNotificationSettingFromDict(core.CastMap(data["changeRatingNotification"])).Pointer()
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -651,6 +679,12 @@ func (p UpdateNamespaceRequest) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.TransactionSettingV2.ToDict()
+		}(),
+		"changeRatingNotification": func() map[string]interface{} {
+			if p.ChangeRatingNotification == nil {
+				return nil
+			}
+			return p.ChangeRatingNotification.ToDict()
 		}(),
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {

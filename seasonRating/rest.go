@@ -190,6 +190,9 @@ func (p Gs2SeasonRatingRestClient) CreateNamespaceAsync(
 	if request.TransactionSettingV2 != nil {
 		bodies["transactionSettingV2"] = request.TransactionSettingV2.ToDict()
 	}
+	if request.ChangeRatingNotification != nil {
+		bodies["changeRatingNotification"] = request.ChangeRatingNotification.ToDict()
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -474,6 +477,9 @@ func (p Gs2SeasonRatingRestClient) UpdateNamespaceAsync(
 	}
 	if request.TransactionSettingV2 != nil {
 		bodies["transactionSettingV2"] = request.TransactionSettingV2.ToDict()
+	}
+	if request.ChangeRatingNotification != nil {
+		bodies["changeRatingNotification"] = request.ChangeRatingNotification.ToDict()
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
