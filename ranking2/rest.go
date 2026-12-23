@@ -190,6 +190,15 @@ func (p Gs2Ranking2RestClient) CreateNamespaceAsync(
 	if request.TransactionSettingV2 != nil {
 		bodies["transactionSettingV2"] = request.TransactionSettingV2.ToDict()
 	}
+	if request.PutGlobalRankingScoreScript != nil {
+		bodies["putGlobalRankingScoreScript"] = request.PutGlobalRankingScoreScript.ToDict()
+	}
+	if request.PutClusterRankingScoreScript != nil {
+		bodies["putClusterRankingScoreScript"] = request.PutClusterRankingScoreScript.ToDict()
+	}
+	if request.PutSubscribeRankingScoreScript != nil {
+		bodies["putSubscribeRankingScoreScript"] = request.PutSubscribeRankingScoreScript.ToDict()
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -474,6 +483,15 @@ func (p Gs2Ranking2RestClient) UpdateNamespaceAsync(
 	}
 	if request.TransactionSettingV2 != nil {
 		bodies["transactionSettingV2"] = request.TransactionSettingV2.ToDict()
+	}
+	if request.PutGlobalRankingScoreScript != nil {
+		bodies["putGlobalRankingScoreScript"] = request.PutGlobalRankingScoreScript.ToDict()
+	}
+	if request.PutClusterRankingScoreScript != nil {
+		bodies["putClusterRankingScoreScript"] = request.PutClusterRankingScoreScript.ToDict()
+	}
+	if request.PutSubscribeRankingScoreScript != nil {
+		bodies["putSubscribeRankingScoreScript"] = request.PutSubscribeRankingScoreScript.ToDict()
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
@@ -1351,6 +1369,400 @@ func (p Gs2Ranking2RestClient) CheckImportUserDataByUserId(
 ) (*CheckImportUserDataByUserIdResult, error) {
 	callback := make(chan CheckImportUserDataByUserIdAsyncResult, 1)
 	go p.CheckImportUserDataByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func describeIgnoreUsersAsyncHandler(
+	client Gs2Ranking2RestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeIgnoreUsersAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeIgnoreUsersAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeIgnoreUsersResult
+	if asyncResult.Err != nil {
+		callback <- DescribeIgnoreUsersAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeIgnoreUsersAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeIgnoreUsersAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2RestClient) DescribeIgnoreUsersAsync(
+	request *DescribeIgnoreUsersRequest,
+	callback chan<- DescribeIgnoreUsersAsyncResult,
+) {
+	path := "/{namespaceName}/ignore/user"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeIgnoreUsersAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("ranking2", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2RestClient) DescribeIgnoreUsers(
+	request *DescribeIgnoreUsersRequest,
+) (*DescribeIgnoreUsersResult, error) {
+	callback := make(chan DescribeIgnoreUsersAsyncResult, 1)
+	go p.DescribeIgnoreUsersAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func getIgnoreUserAsyncHandler(
+	client Gs2Ranking2RestClient,
+	job *core.NetworkJob,
+	callback chan<- GetIgnoreUserAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetIgnoreUserAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetIgnoreUserResult
+	if asyncResult.Err != nil {
+		callback <- GetIgnoreUserAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetIgnoreUserAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- GetIgnoreUserAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2RestClient) GetIgnoreUserAsync(
+	request *GetIgnoreUserRequest,
+	callback chan<- GetIgnoreUserAsyncResult,
+) {
+	path := "/{namespaceName}/ignore/user/{userId}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go getIgnoreUserAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("ranking2", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2RestClient) GetIgnoreUser(
+	request *GetIgnoreUserRequest,
+) (*GetIgnoreUserResult, error) {
+	callback := make(chan GetIgnoreUserAsyncResult, 1)
+	go p.GetIgnoreUserAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func addIgnoreUserAsyncHandler(
+	client Gs2Ranking2RestClient,
+	job *core.NetworkJob,
+	callback chan<- AddIgnoreUserAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AddIgnoreUserAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AddIgnoreUserResult
+	if asyncResult.Err != nil {
+		callback <- AddIgnoreUserAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AddIgnoreUserAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- AddIgnoreUserAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2RestClient) AddIgnoreUserAsync(
+	request *AddIgnoreUserRequest,
+	callback chan<- AddIgnoreUserAsyncResult,
+) {
+	path := "/{namespaceName}/ignore/user/{userId}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go addIgnoreUserAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("ranking2", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Put,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2RestClient) AddIgnoreUser(
+	request *AddIgnoreUserRequest,
+) (*AddIgnoreUserResult, error) {
+	callback := make(chan AddIgnoreUserAsyncResult, 1)
+	go p.AddIgnoreUserAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func deleteIgnoreUserAsyncHandler(
+	client Gs2Ranking2RestClient,
+	job *core.NetworkJob,
+	callback chan<- DeleteIgnoreUserAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteIgnoreUserAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteIgnoreUserResult
+	if asyncResult.Err != nil {
+		callback <- DeleteIgnoreUserAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteIgnoreUserAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DeleteIgnoreUserAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2RestClient) DeleteIgnoreUserAsync(
+	request *DeleteIgnoreUserRequest,
+	callback chan<- DeleteIgnoreUserAsyncResult,
+) {
+	path := "/{namespaceName}/ignore/user/{userId}"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		path = strings.ReplaceAll(path, "{userId}", core.ToString(*request.UserId))
+	} else {
+		path = strings.ReplaceAll(path, "{userId}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.TimeOffsetToken != nil {
+		headers["X-GS2-TIME-OFFSET-TOKEN"] = string(*request.TimeOffsetToken)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go deleteIgnoreUserAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("ranking2", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Delete,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2RestClient) DeleteIgnoreUser(
+	request *DeleteIgnoreUserRequest,
+) (*DeleteIgnoreUserResult, error) {
+	callback := make(chan DeleteIgnoreUserAsyncResult, 1)
+	go p.DeleteIgnoreUserAsync(
 		request,
 		callback,
 	)
@@ -2891,7 +3303,7 @@ func (p Gs2Ranking2RestClient) VerifyGlobalRankingScoreAsync(
 	request *VerifyGlobalRankingScoreRequest,
 	callback chan<- VerifyGlobalRankingScoreAsyncResult,
 ) {
-	path := "/{namespaceName}/user/{userId}/score/global/{rankingName}/verify/{verifyType}"
+	path := "/{namespaceName}/user/me/score/global/{rankingName}/verify/{verifyType}"
 	if request.NamespaceName != nil && *request.NamespaceName != "" {
 		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
 	} else {
@@ -6391,7 +6803,7 @@ func (p Gs2Ranking2RestClient) VerifyClusterRankingScoreAsync(
 	request *VerifyClusterRankingScoreRequest,
 	callback chan<- VerifyClusterRankingScoreAsyncResult,
 ) {
-	path := "/{namespaceName}/user/{userId}/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}"
+	path := "/{namespaceName}/user/me/score/cluster/{rankingName}/{clusterName}/verify/{verifyType}"
 	if request.NamespaceName != nil && *request.NamespaceName != "" {
 		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
 	} else {
@@ -10317,7 +10729,7 @@ func (p Gs2Ranking2RestClient) VerifySubscribeRankingScoreAsync(
 	request *VerifySubscribeRankingScoreRequest,
 	callback chan<- VerifySubscribeRankingScoreAsyncResult,
 ) {
-	path := "/{namespaceName}/user/{userId}/score/subscribe/{rankingName}/verify/{verifyType}"
+	path := "/{namespaceName}/user/me/score/subscribe/{rankingName}/verify/{verifyType}"
 	if request.NamespaceName != nil && *request.NamespaceName != "" {
 		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
 	} else {

@@ -190,6 +190,15 @@ func (p Gs2Ranking2WebSocketClient) CreateNamespaceAsync(
 	if request.TransactionSettingV2 != nil {
 		bodies["transactionSettingV2"] = request.TransactionSettingV2.ToDict()
 	}
+	if request.PutGlobalRankingScoreScript != nil {
+		bodies["putGlobalRankingScoreScript"] = request.PutGlobalRankingScoreScript.ToDict()
+	}
+	if request.PutClusterRankingScoreScript != nil {
+		bodies["putClusterRankingScoreScript"] = request.PutClusterRankingScoreScript.ToDict()
+	}
+	if request.PutSubscribeRankingScoreScript != nil {
+		bodies["putSubscribeRankingScoreScript"] = request.PutSubscribeRankingScoreScript.ToDict()
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -465,6 +474,15 @@ func (p Gs2Ranking2WebSocketClient) UpdateNamespaceAsync(
 	}
 	if request.TransactionSettingV2 != nil {
 		bodies["transactionSettingV2"] = request.TransactionSettingV2.ToDict()
+	}
+	if request.PutGlobalRankingScoreScript != nil {
+		bodies["putGlobalRankingScoreScript"] = request.PutGlobalRankingScoreScript.ToDict()
+	}
+	if request.PutClusterRankingScoreScript != nil {
+		bodies["putClusterRankingScoreScript"] = request.PutClusterRankingScoreScript.ToDict()
+	}
+	if request.PutSubscribeRankingScoreScript != nil {
+		bodies["putSubscribeRankingScoreScript"] = request.PutSubscribeRankingScoreScript.ToDict()
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
@@ -1310,6 +1328,382 @@ func (p Gs2Ranking2WebSocketClient) CheckImportUserDataByUserId(
 ) (*CheckImportUserDataByUserIdResult, error) {
 	callback := make(chan CheckImportUserDataByUserIdAsyncResult, 1)
 	go p.CheckImportUserDataByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2Ranking2WebSocketClient) describeIgnoreUsersAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribeIgnoreUsersAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeIgnoreUsersAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeIgnoreUsersResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeIgnoreUsersAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribeIgnoreUsersAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2WebSocketClient) DescribeIgnoreUsersAsync(
+	request *DescribeIgnoreUsersRequest,
+	callback chan<- DescribeIgnoreUsersAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "ranking2",
+			"component":   "ignoreUser",
+			"function":    "describeIgnoreUsers",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.PageToken != nil && *request.PageToken != "" {
+		bodies["pageToken"] = *request.PageToken
+	}
+	if request.Limit != nil {
+		bodies["limit"] = *request.Limit
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describeIgnoreUsersAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2WebSocketClient) DescribeIgnoreUsers(
+	request *DescribeIgnoreUsersRequest,
+) (*DescribeIgnoreUsersResult, error) {
+	callback := make(chan DescribeIgnoreUsersAsyncResult, 1)
+	go p.DescribeIgnoreUsersAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2Ranking2WebSocketClient) getIgnoreUserAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- GetIgnoreUserAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetIgnoreUserAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetIgnoreUserResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetIgnoreUserAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- GetIgnoreUserAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2WebSocketClient) GetIgnoreUserAsync(
+	request *GetIgnoreUserRequest,
+	callback chan<- GetIgnoreUserAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "ranking2",
+			"component":   "ignoreUser",
+			"function":    "getIgnoreUser",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.getIgnoreUserAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2WebSocketClient) GetIgnoreUser(
+	request *GetIgnoreUserRequest,
+) (*GetIgnoreUserResult, error) {
+	callback := make(chan GetIgnoreUserAsyncResult, 1)
+	go p.GetIgnoreUserAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2Ranking2WebSocketClient) addIgnoreUserAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- AddIgnoreUserAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- AddIgnoreUserAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result AddIgnoreUserResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- AddIgnoreUserAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- AddIgnoreUserAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2WebSocketClient) AddIgnoreUserAsync(
+	request *AddIgnoreUserRequest,
+	callback chan<- AddIgnoreUserAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "ranking2",
+			"component":   "ignoreUser",
+			"function":    "addIgnoreUser",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.addIgnoreUserAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2WebSocketClient) AddIgnoreUser(
+	request *AddIgnoreUserRequest,
+) (*AddIgnoreUserResult, error) {
+	callback := make(chan AddIgnoreUserAsyncResult, 1)
+	go p.AddIgnoreUserAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2Ranking2WebSocketClient) deleteIgnoreUserAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DeleteIgnoreUserAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DeleteIgnoreUserAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DeleteIgnoreUserResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DeleteIgnoreUserAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DeleteIgnoreUserAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2WebSocketClient) DeleteIgnoreUserAsync(
+	request *DeleteIgnoreUserRequest,
+	callback chan<- DeleteIgnoreUserAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "ranking2",
+			"component":   "ignoreUser",
+			"function":    "deleteIgnoreUser",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.deleteIgnoreUserAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2WebSocketClient) DeleteIgnoreUser(
+	request *DeleteIgnoreUserRequest,
+) (*DeleteIgnoreUserResult, error) {
+	callback := make(chan DeleteIgnoreUserAsyncResult, 1)
+	go p.DeleteIgnoreUserAsync(
 		request,
 		callback,
 	)

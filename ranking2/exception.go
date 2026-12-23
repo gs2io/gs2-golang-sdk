@@ -70,3 +70,14 @@ func (p SeasonNotStarted) Type() string {
 func (p SeasonNotStarted) Code() string {
 	return "ranking2.rankingReward.outOfSchedule"
 }
+
+type UserIgnored struct {
+}
+
+func (p UserIgnored) Type() string {
+	return "Ranking2UserIgnored"
+}
+
+func (p UserIgnored) Code() string {
+	return "ranking2.score.ignored"
+}

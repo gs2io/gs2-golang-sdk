@@ -158,10 +158,13 @@ type CreateNamespaceRequest struct {
 	Name         *string `json:"name"`
 	Description  *string `json:"description"`
 	// Deprecated: should not be used
-	TransactionSetting   *TransactionSetting   `json:"transactionSetting"`
-	TransactionSettingV2 *TransactionSettingV2 `json:"transactionSettingV2"`
-	LogSetting           *LogSetting           `json:"logSetting"`
-	DryRun               *bool                 `json:"dryRun"`
+	TransactionSetting             *TransactionSetting   `json:"transactionSetting"`
+	TransactionSettingV2           *TransactionSettingV2 `json:"transactionSettingV2"`
+	PutGlobalRankingScoreScript    *ScriptSetting        `json:"putGlobalRankingScoreScript"`
+	PutClusterRankingScoreScript   *ScriptSetting        `json:"putClusterRankingScoreScript"`
+	PutSubscribeRankingScoreScript *ScriptSetting        `json:"putSubscribeRankingScoreScript"`
+	LogSetting                     *LogSetting           `json:"logSetting"`
+	DryRun                         *bool                 `json:"dryRun"`
 }
 
 func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
@@ -238,6 +241,15 @@ func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["transactionSettingV2"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSettingV2)
 		}
+		if v, ok := d["putGlobalRankingScoreScript"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.PutGlobalRankingScoreScript)
+		}
+		if v, ok := d["putClusterRankingScoreScript"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.PutClusterRankingScoreScript)
+		}
+		if v, ok := d["putSubscribeRankingScoreScript"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.PutSubscribeRankingScoreScript)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -284,6 +296,27 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 			}
 			return NewTransactionSettingV2FromDict(core.CastMap(data["transactionSettingV2"])).Pointer()
 		}(),
+		PutGlobalRankingScoreScript: func() *ScriptSetting {
+			v, ok := data["putGlobalRankingScoreScript"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewScriptSettingFromDict(core.CastMap(data["putGlobalRankingScoreScript"])).Pointer()
+		}(),
+		PutClusterRankingScoreScript: func() *ScriptSetting {
+			v, ok := data["putClusterRankingScoreScript"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewScriptSettingFromDict(core.CastMap(data["putClusterRankingScoreScript"])).Pointer()
+		}(),
+		PutSubscribeRankingScoreScript: func() *ScriptSetting {
+			v, ok := data["putSubscribeRankingScoreScript"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewScriptSettingFromDict(core.CastMap(data["putSubscribeRankingScoreScript"])).Pointer()
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -309,6 +342,24 @@ func (p CreateNamespaceRequest) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.TransactionSettingV2.ToDict()
+		}(),
+		"putGlobalRankingScoreScript": func() map[string]interface{} {
+			if p.PutGlobalRankingScoreScript == nil {
+				return nil
+			}
+			return p.PutGlobalRankingScoreScript.ToDict()
+		}(),
+		"putClusterRankingScoreScript": func() map[string]interface{} {
+			if p.PutClusterRankingScoreScript == nil {
+				return nil
+			}
+			return p.PutClusterRankingScoreScript.ToDict()
+		}(),
+		"putSubscribeRankingScoreScript": func() map[string]interface{} {
+			if p.PutSubscribeRankingScoreScript == nil {
+				return nil
+			}
+			return p.PutSubscribeRankingScoreScript.ToDict()
 		}(),
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
@@ -500,10 +551,13 @@ type UpdateNamespaceRequest struct {
 	NamespaceName *string `json:"namespaceName"`
 	Description   *string `json:"description"`
 	// Deprecated: should not be used
-	TransactionSetting   *TransactionSetting   `json:"transactionSetting"`
-	TransactionSettingV2 *TransactionSettingV2 `json:"transactionSettingV2"`
-	LogSetting           *LogSetting           `json:"logSetting"`
-	DryRun               *bool                 `json:"dryRun"`
+	TransactionSetting             *TransactionSetting   `json:"transactionSetting"`
+	TransactionSettingV2           *TransactionSettingV2 `json:"transactionSettingV2"`
+	PutGlobalRankingScoreScript    *ScriptSetting        `json:"putGlobalRankingScoreScript"`
+	PutClusterRankingScoreScript   *ScriptSetting        `json:"putClusterRankingScoreScript"`
+	PutSubscribeRankingScoreScript *ScriptSetting        `json:"putSubscribeRankingScoreScript"`
+	LogSetting                     *LogSetting           `json:"logSetting"`
+	DryRun                         *bool                 `json:"dryRun"`
 }
 
 func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
@@ -580,6 +634,15 @@ func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["transactionSettingV2"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.TransactionSettingV2)
 		}
+		if v, ok := d["putGlobalRankingScoreScript"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.PutGlobalRankingScoreScript)
+		}
+		if v, ok := d["putClusterRankingScoreScript"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.PutClusterRankingScoreScript)
+		}
+		if v, ok := d["putSubscribeRankingScoreScript"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.PutSubscribeRankingScoreScript)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -626,6 +689,27 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 			}
 			return NewTransactionSettingV2FromDict(core.CastMap(data["transactionSettingV2"])).Pointer()
 		}(),
+		PutGlobalRankingScoreScript: func() *ScriptSetting {
+			v, ok := data["putGlobalRankingScoreScript"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewScriptSettingFromDict(core.CastMap(data["putGlobalRankingScoreScript"])).Pointer()
+		}(),
+		PutClusterRankingScoreScript: func() *ScriptSetting {
+			v, ok := data["putClusterRankingScoreScript"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewScriptSettingFromDict(core.CastMap(data["putClusterRankingScoreScript"])).Pointer()
+		}(),
+		PutSubscribeRankingScoreScript: func() *ScriptSetting {
+			v, ok := data["putSubscribeRankingScoreScript"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewScriptSettingFromDict(core.CastMap(data["putSubscribeRankingScoreScript"])).Pointer()
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -651,6 +735,24 @@ func (p UpdateNamespaceRequest) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.TransactionSettingV2.ToDict()
+		}(),
+		"putGlobalRankingScoreScript": func() map[string]interface{} {
+			if p.PutGlobalRankingScoreScript == nil {
+				return nil
+			}
+			return p.PutGlobalRankingScoreScript.ToDict()
+		}(),
+		"putClusterRankingScoreScript": func() map[string]interface{} {
+			if p.PutClusterRankingScoreScript == nil {
+				return nil
+			}
+			return p.PutClusterRankingScoreScript.ToDict()
+		}(),
+		"putSubscribeRankingScoreScript": func() map[string]interface{} {
+			if p.PutSubscribeRankingScoreScript == nil {
+				return nil
+			}
+			return p.PutSubscribeRankingScoreScript.ToDict()
 		}(),
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
@@ -1690,6 +1792,586 @@ func (p CheckImportUserDataByUserIdRequest) ToDict() map[string]interface{} {
 }
 
 func (p CheckImportUserDataByUserIdRequest) Pointer() *CheckImportUserDataByUserIdRequest {
+	return &p
+}
+
+type DescribeIgnoreUsersRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	PageToken     *string `json:"pageToken"`
+	Limit         *int32  `json:"limit"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *DescribeIgnoreUsersRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribeIgnoreUsersRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribeIgnoreUsersRequest{}
+	} else {
+		*p = DescribeIgnoreUsersRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["pageToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PageToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PageToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PageToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PageToken)
+				}
+			}
+		}
+		if v, ok := d["limit"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Limit)
+		}
+	}
+	return nil
+}
+
+func NewDescribeIgnoreUsersRequestFromJson(data string) (DescribeIgnoreUsersRequest, error) {
+	req := DescribeIgnoreUsersRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribeIgnoreUsersRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribeIgnoreUsersRequestFromDict(data map[string]interface{}) DescribeIgnoreUsersRequest {
+	return DescribeIgnoreUsersRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		PageToken: func() *string {
+			v, ok := data["pageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pageToken"])
+		}(),
+		Limit: func() *int32 {
+			v, ok := data["limit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["limit"])
+		}(),
+	}
+}
+
+func (p DescribeIgnoreUsersRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"pageToken":     p.PageToken,
+		"limit":         p.Limit,
+	}
+}
+
+func (p DescribeIgnoreUsersRequest) Pointer() *DescribeIgnoreUsersRequest {
+	return &p
+}
+
+type GetIgnoreUserRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	UserId          *string `json:"userId"`
+	TimeOffsetToken *string `json:"timeOffsetToken"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *GetIgnoreUserRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = GetIgnoreUserRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = GetIgnoreUserRequest{}
+	} else {
+		*p = GetIgnoreUserRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewGetIgnoreUserRequestFromJson(data string) (GetIgnoreUserRequest, error) {
+	req := GetIgnoreUserRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return GetIgnoreUserRequest{}, err
+	}
+	return req, nil
+}
+
+func NewGetIgnoreUserRequestFromDict(data map[string]interface{}) GetIgnoreUserRequest {
+	return GetIgnoreUserRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p GetIgnoreUserRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p GetIgnoreUserRequest) Pointer() *GetIgnoreUserRequest {
+	return &p
+}
+
+type AddIgnoreUserRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	UserId          *string `json:"userId"`
+	TimeOffsetToken *string `json:"timeOffsetToken"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *AddIgnoreUserRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = AddIgnoreUserRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = AddIgnoreUserRequest{}
+	} else {
+		*p = AddIgnoreUserRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewAddIgnoreUserRequestFromJson(data string) (AddIgnoreUserRequest, error) {
+	req := AddIgnoreUserRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return AddIgnoreUserRequest{}, err
+	}
+	return req, nil
+}
+
+func NewAddIgnoreUserRequestFromDict(data map[string]interface{}) AddIgnoreUserRequest {
+	return AddIgnoreUserRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p AddIgnoreUserRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p AddIgnoreUserRequest) Pointer() *AddIgnoreUserRequest {
+	return &p
+}
+
+type DeleteIgnoreUserRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	UserId          *string `json:"userId"`
+	TimeOffsetToken *string `json:"timeOffsetToken"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *DeleteIgnoreUserRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DeleteIgnoreUserRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DeleteIgnoreUserRequest{}
+	} else {
+		*p = DeleteIgnoreUserRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewDeleteIgnoreUserRequestFromJson(data string) (DeleteIgnoreUserRequest, error) {
+	req := DeleteIgnoreUserRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DeleteIgnoreUserRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDeleteIgnoreUserRequestFromDict(data map[string]interface{}) DeleteIgnoreUserRequest {
+	return DeleteIgnoreUserRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p DeleteIgnoreUserRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p DeleteIgnoreUserRequest) Pointer() *DeleteIgnoreUserRequest {
 	return &p
 }
 

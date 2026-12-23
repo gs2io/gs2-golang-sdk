@@ -739,6 +739,235 @@ func (p CheckImportUserDataByUserIdResult) Pointer() *CheckImportUserDataByUserI
 	return &p
 }
 
+type DescribeIgnoreUsersResult struct {
+	Items         []IgnoreUser         `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeIgnoreUsersAsyncResult struct {
+	result *DescribeIgnoreUsersResult
+	err    error
+}
+
+func NewDescribeIgnoreUsersResultFromJson(data string) DescribeIgnoreUsersResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeIgnoreUsersResultFromDict(dict)
+}
+
+func NewDescribeIgnoreUsersResultFromDict(data map[string]interface{}) DescribeIgnoreUsersResult {
+	return DescribeIgnoreUsersResult{
+		Items: func() []IgnoreUser {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastIgnoreUsers(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeIgnoreUsersResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastIgnoreUsersFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeIgnoreUsersResult) Pointer() *DescribeIgnoreUsersResult {
+	return &p
+}
+
+type GetIgnoreUserResult struct {
+	Item     *IgnoreUser          `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type GetIgnoreUserAsyncResult struct {
+	result *GetIgnoreUserResult
+	err    error
+}
+
+func NewGetIgnoreUserResultFromJson(data string) GetIgnoreUserResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetIgnoreUserResultFromDict(dict)
+}
+
+func NewGetIgnoreUserResultFromDict(data map[string]interface{}) GetIgnoreUserResult {
+	return GetIgnoreUserResult{
+		Item: func() *IgnoreUser {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewIgnoreUserFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetIgnoreUserResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetIgnoreUserResult) Pointer() *GetIgnoreUserResult {
+	return &p
+}
+
+type AddIgnoreUserResult struct {
+	Item     *IgnoreUser          `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type AddIgnoreUserAsyncResult struct {
+	result *AddIgnoreUserResult
+	err    error
+}
+
+func NewAddIgnoreUserResultFromJson(data string) AddIgnoreUserResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewAddIgnoreUserResultFromDict(dict)
+}
+
+func NewAddIgnoreUserResultFromDict(data map[string]interface{}) AddIgnoreUserResult {
+	return AddIgnoreUserResult{
+		Item: func() *IgnoreUser {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewIgnoreUserFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p AddIgnoreUserResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p AddIgnoreUserResult) Pointer() *AddIgnoreUserResult {
+	return &p
+}
+
+type DeleteIgnoreUserResult struct {
+	Item     *IgnoreUser          `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type DeleteIgnoreUserAsyncResult struct {
+	result *DeleteIgnoreUserResult
+	err    error
+}
+
+func NewDeleteIgnoreUserResultFromJson(data string) DeleteIgnoreUserResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDeleteIgnoreUserResultFromDict(dict)
+}
+
+func NewDeleteIgnoreUserResultFromDict(data map[string]interface{}) DeleteIgnoreUserResult {
+	return DeleteIgnoreUserResult{
+		Item: func() *IgnoreUser {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewIgnoreUserFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DeleteIgnoreUserResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DeleteIgnoreUserResult) Pointer() *DeleteIgnoreUserResult {
+	return &p
+}
+
 type DescribeGlobalRankingModelsResult struct {
 	Items    []GlobalRankingModel `json:"items"`
 	Metadata *core.ResultMetadata `json:"metadata"`
