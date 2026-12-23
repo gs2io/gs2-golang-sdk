@@ -4412,6 +4412,9 @@ func (p Gs2EnhanceWebSocketClient) DeleteProgressByUserIdAsync(
 	if request.UserId != nil && *request.UserId != "" {
 		bodies["userId"] = *request.UserId
 	}
+	if request.ProgressName != nil && *request.ProgressName != "" {
+		bodies["progressName"] = *request.ProgressName
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}

@@ -4164,6 +4164,9 @@ func (p Gs2QuestRestClient) DeleteProgressByUserIdAsync(
 
 	replacer := strings.NewReplacer()
 	queryStrings := core.QueryStrings{}
+	if request.TransactionId != nil {
+		queryStrings["transactionId"] = core.ToString(*request.TransactionId)
+	}
 	if request.ContextStack != nil {
 		queryStrings["contextStack"] = *request.ContextStack
 	}

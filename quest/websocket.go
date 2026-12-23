@@ -3989,6 +3989,9 @@ func (p Gs2QuestWebSocketClient) DeleteProgressByUserIdAsync(
 	if request.UserId != nil && *request.UserId != "" {
 		bodies["userId"] = *request.UserId
 	}
+	if request.TransactionId != nil && *request.TransactionId != "" {
+		bodies["transactionId"] = *request.TransactionId
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}

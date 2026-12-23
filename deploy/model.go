@@ -1751,3 +1751,150 @@ func CastGitHubCheckoutSettingsFromDict(data []GitHubCheckoutSetting) []interfac
 	}
 	return v
 }
+
+type StackParameter struct {
+	Name             *string `json:"name"`
+	Value            *string `json:"value"`
+	UsePreviousValue *bool   `json:"usePreviousValue"`
+}
+
+func (p *StackParameter) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = StackParameter{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = StackParameter{}
+	} else {
+		*p = StackParameter{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["name"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Name = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Name = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Name = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Name = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Name = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Name)
+				}
+			}
+		}
+		if v, ok := d["value"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Value = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Value = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Value = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Value = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Value = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Value)
+				}
+			}
+		}
+		if v, ok := d["usePreviousValue"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.UsePreviousValue)
+		}
+	}
+	return nil
+}
+
+func NewStackParameterFromJson(data string) StackParameter {
+	req := StackParameter{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewStackParameterFromDict(data map[string]interface{}) StackParameter {
+	return StackParameter{
+		Name: func() *string {
+			v, ok := data["name"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["name"])
+		}(),
+		Value: func() *string {
+			v, ok := data["value"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["value"])
+		}(),
+		UsePreviousValue: func() *bool {
+			v, ok := data["usePreviousValue"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["usePreviousValue"])
+		}(),
+	}
+}
+
+func (p StackParameter) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.Name != nil {
+		m["name"] = p.Name
+	}
+	if p.Value != nil {
+		m["value"] = p.Value
+	}
+	if p.UsePreviousValue != nil {
+		m["usePreviousValue"] = p.UsePreviousValue
+	}
+	return m
+}
+
+func (p StackParameter) Pointer() *StackParameter {
+	return &p
+}
+
+func CastStackParameters(data []interface{}) []StackParameter {
+	v := make([]StackParameter, 0)
+	for _, d := range data {
+		v = append(v, NewStackParameterFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastStackParametersFromDict(data []StackParameter) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}

@@ -7245,6 +7245,7 @@ type DeleteProgressByUserIdRequest struct {
 	DuplicationAvoider *string `json:"duplicationAvoider"`
 	NamespaceName      *string `json:"namespaceName"`
 	UserId             *string `json:"userId"`
+	ProgressName       *string `json:"progressName"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -7317,6 +7318,29 @@ func (p *DeleteProgressByUserIdRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["progressName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ProgressName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ProgressName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ProgressName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ProgressName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ProgressName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ProgressName)
+				}
+			}
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -7369,6 +7393,13 @@ func NewDeleteProgressByUserIdRequestFromDict(data map[string]interface{}) Delet
 			}
 			return core.CastString(data["userId"])
 		}(),
+		ProgressName: func() *string {
+			v, ok := data["progressName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["progressName"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -7383,6 +7414,7 @@ func (p DeleteProgressByUserIdRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
 		"namespaceName":   p.NamespaceName,
 		"userId":          p.UserId,
+		"progressName":    p.ProgressName,
 		"timeOffsetToken": p.TimeOffsetToken,
 	}
 }

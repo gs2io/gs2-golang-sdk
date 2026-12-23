@@ -278,6 +278,13 @@ func (p Gs2DeployWebSocketClient) CreateStackAsync(
 	if request.UploadToken != nil && *request.UploadToken != "" {
 		bodies["uploadToken"] = *request.UploadToken
 	}
+	if request.Parameters != nil {
+		var _parameters []interface{}
+		for _, item := range request.Parameters {
+			_parameters = append(_parameters, item)
+		}
+		bodies["parameters"] = _parameters
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -371,6 +378,13 @@ func (p Gs2DeployWebSocketClient) CreateStackFromGitHubAsync(
 	}
 	if request.CheckoutSetting != nil {
 		bodies["checkoutSetting"] = request.CheckoutSetting.ToDict()
+	}
+	if request.Parameters != nil {
+		var _parameters []interface{}
+		for _, item := range request.Parameters {
+			_parameters = append(_parameters, item)
+		}
+		bodies["parameters"] = _parameters
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
@@ -915,6 +929,13 @@ func (p Gs2DeployWebSocketClient) UpdateStackAsync(
 	if request.UploadToken != nil && *request.UploadToken != "" {
 		bodies["uploadToken"] = *request.UploadToken
 	}
+	if request.Parameters != nil {
+		var _parameters []interface{}
+		for _, item := range request.Parameters {
+			_parameters = append(_parameters, item)
+		}
+		bodies["parameters"] = _parameters
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -1100,6 +1121,13 @@ func (p Gs2DeployWebSocketClient) ChangeSetAsync(
 	if request.UploadToken != nil && *request.UploadToken != "" {
 		bodies["uploadToken"] = *request.UploadToken
 	}
+	if request.Parameters != nil {
+		var _parameters []interface{}
+		for _, item := range request.Parameters {
+			_parameters = append(_parameters, item)
+		}
+		bodies["parameters"] = _parameters
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -1193,6 +1221,13 @@ func (p Gs2DeployWebSocketClient) UpdateStackFromGitHubAsync(
 	}
 	if request.CheckoutSetting != nil {
 		bodies["checkoutSetting"] = request.CheckoutSetting.ToDict()
+	}
+	if request.Parameters != nil {
+		var _parameters []interface{}
+		for _, item := range request.Parameters {
+			_parameters = append(_parameters, item)
+		}
+		bodies["parameters"] = _parameters
 	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack

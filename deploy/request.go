@@ -206,13 +206,14 @@ func (p PreCreateStackRequest) Pointer() *PreCreateStackRequest {
 }
 
 type CreateStackRequest struct {
-	ContextStack *string `json:"contextStack"`
-	Name         *string `json:"name"`
-	Description  *string `json:"description"`
-	Mode         *string `json:"mode"`
-	Template     *string `json:"template"`
-	UploadToken  *string `json:"uploadToken"`
-	DryRun       *bool   `json:"dryRun"`
+	ContextStack *string          `json:"contextStack"`
+	Name         *string          `json:"name"`
+	Description  *string          `json:"description"`
+	Mode         *string          `json:"mode"`
+	Template     *string          `json:"template"`
+	UploadToken  *string          `json:"uploadToken"`
+	Parameters   []StackParameter `json:"parameters"`
+	DryRun       *bool            `json:"dryRun"`
 }
 
 func (p *CreateStackRequest) UnmarshalJSON(data []byte) error {
@@ -352,6 +353,9 @@ func (p *CreateStackRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["parameters"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Parameters)
+		}
 	}
 	return nil
 }
@@ -402,6 +406,12 @@ func NewCreateStackRequestFromDict(data map[string]interface{}) CreateStackReque
 			}
 			return core.CastString(data["uploadToken"])
 		}(),
+		Parameters: func() []StackParameter {
+			if data["parameters"] == nil {
+				return nil
+			}
+			return CastStackParameters(core.CastArray(data["parameters"]))
+		}(),
 	}
 }
 
@@ -412,6 +422,9 @@ func (p CreateStackRequest) ToDict() map[string]interface{} {
 		"mode":        p.Mode,
 		"template":    p.Template,
 		"uploadToken": p.UploadToken,
+		"parameters": CastStackParametersFromDict(
+			p.Parameters,
+		),
 	}
 }
 
@@ -424,6 +437,7 @@ type CreateStackFromGitHubRequest struct {
 	Name            *string                `json:"name"`
 	Description     *string                `json:"description"`
 	CheckoutSetting *GitHubCheckoutSetting `json:"checkoutSetting"`
+	Parameters      []StackParameter       `json:"parameters"`
 	DryRun          *bool                  `json:"dryRun"`
 }
 
@@ -498,6 +512,9 @@ func (p *CreateStackFromGitHubRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["checkoutSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CheckoutSetting)
 		}
+		if v, ok := d["parameters"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Parameters)
+		}
 	}
 	return nil
 }
@@ -534,6 +551,12 @@ func NewCreateStackFromGitHubRequestFromDict(data map[string]interface{}) Create
 			}
 			return NewGitHubCheckoutSettingFromDict(core.CastMap(data["checkoutSetting"])).Pointer()
 		}(),
+		Parameters: func() []StackParameter {
+			if data["parameters"] == nil {
+				return nil
+			}
+			return CastStackParameters(core.CastArray(data["parameters"]))
+		}(),
 	}
 }
 
@@ -547,6 +570,9 @@ func (p CreateStackFromGitHubRequest) ToDict() map[string]interface{} {
 			}
 			return p.CheckoutSetting.ToDict()
 		}(),
+		"parameters": CastStackParametersFromDict(
+			p.Parameters,
+		),
 	}
 }
 
@@ -1015,13 +1041,14 @@ func (p PreUpdateStackRequest) Pointer() *PreUpdateStackRequest {
 }
 
 type UpdateStackRequest struct {
-	ContextStack *string `json:"contextStack"`
-	StackName    *string `json:"stackName"`
-	Description  *string `json:"description"`
-	Mode         *string `json:"mode"`
-	Template     *string `json:"template"`
-	UploadToken  *string `json:"uploadToken"`
-	DryRun       *bool   `json:"dryRun"`
+	ContextStack *string          `json:"contextStack"`
+	StackName    *string          `json:"stackName"`
+	Description  *string          `json:"description"`
+	Mode         *string          `json:"mode"`
+	Template     *string          `json:"template"`
+	UploadToken  *string          `json:"uploadToken"`
+	Parameters   []StackParameter `json:"parameters"`
+	DryRun       *bool            `json:"dryRun"`
 }
 
 func (p *UpdateStackRequest) UnmarshalJSON(data []byte) error {
@@ -1161,6 +1188,9 @@ func (p *UpdateStackRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["parameters"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Parameters)
+		}
 	}
 	return nil
 }
@@ -1211,6 +1241,12 @@ func NewUpdateStackRequestFromDict(data map[string]interface{}) UpdateStackReque
 			}
 			return core.CastString(data["uploadToken"])
 		}(),
+		Parameters: func() []StackParameter {
+			if data["parameters"] == nil {
+				return nil
+			}
+			return CastStackParameters(core.CastArray(data["parameters"]))
+		}(),
 	}
 }
 
@@ -1221,6 +1257,9 @@ func (p UpdateStackRequest) ToDict() map[string]interface{} {
 		"mode":        p.Mode,
 		"template":    p.Template,
 		"uploadToken": p.UploadToken,
+		"parameters": CastStackParametersFromDict(
+			p.Parameters,
+		),
 	}
 }
 
@@ -1315,12 +1354,13 @@ func (p PreChangeSetRequest) Pointer() *PreChangeSetRequest {
 }
 
 type ChangeSetRequest struct {
-	ContextStack *string `json:"contextStack"`
-	StackName    *string `json:"stackName"`
-	Mode         *string `json:"mode"`
-	Template     *string `json:"template"`
-	UploadToken  *string `json:"uploadToken"`
-	DryRun       *bool   `json:"dryRun"`
+	ContextStack *string          `json:"contextStack"`
+	StackName    *string          `json:"stackName"`
+	Mode         *string          `json:"mode"`
+	Template     *string          `json:"template"`
+	UploadToken  *string          `json:"uploadToken"`
+	Parameters   []StackParameter `json:"parameters"`
+	DryRun       *bool            `json:"dryRun"`
 }
 
 func (p *ChangeSetRequest) UnmarshalJSON(data []byte) error {
@@ -1437,6 +1477,9 @@ func (p *ChangeSetRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["parameters"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Parameters)
+		}
 	}
 	return nil
 }
@@ -1480,6 +1523,12 @@ func NewChangeSetRequestFromDict(data map[string]interface{}) ChangeSetRequest {
 			}
 			return core.CastString(data["uploadToken"])
 		}(),
+		Parameters: func() []StackParameter {
+			if data["parameters"] == nil {
+				return nil
+			}
+			return CastStackParameters(core.CastArray(data["parameters"]))
+		}(),
 	}
 }
 
@@ -1489,6 +1538,9 @@ func (p ChangeSetRequest) ToDict() map[string]interface{} {
 		"mode":        p.Mode,
 		"template":    p.Template,
 		"uploadToken": p.UploadToken,
+		"parameters": CastStackParametersFromDict(
+			p.Parameters,
+		),
 	}
 }
 
@@ -1501,6 +1553,7 @@ type UpdateStackFromGitHubRequest struct {
 	StackName       *string                `json:"stackName"`
 	Description     *string                `json:"description"`
 	CheckoutSetting *GitHubCheckoutSetting `json:"checkoutSetting"`
+	Parameters      []StackParameter       `json:"parameters"`
 	DryRun          *bool                  `json:"dryRun"`
 }
 
@@ -1575,6 +1628,9 @@ func (p *UpdateStackFromGitHubRequest) UnmarshalJSON(data []byte) error {
 		if v, ok := d["checkoutSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CheckoutSetting)
 		}
+		if v, ok := d["parameters"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Parameters)
+		}
 	}
 	return nil
 }
@@ -1611,6 +1667,12 @@ func NewUpdateStackFromGitHubRequestFromDict(data map[string]interface{}) Update
 			}
 			return NewGitHubCheckoutSettingFromDict(core.CastMap(data["checkoutSetting"])).Pointer()
 		}(),
+		Parameters: func() []StackParameter {
+			if data["parameters"] == nil {
+				return nil
+			}
+			return CastStackParameters(core.CastArray(data["parameters"]))
+		}(),
 	}
 }
 
@@ -1624,6 +1686,9 @@ func (p UpdateStackFromGitHubRequest) ToDict() map[string]interface{} {
 			}
 			return p.CheckoutSetting.ToDict()
 		}(),
+		"parameters": CastStackParametersFromDict(
+			p.Parameters,
+		),
 	}
 }
 

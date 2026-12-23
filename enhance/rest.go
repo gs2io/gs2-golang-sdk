@@ -4560,6 +4560,9 @@ func (p Gs2EnhanceRestClient) DeleteProgressByUserIdAsync(
 
 	replacer := strings.NewReplacer()
 	queryStrings := core.QueryStrings{}
+	if request.ProgressName != nil {
+		queryStrings["progressName"] = core.ToString(*request.ProgressName)
+	}
 	if request.ContextStack != nil {
 		queryStrings["contextStack"] = *request.ContextStack
 	}
