@@ -220,6 +220,9 @@ func (p Gs2Money2WebSocketClient) CreateNamespaceAsync(
 	if request.TakeOverScript != nil {
 		bodies["takeOverScript"] = request.TakeOverScript.ToDict()
 	}
+	if request.RefundScript != nil && *request.RefundScript != "" {
+		bodies["refundScript"] = *request.RefundScript
+	}
 	if request.ChangeSubscriptionStatusNotification != nil {
 		bodies["changeSubscriptionStatusNotification"] = request.ChangeSubscriptionStatusNotification.ToDict()
 	}
@@ -525,6 +528,9 @@ func (p Gs2Money2WebSocketClient) UpdateNamespaceAsync(
 	}
 	if request.TakeOverScript != nil {
 		bodies["takeOverScript"] = request.TakeOverScript.ToDict()
+	}
+	if request.RefundScript != nil && *request.RefundScript != "" {
+		bodies["refundScript"] = *request.RefundScript
 	}
 	if request.ChangeSubscriptionStatusNotification != nil {
 		bodies["changeSubscriptionStatusNotification"] = request.ChangeSubscriptionStatusNotification.ToDict()
