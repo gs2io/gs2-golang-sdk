@@ -1770,6 +1770,203 @@ func (p Gs2Ranking2RestClient) DeleteIgnoreUser(
 	return asyncResult.result, asyncResult.err
 }
 
+func describeRankingResetsAsyncHandler(
+	client Gs2Ranking2RestClient,
+	job *core.NetworkJob,
+	callback chan<- DescribeRankingResetsAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeRankingResetsAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeRankingResetsResult
+	if asyncResult.Err != nil {
+		callback <- DescribeRankingResetsAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeRankingResetsAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- DescribeRankingResetsAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2RestClient) DescribeRankingResetsAsync(
+	request *DescribeRankingResetsRequest,
+	callback chan<- DescribeRankingResetsAsyncResult,
+) {
+	path := "/{namespaceName}/reset"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	queryStrings := core.QueryStrings{}
+	if request.PageToken != nil {
+		queryStrings["pageToken"] = core.ToString(*request.PageToken)
+	}
+	if request.Limit != nil {
+		queryStrings["limit"] = core.ToString(*request.Limit)
+	}
+	if request.ContextStack != nil {
+		queryStrings["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go describeRankingResetsAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:          p.Session.EndpointHost("ranking2", EndpointHost).AppendPath(path, replacer),
+			Method:       core.Get,
+			Headers:      headers,
+			QueryStrings: queryStrings,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2RestClient) DescribeRankingResets(
+	request *DescribeRankingResetsRequest,
+) (*DescribeRankingResetsResult, error) {
+	callback := make(chan DescribeRankingResetsAsyncResult, 1)
+	go p.DescribeRankingResetsAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func resetRankingAsyncHandler(
+	client Gs2Ranking2RestClient,
+	job *core.NetworkJob,
+	callback chan<- ResetRankingAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := client.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- ResetRankingAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result ResetRankingResult
+	if asyncResult.Err != nil {
+		callback <- ResetRankingAsyncResult{
+			err: asyncResult.Err,
+		}
+		return
+	}
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- ResetRankingAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	callback <- ResetRankingAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2Ranking2RestClient) ResetRankingAsync(
+	request *ResetRankingRequest,
+	callback chan<- ResetRankingAsyncResult,
+) {
+	path := "/{namespaceName}/reset"
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		path = strings.ReplaceAll(path, "{namespaceName}", core.ToString(*request.NamespaceName))
+	} else {
+		path = strings.ReplaceAll(path, "{namespaceName}", "null")
+	}
+
+	replacer := strings.NewReplacer()
+	var bodies = core.Bodies{}
+	if request.RankingType != nil && *request.RankingType != "" {
+		bodies["rankingType"] = *request.RankingType
+	}
+	if request.RankingName != nil && *request.RankingName != "" {
+		bodies["rankingName"] = *request.RankingName
+	}
+	if request.Season != nil {
+		bodies["season"] = *request.Season
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+
+	headers := p.CreateAuthorizedHeaders()
+	if request.DryRun != nil {
+		if *request.DryRun {
+			headers["X-GS2-DRY-RUN"] = "true"
+		} else {
+			headers["X-GS2-DRY-RUN"] = "false"
+		}
+	}
+
+	go resetRankingAsyncHandler(
+		p,
+		&core.NetworkJob{
+			Url:     p.Session.EndpointHost("ranking2", EndpointHost).AppendPath(path, replacer),
+			Method:  core.Post,
+			Headers: headers,
+			Bodies:  bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2Ranking2RestClient) ResetRanking(
+	request *ResetRankingRequest,
+) (*ResetRankingResult, error) {
+	callback := make(chan ResetRankingAsyncResult, 1)
+	go p.ResetRankingAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func describeGlobalRankingModelsAsyncHandler(
 	client Gs2Ranking2RestClient,
 	job *core.NetworkJob,

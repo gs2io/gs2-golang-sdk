@@ -2381,6 +2381,7 @@ type StoreSubscriptionContentModel struct {
 	TriggerName                     *string                           `json:"triggerName"`
 	TriggerExtendMode               *string                           `json:"triggerExtendMode"`
 	RollupHour                      *int32                            `json:"rollupHour"`
+	TriggerStartMode                *string                           `json:"triggerStartMode"`
 	ReallocateSpanDays              *int32                            `json:"reallocateSpanDays"`
 	AppleAppStore                   *AppleAppStoreSubscriptionContent `json:"appleAppStore"`
 	GooglePlay                      *GooglePlaySubscriptionContent    `json:"googlePlay"`
@@ -2549,6 +2550,29 @@ func (p *StoreSubscriptionContentModel) UnmarshalJSON(data []byte) error {
 		if v, ok := d["rollupHour"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.RollupHour)
 		}
+		if v, ok := d["triggerStartMode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TriggerStartMode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TriggerStartMode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TriggerStartMode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TriggerStartMode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TriggerStartMode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TriggerStartMode)
+				}
+			}
+		}
 		if v, ok := d["reallocateSpanDays"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ReallocateSpanDays)
 		}
@@ -2619,6 +2643,13 @@ func NewStoreSubscriptionContentModelFromDict(data map[string]interface{}) Store
 			}
 			return core.CastInt32(data["rollupHour"])
 		}(),
+		TriggerStartMode: func() *string {
+			v, ok := data["triggerStartMode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["triggerStartMode"])
+		}(),
 		ReallocateSpanDays: func() *int32 {
 			v, ok := data["reallocateSpanDays"]
 			if !ok || v == nil {
@@ -2665,6 +2696,9 @@ func (p StoreSubscriptionContentModel) ToDict() map[string]interface{} {
 	}
 	if p.RollupHour != nil {
 		m["rollupHour"] = p.RollupHour
+	}
+	if p.TriggerStartMode != nil {
+		m["triggerStartMode"] = p.TriggerStartMode
 	}
 	if p.ReallocateSpanDays != nil {
 		m["reallocateSpanDays"] = p.ReallocateSpanDays
@@ -2715,6 +2749,7 @@ type StoreSubscriptionContentModelMaster struct {
 	Metadata                        *string                           `json:"metadata"`
 	ScheduleNamespaceId             *string                           `json:"scheduleNamespaceId"`
 	TriggerName                     *string                           `json:"triggerName"`
+	TriggerStartMode                *string                           `json:"triggerStartMode"`
 	ReallocateSpanDays              *int32                            `json:"reallocateSpanDays"`
 	TriggerExtendMode               *string                           `json:"triggerExtendMode"`
 	RollupHour                      *int32                            `json:"rollupHour"`
@@ -2885,6 +2920,29 @@ func (p *StoreSubscriptionContentModelMaster) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["triggerStartMode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TriggerStartMode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TriggerStartMode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TriggerStartMode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TriggerStartMode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TriggerStartMode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TriggerStartMode)
+				}
+			}
+		}
 		if v, ok := d["reallocateSpanDays"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ReallocateSpanDays)
 		}
@@ -2983,6 +3041,13 @@ func NewStoreSubscriptionContentModelMasterFromDict(data map[string]interface{})
 			}
 			return core.CastString(data["triggerName"])
 		}(),
+		TriggerStartMode: func() *string {
+			v, ok := data["triggerStartMode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["triggerStartMode"])
+		}(),
 		ReallocateSpanDays: func() *int32 {
 			v, ok := data["reallocateSpanDays"]
 			if !ok || v == nil {
@@ -3061,6 +3126,9 @@ func (p StoreSubscriptionContentModelMaster) ToDict() map[string]interface{} {
 	}
 	if p.TriggerName != nil {
 		m["triggerName"] = p.TriggerName
+	}
+	if p.TriggerStartMode != nil {
+		m["triggerStartMode"] = p.TriggerStartMode
 	}
 	if p.ReallocateSpanDays != nil {
 		m["reallocateSpanDays"] = p.ReallocateSpanDays

@@ -5100,6 +5100,9 @@ func (p Gs2Money2RestClient) CreateStoreSubscriptionContentModelMasterAsync(
 	if request.RollupHour != nil {
 		bodies["rollupHour"] = *request.RollupHour
 	}
+	if request.TriggerStartMode != nil && *request.TriggerStartMode != "" {
+		bodies["triggerStartMode"] = *request.TriggerStartMode
+	}
 	if request.ReallocateSpanDays != nil {
 		bodies["reallocateSpanDays"] = *request.ReallocateSpanDays
 	}
@@ -5318,6 +5321,9 @@ func (p Gs2Money2RestClient) UpdateStoreSubscriptionContentModelMasterAsync(
 	}
 	if request.RollupHour != nil {
 		bodies["rollupHour"] = *request.RollupHour
+	}
+	if request.TriggerStartMode != nil && *request.TriggerStartMode != "" {
+		bodies["triggerStartMode"] = *request.TriggerStartMode
 	}
 	if request.ReallocateSpanDays != nil {
 		bodies["reallocateSpanDays"] = *request.ReallocateSpanDays

@@ -2375,6 +2375,298 @@ func (p DeleteIgnoreUserRequest) Pointer() *DeleteIgnoreUserRequest {
 	return &p
 }
 
+type DescribeRankingResetsRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	PageToken     *string `json:"pageToken"`
+	Limit         *int32  `json:"limit"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *DescribeRankingResetsRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribeRankingResetsRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribeRankingResetsRequest{}
+	} else {
+		*p = DescribeRankingResetsRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["pageToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PageToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PageToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PageToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PageToken)
+				}
+			}
+		}
+		if v, ok := d["limit"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Limit)
+		}
+	}
+	return nil
+}
+
+func NewDescribeRankingResetsRequestFromJson(data string) (DescribeRankingResetsRequest, error) {
+	req := DescribeRankingResetsRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribeRankingResetsRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribeRankingResetsRequestFromDict(data map[string]interface{}) DescribeRankingResetsRequest {
+	return DescribeRankingResetsRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		PageToken: func() *string {
+			v, ok := data["pageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pageToken"])
+		}(),
+		Limit: func() *int32 {
+			v, ok := data["limit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["limit"])
+		}(),
+	}
+}
+
+func (p DescribeRankingResetsRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"pageToken":     p.PageToken,
+		"limit":         p.Limit,
+	}
+}
+
+func (p DescribeRankingResetsRequest) Pointer() *DescribeRankingResetsRequest {
+	return &p
+}
+
+type ResetRankingRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	RankingType   *string `json:"rankingType"`
+	RankingName   *string `json:"rankingName"`
+	Season        *int64  `json:"season"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *ResetRankingRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = ResetRankingRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = ResetRankingRequest{}
+	} else {
+		*p = ResetRankingRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["rankingType"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.RankingType = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.RankingType = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.RankingType = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.RankingType = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.RankingType = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.RankingType)
+				}
+			}
+		}
+		if v, ok := d["rankingName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.RankingName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.RankingName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.RankingName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.RankingName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.RankingName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.RankingName)
+				}
+			}
+		}
+		if v, ok := d["season"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Season)
+		}
+	}
+	return nil
+}
+
+func NewResetRankingRequestFromJson(data string) (ResetRankingRequest, error) {
+	req := ResetRankingRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return ResetRankingRequest{}, err
+	}
+	return req, nil
+}
+
+func NewResetRankingRequestFromDict(data map[string]interface{}) ResetRankingRequest {
+	return ResetRankingRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		RankingType: func() *string {
+			v, ok := data["rankingType"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["rankingType"])
+		}(),
+		RankingName: func() *string {
+			v, ok := data["rankingName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["rankingName"])
+		}(),
+		Season: func() *int64 {
+			v, ok := data["season"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["season"])
+		}(),
+	}
+}
+
+func (p ResetRankingRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"rankingType":   p.RankingType,
+		"rankingName":   p.RankingName,
+		"season":        p.Season,
+	}
+}
+
+func (p ResetRankingRequest) Pointer() *ResetRankingRequest {
+	return &p
+}
+
 type DescribeGlobalRankingModelsRequest struct {
 	ContextStack  *string `json:"contextStack"`
 	NamespaceName *string `json:"namespaceName"`

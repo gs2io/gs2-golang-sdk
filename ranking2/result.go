@@ -968,6 +968,123 @@ func (p DeleteIgnoreUserResult) Pointer() *DeleteIgnoreUserResult {
 	return &p
 }
 
+type DescribeRankingResetsResult struct {
+	Items         []RankingReset       `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeRankingResetsAsyncResult struct {
+	result *DescribeRankingResetsResult
+	err    error
+}
+
+func NewDescribeRankingResetsResultFromJson(data string) DescribeRankingResetsResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeRankingResetsResultFromDict(dict)
+}
+
+func NewDescribeRankingResetsResultFromDict(data map[string]interface{}) DescribeRankingResetsResult {
+	return DescribeRankingResetsResult{
+		Items: func() []RankingReset {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastRankingResets(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeRankingResetsResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastRankingResetsFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeRankingResetsResult) Pointer() *DescribeRankingResetsResult {
+	return &p
+}
+
+type ResetRankingResult struct {
+	Item     *RankingReset        `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type ResetRankingAsyncResult struct {
+	result *ResetRankingResult
+	err    error
+}
+
+func NewResetRankingResultFromJson(data string) ResetRankingResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewResetRankingResultFromDict(dict)
+}
+
+func NewResetRankingResultFromDict(data map[string]interface{}) ResetRankingResult {
+	return ResetRankingResult{
+		Item: func() *RankingReset {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewRankingResetFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p ResetRankingResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p ResetRankingResult) Pointer() *ResetRankingResult {
+	return &p
+}
+
 type DescribeGlobalRankingModelsResult struct {
 	Items    []GlobalRankingModel `json:"items"`
 	Metadata *core.ResultMetadata `json:"metadata"`

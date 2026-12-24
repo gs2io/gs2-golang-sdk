@@ -460,6 +460,167 @@ func CastIgnoreUsersFromDict(data []IgnoreUser) []interface{} {
 	return v
 }
 
+type RankingReset struct {
+	RankingType *string `json:"rankingType"`
+	RankingName *string `json:"rankingName"`
+	Season      *int64  `json:"season"`
+	ResetAt     *int64  `json:"resetAt"`
+}
+
+func (p *RankingReset) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = RankingReset{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = RankingReset{}
+	} else {
+		*p = RankingReset{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["rankingType"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.RankingType = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.RankingType = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.RankingType = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.RankingType = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.RankingType = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.RankingType)
+				}
+			}
+		}
+		if v, ok := d["rankingName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.RankingName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.RankingName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.RankingName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.RankingName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.RankingName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.RankingName)
+				}
+			}
+		}
+		if v, ok := d["season"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Season)
+		}
+		if v, ok := d["resetAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ResetAt)
+		}
+	}
+	return nil
+}
+
+func NewRankingResetFromJson(data string) RankingReset {
+	req := RankingReset{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewRankingResetFromDict(data map[string]interface{}) RankingReset {
+	return RankingReset{
+		RankingType: func() *string {
+			v, ok := data["rankingType"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["rankingType"])
+		}(),
+		RankingName: func() *string {
+			v, ok := data["rankingName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["rankingName"])
+		}(),
+		Season: func() *int64 {
+			v, ok := data["season"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["season"])
+		}(),
+		ResetAt: func() *int64 {
+			v, ok := data["resetAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["resetAt"])
+		}(),
+	}
+}
+
+func (p RankingReset) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.RankingType != nil {
+		m["rankingType"] = p.RankingType
+	}
+	if p.RankingName != nil {
+		m["rankingName"] = p.RankingName
+	}
+	if p.Season != nil {
+		m["season"] = p.Season
+	}
+	if p.ResetAt != nil {
+		m["resetAt"] = p.ResetAt
+	}
+	return m
+}
+
+func (p RankingReset) Pointer() *RankingReset {
+	return &p
+}
+
+func CastRankingResets(data []interface{}) []RankingReset {
+	v := make([]RankingReset, 0)
+	for _, d := range data {
+		v = append(v, NewRankingResetFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastRankingResetsFromDict(data []RankingReset) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
 type GlobalRankingModel struct {
 	GlobalRankingModelId   *string         `json:"globalRankingModelId"`
 	Name                   *string         `json:"name"`
