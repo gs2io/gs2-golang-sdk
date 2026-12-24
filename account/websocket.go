@@ -226,6 +226,9 @@ func (p Gs2AccountWebSocketClient) CreateNamespaceAsync(
 	if request.ExecuteDeletionScript != nil {
 		bodies["executeDeletionScript"] = request.ExecuteDeletionScript.ToDict()
 	}
+	if request.RevocationSetting != nil {
+		bodies["revocationSetting"] = request.RevocationSetting.ToDict()
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -534,6 +537,9 @@ func (p Gs2AccountWebSocketClient) UpdateNamespaceAsync(
 	}
 	if request.ExecuteDeletionScript != nil {
 		bodies["executeDeletionScript"] = request.ExecuteDeletionScript.ToDict()
+	}
+	if request.RevocationSetting != nil {
+		bodies["revocationSetting"] = request.RevocationSetting.ToDict()
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
@@ -2877,6 +2883,103 @@ func (p Gs2AccountWebSocketClient) CancelDeletionByUserId(
 	return asyncResult.result, asyncResult.err
 }
 
+func (p Gs2AccountWebSocketClient) executeDeletionAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- ExecuteDeletionAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- ExecuteDeletionAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result ExecuteDeletionResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- ExecuteDeletionAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- ExecuteDeletionAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2AccountWebSocketClient) ExecuteDeletionAsync(
+	request *ExecuteDeletionRequest,
+	callback chan<- ExecuteDeletionAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "account",
+			"component":   "account",
+			"function":    "executeDeletion",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.executeDeletionAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2AccountWebSocketClient) ExecuteDeletion(
+	request *ExecuteDeletionRequest,
+) (*ExecuteDeletionResult, error) {
+	callback := make(chan ExecuteDeletionAsyncResult, 1)
+	go p.ExecuteDeletionAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
 func (p Gs2AccountWebSocketClient) executeDeletionByUserIdAsyncHandler(
 	job *core.WebSocketNetworkJob,
 	callback chan<- ExecuteDeletionByUserIdAsyncResult,
@@ -3672,6 +3775,9 @@ func (p Gs2AccountWebSocketClient) CreateTakeOverOpenIdConnectAsync(
 	if request.IdToken != nil && *request.IdToken != "" {
 		bodies["idToken"] = *request.IdToken
 	}
+	if request.AuthorizationCode != nil && *request.AuthorizationCode != "" {
+		bodies["authorizationCode"] = *request.AuthorizationCode
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}
@@ -3783,6 +3889,9 @@ func (p Gs2AccountWebSocketClient) CreateTakeOverOpenIdConnectAndByUserIdAsync(
 	}
 	if request.IdToken != nil && *request.IdToken != "" {
 		bodies["idToken"] = *request.IdToken
+	}
+	if request.AuthorizationCode != nil && *request.AuthorizationCode != "" {
+		bodies["authorizationCode"] = *request.AuthorizationCode
 	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
@@ -4233,6 +4342,218 @@ func (p Gs2AccountWebSocketClient) UpdateTakeOverByUserId(
 ) (*UpdateTakeOverByUserIdResult, error) {
 	callback := make(chan UpdateTakeOverByUserIdAsyncResult, 1)
 	go p.UpdateTakeOverByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2AccountWebSocketClient) updateTakeOverOpenIdConnectAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- UpdateTakeOverOpenIdConnectAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- UpdateTakeOverOpenIdConnectAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result UpdateTakeOverOpenIdConnectResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- UpdateTakeOverOpenIdConnectAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- UpdateTakeOverOpenIdConnectAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2AccountWebSocketClient) UpdateTakeOverOpenIdConnectAsync(
+	request *UpdateTakeOverOpenIdConnectRequest,
+	callback chan<- UpdateTakeOverOpenIdConnectAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "account",
+			"component":   "takeOver",
+			"function":    "updateTakeOverOpenIdConnect",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.AccessToken != nil && *request.AccessToken != "" {
+		bodies["accessToken"] = *request.AccessToken
+	}
+	if request.Type != nil {
+		bodies["type"] = *request.Type
+	}
+	if request.IdToken != nil && *request.IdToken != "" {
+		bodies["idToken"] = *request.IdToken
+	}
+	if request.AuthorizationCode != nil && *request.AuthorizationCode != "" {
+		bodies["authorizationCode"] = *request.AuthorizationCode
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.AccessToken != nil {
+		bodies["xGs2AccessToken"] = string(*request.AccessToken)
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.updateTakeOverOpenIdConnectAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2AccountWebSocketClient) UpdateTakeOverOpenIdConnect(
+	request *UpdateTakeOverOpenIdConnectRequest,
+) (*UpdateTakeOverOpenIdConnectResult, error) {
+	callback := make(chan UpdateTakeOverOpenIdConnectAsyncResult, 1)
+	go p.UpdateTakeOverOpenIdConnectAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2AccountWebSocketClient) updateTakeOverOpenIdConnectByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- UpdateTakeOverOpenIdConnectByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- UpdateTakeOverOpenIdConnectByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result UpdateTakeOverOpenIdConnectByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- UpdateTakeOverOpenIdConnectByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- UpdateTakeOverOpenIdConnectByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2AccountWebSocketClient) UpdateTakeOverOpenIdConnectByUserIdAsync(
+	request *UpdateTakeOverOpenIdConnectByUserIdRequest,
+	callback chan<- UpdateTakeOverOpenIdConnectByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "account",
+			"component":   "takeOver",
+			"function":    "updateTakeOverOpenIdConnectByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.Type != nil {
+		bodies["type"] = *request.Type
+	}
+	if request.IdToken != nil && *request.IdToken != "" {
+		bodies["idToken"] = *request.IdToken
+	}
+	if request.AuthorizationCode != nil && *request.AuthorizationCode != "" {
+		bodies["authorizationCode"] = *request.AuthorizationCode
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DuplicationAvoider != nil {
+		bodies["xGs2DuplicationAvoider"] = string(*request.DuplicationAvoider)
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.updateTakeOverOpenIdConnectByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2AccountWebSocketClient) UpdateTakeOverOpenIdConnectByUserId(
+	request *UpdateTakeOverOpenIdConnectByUserIdRequest,
+) (*UpdateTakeOverOpenIdConnectByUserIdResult, error) {
+	callback := make(chan UpdateTakeOverOpenIdConnectByUserIdAsyncResult, 1)
+	go p.UpdateTakeOverOpenIdConnectByUserIdAsync(
 		request,
 		callback,
 	)
@@ -6212,6 +6533,291 @@ func (p Gs2AccountWebSocketClient) DeleteDataOwnerByUserId(
 ) (*DeleteDataOwnerByUserIdResult, error) {
 	callback := make(chan DeleteDataOwnerByUserIdAsyncResult, 1)
 	go p.DeleteDataOwnerByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2AccountWebSocketClient) describeRevocationResultsAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribeRevocationResultsAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeRevocationResultsAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeRevocationResultsResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeRevocationResultsAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribeRevocationResultsAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2AccountWebSocketClient) DescribeRevocationResultsAsync(
+	request *DescribeRevocationResultsRequest,
+	callback chan<- DescribeRevocationResultsAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "account",
+			"component":   "revocationResult",
+			"function":    "describeRevocationResults",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.PageToken != nil && *request.PageToken != "" {
+		bodies["pageToken"] = *request.PageToken
+	}
+	if request.Limit != nil {
+		bodies["limit"] = *request.Limit
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describeRevocationResultsAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2AccountWebSocketClient) DescribeRevocationResults(
+	request *DescribeRevocationResultsRequest,
+) (*DescribeRevocationResultsResult, error) {
+	callback := make(chan DescribeRevocationResultsAsyncResult, 1)
+	go p.DescribeRevocationResultsAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2AccountWebSocketClient) describeRevocationResultsByUserIdAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- DescribeRevocationResultsByUserIdAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- DescribeRevocationResultsByUserIdAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result DescribeRevocationResultsByUserIdResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- DescribeRevocationResultsByUserIdAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- DescribeRevocationResultsByUserIdAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2AccountWebSocketClient) DescribeRevocationResultsByUserIdAsync(
+	request *DescribeRevocationResultsByUserIdRequest,
+	callback chan<- DescribeRevocationResultsByUserIdAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "account",
+			"component":   "revocationResult",
+			"function":    "describeRevocationResultsByUserId",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.UserId != nil && *request.UserId != "" {
+		bodies["userId"] = *request.UserId
+	}
+	if request.PageToken != nil && *request.PageToken != "" {
+		bodies["pageToken"] = *request.PageToken
+	}
+	if request.Limit != nil {
+		bodies["limit"] = *request.Limit
+	}
+	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
+		bodies["timeOffsetToken"] = *request.TimeOffsetToken
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.describeRevocationResultsByUserIdAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2AccountWebSocketClient) DescribeRevocationResultsByUserId(
+	request *DescribeRevocationResultsByUserIdRequest,
+) (*DescribeRevocationResultsByUserIdResult, error) {
+	callback := make(chan DescribeRevocationResultsByUserIdAsyncResult, 1)
+	go p.DescribeRevocationResultsByUserIdAsync(
+		request,
+		callback,
+	)
+	asyncResult := <-callback
+	return asyncResult.result, asyncResult.err
+}
+
+func (p Gs2AccountWebSocketClient) getRevocationResultAsyncHandler(
+	job *core.WebSocketNetworkJob,
+	callback chan<- GetRevocationResultAsyncResult,
+) {
+	internalCallback := make(chan core.AsyncResult, 1)
+	job.Callback = internalCallback
+	err := p.Session.Send(
+		job,
+		false,
+	)
+	if err != nil {
+		callback <- GetRevocationResultAsyncResult{
+			err: err,
+		}
+		return
+	}
+	asyncResult := <-internalCallback
+	var result GetRevocationResultResult
+	if asyncResult.Payload != "" {
+		err = json.Unmarshal([]byte(asyncResult.Payload), &result)
+		if err != nil {
+			callback <- GetRevocationResultAsyncResult{
+				err: err,
+			}
+			return
+		}
+	}
+	if asyncResult.Err != nil {
+	}
+	callback <- GetRevocationResultAsyncResult{
+		result: &result,
+		err:    asyncResult.Err,
+	}
+
+}
+
+func (p Gs2AccountWebSocketClient) GetRevocationResultAsync(
+	request *GetRevocationResultRequest,
+	callback chan<- GetRevocationResultAsyncResult,
+) {
+	requestId := core.WebSocketRequestId(uuid.New().String())
+	var bodies = core.WebSocketBodies{
+		"x_gs2": map[string]interface{}{
+			"service":     "account",
+			"component":   "revocationResult",
+			"function":    "getRevocationResult",
+			"contentType": "application/json",
+			"requestId":   requestId,
+		},
+	}
+	for k, v := range p.Session.CreateAuthorizationHeader() {
+		bodies[k] = v
+	}
+	if request.NamespaceName != nil && *request.NamespaceName != "" {
+		bodies["namespaceName"] = *request.NamespaceName
+	}
+	if request.ScheduleKey != nil && *request.ScheduleKey != "" {
+		bodies["scheduleKey"] = *request.ScheduleKey
+	}
+	if request.ContextStack != nil {
+		bodies["contextStack"] = *request.ContextStack
+	}
+	if request.DryRun != nil {
+		if *request.DryRun {
+			bodies["xGs2DryRun"] = "true"
+		} else {
+			bodies["xGs2DryRun"] = "false"
+		}
+	}
+
+	go p.getRevocationResultAsyncHandler(
+		&core.WebSocketNetworkJob{
+			RequestId: requestId,
+			Bodies:    bodies,
+		},
+		callback,
+	)
+}
+
+func (p Gs2AccountWebSocketClient) GetRevocationResult(
+	request *GetRevocationResultRequest,
+) (*GetRevocationResultResult, error) {
+	callback := make(chan GetRevocationResultAsyncResult, 1)
+	go p.GetRevocationResultAsync(
 		request,
 		callback,
 	)

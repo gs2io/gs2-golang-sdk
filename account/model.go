@@ -42,6 +42,7 @@ type Namespace struct {
 	RequestDeletionScript                   *ScriptSetting          `json:"requestDeletionScript"`
 	CancelDeletionScript                    *ScriptSetting          `json:"cancelDeletionScript"`
 	ExecuteDeletionScript                   *ScriptSetting          `json:"executeDeletionScript"`
+	RevocationSetting                       *RevocationSetting      `json:"revocationSetting"`
 	LogSetting                              *LogSetting             `json:"logSetting"`
 	CreatedAt                               *int64                  `json:"createdAt"`
 	UpdatedAt                               *int64                  `json:"updatedAt"`
@@ -180,6 +181,9 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 		}
 		if v, ok := d["executeDeletionScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ExecuteDeletionScript)
+		}
+		if v, ok := d["revocationSetting"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevocationSetting)
 		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
@@ -324,6 +328,13 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 			}
 			return NewScriptSettingFromDict(core.CastMap(data["executeDeletionScript"])).Pointer()
 		}(),
+		RevocationSetting: func() *RevocationSetting {
+			v, ok := data["revocationSetting"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewRevocationSettingFromDict(core.CastMap(data["revocationSetting"])).Pointer()
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -466,6 +477,14 @@ func (p Namespace) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.ExecuteDeletionScript.ToDict()
+		}()
+	}
+	if p.RevocationSetting != nil {
+		m["revocationSetting"] = func() map[string]interface{} {
+			if p.RevocationSetting == nil {
+				return nil
+			}
+			return p.RevocationSetting.ToDict()
 		}()
 	}
 	if p.LogSetting != nil {
@@ -794,6 +813,7 @@ type TakeOver struct {
 	Type           *int32  `json:"type"`
 	UserIdentifier *string `json:"userIdentifier"`
 	Password       *string `json:"password"`
+	Revocable      *bool   `json:"revocable"`
 	CreatedAt      *int64  `json:"createdAt"`
 	ExpiresAt      *int64  `json:"expiresAt"`
 	FailedAttempts *int32  `json:"failedAttempts"`
@@ -917,6 +937,9 @@ func (p *TakeOver) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["revocable"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Revocable)
+		}
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
@@ -976,6 +999,13 @@ func NewTakeOverFromDict(data map[string]interface{}) TakeOver {
 			}
 			return core.CastString(data["password"])
 		}(),
+		Revocable: func() *bool {
+			v, ok := data["revocable"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["revocable"])
+		}(),
 		CreatedAt: func() *int64 {
 			v, ok := data["createdAt"]
 			if !ok || v == nil {
@@ -1023,6 +1053,9 @@ func (p TakeOver) ToDict() map[string]interface{} {
 	}
 	if p.Password != nil {
 		m["password"] = p.Password
+	}
+	if p.Revocable != nil {
+		m["revocable"] = p.Revocable
 	}
 	if p.CreatedAt != nil {
 		m["createdAt"] = p.CreatedAt
@@ -1456,6 +1489,345 @@ func CastDataOwners(data []interface{}) []DataOwner {
 }
 
 func CastDataOwnersFromDict(data []DataOwner) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type RevocationResult struct {
+	RevocationResultId *string `json:"revocationResultId"`
+	ScheduleKey        *string `json:"scheduleKey"`
+	UserId             *string `json:"userId"`
+	Type               *int32  `json:"type"`
+	Trigger            *string `json:"trigger"`
+	Status             *string `json:"status"`
+	Reason             *string `json:"reason"`
+	Attempts           *int32  `json:"attempts"`
+	RequestedAt        *int64  `json:"requestedAt"`
+	CreatedAt          *int64  `json:"createdAt"`
+	Revision           *int64  `json:"revision"`
+}
+
+func (p *RevocationResult) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = RevocationResult{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = RevocationResult{}
+	} else {
+		*p = RevocationResult{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["revocationResultId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.RevocationResultId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.RevocationResultId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.RevocationResultId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.RevocationResultId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.RevocationResultId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.RevocationResultId)
+				}
+			}
+		}
+		if v, ok := d["scheduleKey"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ScheduleKey = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ScheduleKey = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ScheduleKey = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ScheduleKey = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ScheduleKey = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ScheduleKey)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["type"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Type)
+		}
+		if v, ok := d["trigger"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Trigger = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Trigger = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Trigger = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Trigger = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Trigger = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Trigger)
+				}
+			}
+		}
+		if v, ok := d["status"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Status = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Status = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Status = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Status = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Status = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Status)
+				}
+			}
+		}
+		if v, ok := d["reason"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.Reason = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.Reason = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.Reason = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.Reason = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.Reason = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.Reason)
+				}
+			}
+		}
+		if v, ok := d["attempts"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Attempts)
+		}
+		if v, ok := d["requestedAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RequestedAt)
+		}
+		if v, ok := d["createdAt"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.CreatedAt)
+		}
+		if v, ok := d["revision"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Revision)
+		}
+	}
+	return nil
+}
+
+func NewRevocationResultFromJson(data string) RevocationResult {
+	req := RevocationResult{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewRevocationResultFromDict(data map[string]interface{}) RevocationResult {
+	return RevocationResult{
+		RevocationResultId: func() *string {
+			v, ok := data["revocationResultId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["revocationResultId"])
+		}(),
+		ScheduleKey: func() *string {
+			v, ok := data["scheduleKey"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["scheduleKey"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		Type: func() *int32 {
+			v, ok := data["type"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["type"])
+		}(),
+		Trigger: func() *string {
+			v, ok := data["trigger"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["trigger"])
+		}(),
+		Status: func() *string {
+			v, ok := data["status"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["status"])
+		}(),
+		Reason: func() *string {
+			v, ok := data["reason"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["reason"])
+		}(),
+		Attempts: func() *int32 {
+			v, ok := data["attempts"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["attempts"])
+		}(),
+		RequestedAt: func() *int64 {
+			v, ok := data["requestedAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["requestedAt"])
+		}(),
+		CreatedAt: func() *int64 {
+			v, ok := data["createdAt"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["createdAt"])
+		}(),
+		Revision: func() *int64 {
+			v, ok := data["revision"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["revision"])
+		}(),
+	}
+}
+
+func (p RevocationResult) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.RevocationResultId != nil {
+		m["revocationResultId"] = p.RevocationResultId
+	}
+	if p.ScheduleKey != nil {
+		m["scheduleKey"] = p.ScheduleKey
+	}
+	if p.UserId != nil {
+		m["userId"] = p.UserId
+	}
+	if p.Type != nil {
+		m["type"] = p.Type
+	}
+	if p.Trigger != nil {
+		m["trigger"] = p.Trigger
+	}
+	if p.Status != nil {
+		m["status"] = p.Status
+	}
+	if p.Reason != nil {
+		m["reason"] = p.Reason
+	}
+	if p.Attempts != nil {
+		m["attempts"] = p.Attempts
+	}
+	if p.RequestedAt != nil {
+		m["requestedAt"] = p.RequestedAt
+	}
+	if p.CreatedAt != nil {
+		m["createdAt"] = p.CreatedAt
+	}
+	if p.Revision != nil {
+		m["revision"] = p.Revision
+	}
+	return m
+}
+
+func (p RevocationResult) Pointer() *RevocationResult {
+	return &p
+}
+
+func CastRevocationResults(data []interface{}) []RevocationResult {
+	v := make([]RevocationResult, 0)
+	for _, d := range data {
+		v = append(v, NewRevocationResultFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastRevocationResultsFromDict(data []RevocationResult) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())
@@ -2113,6 +2485,7 @@ func CastCurrentModelMastersFromDict(data []CurrentModelMaster) []interface{} {
 type OpenIdConnectSetting struct {
 	ConfigurationPath      *string      `json:"configurationPath"`
 	ClientId               *string      `json:"clientId"`
+	AllowedClientIds       []*string    `json:"allowedClientIds"`
 	ClientSecret           *string      `json:"clientSecret"`
 	AppleTeamId            *string      `json:"appleTeamId"`
 	AppleKeyId             *string      `json:"appleKeyId"`
@@ -2188,6 +2561,32 @@ func (p *OpenIdConnectSetting) UnmarshalJSON(data []byte) error {
 				default:
 					_ = json.Unmarshal(*v, &p.ClientId)
 				}
+			}
+		}
+		if v, ok := d["allowedClientIds"]; ok && v != nil {
+			var v2 []interface{}
+			if err := json.Unmarshal(*v, &v2); err == nil {
+				l := make([]*string, len(v2))
+				for i, v3 := range v2 {
+					switch v4 := v3.(type) {
+					case string:
+						l[i] = &v4
+					case float64:
+						strValue := strconv.FormatFloat(v4, 'f', -1, 64)
+						l[i] = &strValue
+					case int:
+						strValue := strconv.Itoa(v4)
+						l[i] = &strValue
+					case int32:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					case int64:
+						strValue := strconv.Itoa(int(v4))
+						l[i] = &strValue
+					default:
+					}
+				}
+				p.AllowedClientIds = l
 			}
 		}
 		if v, ok := d["clientSecret"]; ok && v != nil {
@@ -2360,6 +2759,13 @@ func NewOpenIdConnectSettingFromDict(data map[string]interface{}) OpenIdConnectS
 			}
 			return core.CastString(data["clientId"])
 		}(),
+		AllowedClientIds: func() []*string {
+			v, ok := data["allowedClientIds"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastStrings(core.CastArray(v))
+		}(),
 		ClientSecret: func() *string {
 			v, ok := data["clientSecret"]
 			if !ok || v == nil {
@@ -2418,6 +2824,11 @@ func (p OpenIdConnectSetting) ToDict() map[string]interface{} {
 	}
 	if p.ClientId != nil {
 		m["clientId"] = p.ClientId
+	}
+	if p.AllowedClientIds != nil {
+		m["allowedClientIds"] = core.CastStringsFromDict(
+			p.AllowedClientIds,
+		)
 	}
 	if p.ClientSecret != nil {
 		m["clientSecret"] = p.ClientSecret
@@ -3608,6 +4019,7 @@ type AccountDeletionSetting struct {
 	GracePeriodMinutes     *int32  `json:"gracePeriodMinutes"`
 	LoginDuringGracePeriod *string `json:"loginDuringGracePeriod"`
 	CleanUserDataScope     *string `json:"cleanUserDataScope"`
+	AllowImmediateDeletion *bool   `json:"allowImmediateDeletion"`
 }
 
 func (p *AccountDeletionSetting) UnmarshalJSON(data []byte) error {
@@ -3681,6 +4093,9 @@ func (p *AccountDeletionSetting) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["allowImmediateDeletion"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.AllowImmediateDeletion)
+		}
 	}
 	return nil
 }
@@ -3714,6 +4129,13 @@ func NewAccountDeletionSettingFromDict(data map[string]interface{}) AccountDelet
 			}
 			return core.CastString(data["cleanUserDataScope"])
 		}(),
+		AllowImmediateDeletion: func() *bool {
+			v, ok := data["allowImmediateDeletion"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["allowImmediateDeletion"])
+		}(),
 	}
 }
 
@@ -3727,6 +4149,9 @@ func (p AccountDeletionSetting) ToDict() map[string]interface{} {
 	}
 	if p.CleanUserDataScope != nil {
 		m["cleanUserDataScope"] = p.CleanUserDataScope
+	}
+	if p.AllowImmediateDeletion != nil {
+		m["allowImmediateDeletion"] = p.AllowImmediateDeletion
 	}
 	return m
 }
@@ -3744,6 +4169,99 @@ func CastAccountDeletionSettings(data []interface{}) []AccountDeletionSetting {
 }
 
 func CastAccountDeletionSettingsFromDict(data []AccountDeletionSetting) []interface{} {
+	v := make([]interface{}, 0)
+	for _, d := range data {
+		v = append(v, d.ToDict())
+	}
+	return v
+}
+
+type RevocationSetting struct {
+	RevokeOnDeleteTakeOver *bool `json:"revokeOnDeleteTakeOver"`
+	RevokeOnDeleteAccount  *bool `json:"revokeOnDeleteAccount"`
+}
+
+func (p *RevocationSetting) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = RevocationSetting{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = RevocationSetting{}
+	} else {
+		*p = RevocationSetting{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["revokeOnDeleteTakeOver"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevokeOnDeleteTakeOver)
+		}
+		if v, ok := d["revokeOnDeleteAccount"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevokeOnDeleteAccount)
+		}
+	}
+	return nil
+}
+
+func NewRevocationSettingFromJson(data string) RevocationSetting {
+	req := RevocationSetting{}
+	_ = json.Unmarshal([]byte(data), &req)
+	return req
+}
+
+func NewRevocationSettingFromDict(data map[string]interface{}) RevocationSetting {
+	return RevocationSetting{
+		RevokeOnDeleteTakeOver: func() *bool {
+			v, ok := data["revokeOnDeleteTakeOver"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["revokeOnDeleteTakeOver"])
+		}(),
+		RevokeOnDeleteAccount: func() *bool {
+			v, ok := data["revokeOnDeleteAccount"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["revokeOnDeleteAccount"])
+		}(),
+	}
+}
+
+func (p RevocationSetting) ToDict() map[string]interface{} {
+	m := map[string]interface{}{}
+	if p.RevokeOnDeleteTakeOver != nil {
+		m["revokeOnDeleteTakeOver"] = p.RevokeOnDeleteTakeOver
+	}
+	if p.RevokeOnDeleteAccount != nil {
+		m["revokeOnDeleteAccount"] = p.RevokeOnDeleteAccount
+	}
+	return m
+}
+
+func (p RevocationSetting) Pointer() *RevocationSetting {
+	return &p
+}
+
+func CastRevocationSettings(data []interface{}) []RevocationSetting {
+	v := make([]RevocationSetting, 0)
+	for _, d := range data {
+		v = append(v, NewRevocationSettingFromDict(d.(map[string]interface{})))
+	}
+	return v
+}
+
+func CastRevocationSettingsFromDict(data []RevocationSetting) []interface{} {
 	v := make([]interface{}, 0)
 	for _, d := range data {
 		v = append(v, d.ToDict())

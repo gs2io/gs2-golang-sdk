@@ -3247,6 +3247,9 @@ func (p Gs2SkillTreeWebSocketClient) MarkResetByUserIdAsync(
 	if request.PropertyId != nil && *request.PropertyId != "" {
 		bodies["propertyId"] = *request.PropertyId
 	}
+	if request.ExpectedRevision != nil {
+		bodies["expectedRevision"] = *request.ExpectedRevision
+	}
 	if request.TimeOffsetToken != nil && *request.TimeOffsetToken != "" {
 		bodies["timeOffsetToken"] = *request.TimeOffsetToken
 	}

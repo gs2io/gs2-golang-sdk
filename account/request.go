@@ -172,6 +172,7 @@ type CreateNamespaceRequest struct {
 	RequestDeletionScript                   *ScriptSetting          `json:"requestDeletionScript"`
 	CancelDeletionScript                    *ScriptSetting          `json:"cancelDeletionScript"`
 	ExecuteDeletionScript                   *ScriptSetting          `json:"executeDeletionScript"`
+	RevocationSetting                       *RevocationSetting      `json:"revocationSetting"`
 	LogSetting                              *LogSetting             `json:"logSetting"`
 	DryRun                                  *bool                   `json:"dryRun"`
 }
@@ -285,6 +286,9 @@ func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		}
 		if v, ok := d["executeDeletionScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ExecuteDeletionScript)
+		}
+		if v, ok := d["revocationSetting"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevocationSetting)
 		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
@@ -416,6 +420,13 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 			}
 			return NewScriptSettingFromDict(core.CastMap(data["executeDeletionScript"])).Pointer()
 		}(),
+		RevocationSetting: func() *RevocationSetting {
+			v, ok := data["revocationSetting"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewRevocationSettingFromDict(core.CastMap(data["revocationSetting"])).Pointer()
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -503,6 +514,12 @@ func (p CreateNamespaceRequest) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.ExecuteDeletionScript.ToDict()
+		}(),
+		"revocationSetting": func() map[string]interface{} {
+			if p.RevocationSetting == nil {
+				return nil
+			}
+			return p.RevocationSetting.ToDict()
 		}(),
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
@@ -707,6 +724,7 @@ type UpdateNamespaceRequest struct {
 	RequestDeletionScript    *ScriptSetting          `json:"requestDeletionScript"`
 	CancelDeletionScript     *ScriptSetting          `json:"cancelDeletionScript"`
 	ExecuteDeletionScript    *ScriptSetting          `json:"executeDeletionScript"`
+	RevocationSetting        *RevocationSetting      `json:"revocationSetting"`
 	LogSetting               *LogSetting             `json:"logSetting"`
 	DryRun                   *bool                   `json:"dryRun"`
 }
@@ -817,6 +835,9 @@ func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
 		}
 		if v, ok := d["executeDeletionScript"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.ExecuteDeletionScript)
+		}
+		if v, ok := d["revocationSetting"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.RevocationSetting)
 		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
@@ -941,6 +962,13 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 			}
 			return NewScriptSettingFromDict(core.CastMap(data["executeDeletionScript"])).Pointer()
 		}(),
+		RevocationSetting: func() *RevocationSetting {
+			v, ok := data["revocationSetting"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewRevocationSettingFromDict(core.CastMap(data["revocationSetting"])).Pointer()
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -1027,6 +1055,12 @@ func (p UpdateNamespaceRequest) ToDict() map[string]interface{} {
 				return nil
 			}
 			return p.ExecuteDeletionScript.ToDict()
+		}(),
+		"revocationSetting": func() map[string]interface{} {
+			if p.RevocationSetting == nil {
+				return nil
+			}
+			return p.RevocationSetting.ToDict()
 		}(),
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
@@ -4386,6 +4420,125 @@ func (p CancelDeletionByUserIdRequest) Pointer() *CancelDeletionByUserIdRequest 
 	return &p
 }
 
+type ExecuteDeletionRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	AccessToken        *string `json:"accessToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *ExecuteDeletionRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = ExecuteDeletionRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = ExecuteDeletionRequest{}
+	} else {
+		*p = ExecuteDeletionRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["accessToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AccessToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AccessToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AccessToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AccessToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewExecuteDeletionRequestFromJson(data string) (ExecuteDeletionRequest, error) {
+	req := ExecuteDeletionRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return ExecuteDeletionRequest{}, err
+	}
+	return req, nil
+}
+
+func NewExecuteDeletionRequestFromDict(data map[string]interface{}) ExecuteDeletionRequest {
+	return ExecuteDeletionRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		AccessToken: func() *string {
+			v, ok := data["accessToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["accessToken"])
+		}(),
+	}
+}
+
+func (p ExecuteDeletionRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"accessToken":   p.AccessToken,
+	}
+}
+
+func (p ExecuteDeletionRequest) Pointer() *ExecuteDeletionRequest {
+	return &p
+}
+
 type ExecuteDeletionByUserIdRequest struct {
 	ContextStack       *string `json:"contextStack"`
 	DuplicationAvoider *string `json:"duplicationAvoider"`
@@ -5614,6 +5767,7 @@ type CreateTakeOverOpenIdConnectRequest struct {
 	AccessToken        *string `json:"accessToken"`
 	Type               *int32  `json:"type"`
 	IdToken            *string `json:"idToken"`
+	AuthorizationCode  *string `json:"authorizationCode"`
 	DryRun             *bool   `json:"dryRun"`
 }
 
@@ -5711,6 +5865,29 @@ func (p *CreateTakeOverOpenIdConnectRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["authorizationCode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AuthorizationCode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AuthorizationCode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AuthorizationCode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AuthorizationCode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AuthorizationCode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AuthorizationCode)
+				}
+			}
+		}
 	}
 	return nil
 }
@@ -5754,15 +5931,23 @@ func NewCreateTakeOverOpenIdConnectRequestFromDict(data map[string]interface{}) 
 			}
 			return core.CastString(data["idToken"])
 		}(),
+		AuthorizationCode: func() *string {
+			v, ok := data["authorizationCode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["authorizationCode"])
+		}(),
 	}
 }
 
 func (p CreateTakeOverOpenIdConnectRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
-		"namespaceName": p.NamespaceName,
-		"accessToken":   p.AccessToken,
-		"type":          p.Type,
-		"idToken":       p.IdToken,
+		"namespaceName":     p.NamespaceName,
+		"accessToken":       p.AccessToken,
+		"type":              p.Type,
+		"idToken":           p.IdToken,
+		"authorizationCode": p.AuthorizationCode,
 	}
 }
 
@@ -5777,6 +5962,7 @@ type CreateTakeOverOpenIdConnectAndByUserIdRequest struct {
 	UserId             *string `json:"userId"`
 	Type               *int32  `json:"type"`
 	IdToken            *string `json:"idToken"`
+	AuthorizationCode  *string `json:"authorizationCode"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -5875,6 +6061,29 @@ func (p *CreateTakeOverOpenIdConnectAndByUserIdRequest) UnmarshalJSON(data []byt
 				}
 			}
 		}
+		if v, ok := d["authorizationCode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AuthorizationCode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AuthorizationCode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AuthorizationCode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AuthorizationCode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AuthorizationCode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AuthorizationCode)
+				}
+			}
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -5941,6 +6150,13 @@ func NewCreateTakeOverOpenIdConnectAndByUserIdRequestFromDict(data map[string]in
 			}
 			return core.CastString(data["idToken"])
 		}(),
+		AuthorizationCode: func() *string {
+			v, ok := data["authorizationCode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["authorizationCode"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -5953,11 +6169,12 @@ func NewCreateTakeOverOpenIdConnectAndByUserIdRequestFromDict(data map[string]in
 
 func (p CreateTakeOverOpenIdConnectAndByUserIdRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
-		"namespaceName":   p.NamespaceName,
-		"userId":          p.UserId,
-		"type":            p.Type,
-		"idToken":         p.IdToken,
-		"timeOffsetToken": p.TimeOffsetToken,
+		"namespaceName":     p.NamespaceName,
+		"userId":            p.UserId,
+		"type":              p.Type,
+		"idToken":           p.IdToken,
+		"authorizationCode": p.AuthorizationCode,
+		"timeOffsetToken":   p.TimeOffsetToken,
 	}
 }
 
@@ -6676,6 +6893,428 @@ func (p UpdateTakeOverByUserIdRequest) ToDict() map[string]interface{} {
 }
 
 func (p UpdateTakeOverByUserIdRequest) Pointer() *UpdateTakeOverByUserIdRequest {
+	return &p
+}
+
+type UpdateTakeOverOpenIdConnectRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	AccessToken        *string `json:"accessToken"`
+	Type               *int32  `json:"type"`
+	IdToken            *string `json:"idToken"`
+	AuthorizationCode  *string `json:"authorizationCode"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *UpdateTakeOverOpenIdConnectRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = UpdateTakeOverOpenIdConnectRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = UpdateTakeOverOpenIdConnectRequest{}
+	} else {
+		*p = UpdateTakeOverOpenIdConnectRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["accessToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AccessToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AccessToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AccessToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AccessToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AccessToken)
+				}
+			}
+		}
+		if v, ok := d["type"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Type)
+		}
+		if v, ok := d["idToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.IdToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.IdToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.IdToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.IdToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.IdToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.IdToken)
+				}
+			}
+		}
+		if v, ok := d["authorizationCode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AuthorizationCode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AuthorizationCode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AuthorizationCode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AuthorizationCode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AuthorizationCode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AuthorizationCode)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewUpdateTakeOverOpenIdConnectRequestFromJson(data string) (UpdateTakeOverOpenIdConnectRequest, error) {
+	req := UpdateTakeOverOpenIdConnectRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return UpdateTakeOverOpenIdConnectRequest{}, err
+	}
+	return req, nil
+}
+
+func NewUpdateTakeOverOpenIdConnectRequestFromDict(data map[string]interface{}) UpdateTakeOverOpenIdConnectRequest {
+	return UpdateTakeOverOpenIdConnectRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		AccessToken: func() *string {
+			v, ok := data["accessToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["accessToken"])
+		}(),
+		Type: func() *int32 {
+			v, ok := data["type"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["type"])
+		}(),
+		IdToken: func() *string {
+			v, ok := data["idToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["idToken"])
+		}(),
+		AuthorizationCode: func() *string {
+			v, ok := data["authorizationCode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["authorizationCode"])
+		}(),
+	}
+}
+
+func (p UpdateTakeOverOpenIdConnectRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":     p.NamespaceName,
+		"accessToken":       p.AccessToken,
+		"type":              p.Type,
+		"idToken":           p.IdToken,
+		"authorizationCode": p.AuthorizationCode,
+	}
+}
+
+func (p UpdateTakeOverOpenIdConnectRequest) Pointer() *UpdateTakeOverOpenIdConnectRequest {
+	return &p
+}
+
+type UpdateTakeOverOpenIdConnectByUserIdRequest struct {
+	ContextStack       *string `json:"contextStack"`
+	DuplicationAvoider *string `json:"duplicationAvoider"`
+	NamespaceName      *string `json:"namespaceName"`
+	UserId             *string `json:"userId"`
+	Type               *int32  `json:"type"`
+	IdToken            *string `json:"idToken"`
+	AuthorizationCode  *string `json:"authorizationCode"`
+	TimeOffsetToken    *string `json:"timeOffsetToken"`
+	DryRun             *bool   `json:"dryRun"`
+}
+
+func (p *UpdateTakeOverOpenIdConnectByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = UpdateTakeOverOpenIdConnectByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = UpdateTakeOverOpenIdConnectByUserIdRequest{}
+	} else {
+		*p = UpdateTakeOverOpenIdConnectByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["type"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Type)
+		}
+		if v, ok := d["idToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.IdToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.IdToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.IdToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.IdToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.IdToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.IdToken)
+				}
+			}
+		}
+		if v, ok := d["authorizationCode"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.AuthorizationCode = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.AuthorizationCode = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.AuthorizationCode = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.AuthorizationCode = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.AuthorizationCode = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.AuthorizationCode)
+				}
+			}
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewUpdateTakeOverOpenIdConnectByUserIdRequestFromJson(data string) (UpdateTakeOverOpenIdConnectByUserIdRequest, error) {
+	req := UpdateTakeOverOpenIdConnectByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return UpdateTakeOverOpenIdConnectByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewUpdateTakeOverOpenIdConnectByUserIdRequestFromDict(data map[string]interface{}) UpdateTakeOverOpenIdConnectByUserIdRequest {
+	return UpdateTakeOverOpenIdConnectByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		Type: func() *int32 {
+			v, ok := data["type"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["type"])
+		}(),
+		IdToken: func() *string {
+			v, ok := data["idToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["idToken"])
+		}(),
+		AuthorizationCode: func() *string {
+			v, ok := data["authorizationCode"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["authorizationCode"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p UpdateTakeOverOpenIdConnectByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":     p.NamespaceName,
+		"userId":            p.UserId,
+		"type":              p.Type,
+		"idToken":           p.IdToken,
+		"authorizationCode": p.AuthorizationCode,
+		"timeOffsetToken":   p.TimeOffsetToken,
+	}
+}
+
+func (p UpdateTakeOverOpenIdConnectByUserIdRequest) Pointer() *UpdateTakeOverOpenIdConnectByUserIdRequest {
 	return &p
 }
 
@@ -9806,6 +10445,448 @@ func (p DeleteDataOwnerByUserIdRequest) ToDict() map[string]interface{} {
 }
 
 func (p DeleteDataOwnerByUserIdRequest) Pointer() *DeleteDataOwnerByUserIdRequest {
+	return &p
+}
+
+type DescribeRevocationResultsRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	PageToken     *string `json:"pageToken"`
+	Limit         *int32  `json:"limit"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *DescribeRevocationResultsRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribeRevocationResultsRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribeRevocationResultsRequest{}
+	} else {
+		*p = DescribeRevocationResultsRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["pageToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PageToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PageToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PageToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PageToken)
+				}
+			}
+		}
+		if v, ok := d["limit"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Limit)
+		}
+	}
+	return nil
+}
+
+func NewDescribeRevocationResultsRequestFromJson(data string) (DescribeRevocationResultsRequest, error) {
+	req := DescribeRevocationResultsRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribeRevocationResultsRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribeRevocationResultsRequestFromDict(data map[string]interface{}) DescribeRevocationResultsRequest {
+	return DescribeRevocationResultsRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		PageToken: func() *string {
+			v, ok := data["pageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pageToken"])
+		}(),
+		Limit: func() *int32 {
+			v, ok := data["limit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["limit"])
+		}(),
+	}
+}
+
+func (p DescribeRevocationResultsRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"pageToken":     p.PageToken,
+		"limit":         p.Limit,
+	}
+}
+
+func (p DescribeRevocationResultsRequest) Pointer() *DescribeRevocationResultsRequest {
+	return &p
+}
+
+type DescribeRevocationResultsByUserIdRequest struct {
+	ContextStack    *string `json:"contextStack"`
+	NamespaceName   *string `json:"namespaceName"`
+	UserId          *string `json:"userId"`
+	PageToken       *string `json:"pageToken"`
+	Limit           *int32  `json:"limit"`
+	TimeOffsetToken *string `json:"timeOffsetToken"`
+	DryRun          *bool   `json:"dryRun"`
+}
+
+func (p *DescribeRevocationResultsByUserIdRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = DescribeRevocationResultsByUserIdRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = DescribeRevocationResultsByUserIdRequest{}
+	} else {
+		*p = DescribeRevocationResultsByUserIdRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["userId"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.UserId = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.UserId = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.UserId = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.UserId = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.UserId)
+				}
+			}
+		}
+		if v, ok := d["pageToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.PageToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.PageToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.PageToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.PageToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.PageToken)
+				}
+			}
+		}
+		if v, ok := d["limit"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.Limit)
+		}
+		if v, ok := d["timeOffsetToken"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.TimeOffsetToken = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.TimeOffsetToken = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.TimeOffsetToken = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.TimeOffsetToken = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.TimeOffsetToken)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewDescribeRevocationResultsByUserIdRequestFromJson(data string) (DescribeRevocationResultsByUserIdRequest, error) {
+	req := DescribeRevocationResultsByUserIdRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return DescribeRevocationResultsByUserIdRequest{}, err
+	}
+	return req, nil
+}
+
+func NewDescribeRevocationResultsByUserIdRequestFromDict(data map[string]interface{}) DescribeRevocationResultsByUserIdRequest {
+	return DescribeRevocationResultsByUserIdRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		UserId: func() *string {
+			v, ok := data["userId"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["userId"])
+		}(),
+		PageToken: func() *string {
+			v, ok := data["pageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["pageToken"])
+		}(),
+		Limit: func() *int32 {
+			v, ok := data["limit"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["limit"])
+		}(),
+		TimeOffsetToken: func() *string {
+			v, ok := data["timeOffsetToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["timeOffsetToken"])
+		}(),
+	}
+}
+
+func (p DescribeRevocationResultsByUserIdRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName":   p.NamespaceName,
+		"userId":          p.UserId,
+		"pageToken":       p.PageToken,
+		"limit":           p.Limit,
+		"timeOffsetToken": p.TimeOffsetToken,
+	}
+}
+
+func (p DescribeRevocationResultsByUserIdRequest) Pointer() *DescribeRevocationResultsByUserIdRequest {
+	return &p
+}
+
+type GetRevocationResultRequest struct {
+	ContextStack  *string `json:"contextStack"`
+	NamespaceName *string `json:"namespaceName"`
+	ScheduleKey   *string `json:"scheduleKey"`
+	DryRun        *bool   `json:"dryRun"`
+}
+
+func (p *GetRevocationResultRequest) UnmarshalJSON(data []byte) error {
+	str := string(data)
+	if len(str) == 0 {
+		*p = GetRevocationResultRequest{}
+		return nil
+	}
+	if str[0] == '"' {
+		var strVal string
+		err := json.Unmarshal(data, &strVal)
+		if err != nil {
+			return err
+		}
+		str = strVal
+	}
+	if str == "null" {
+		*p = GetRevocationResultRequest{}
+	} else {
+		*p = GetRevocationResultRequest{}
+		d := map[string]*json.RawMessage{}
+		if err := json.Unmarshal([]byte(str), &d); err != nil {
+			return err
+		}
+		if v, ok := d["namespaceName"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.NamespaceName = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.NamespaceName = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.NamespaceName = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.NamespaceName = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.NamespaceName)
+				}
+			}
+		}
+		if v, ok := d["scheduleKey"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ScheduleKey = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ScheduleKey = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ScheduleKey = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ScheduleKey = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ScheduleKey = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ScheduleKey)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func NewGetRevocationResultRequestFromJson(data string) (GetRevocationResultRequest, error) {
+	req := GetRevocationResultRequest{}
+	err := json.Unmarshal([]byte(data), &req)
+	if err != nil {
+		return GetRevocationResultRequest{}, err
+	}
+	return req, nil
+}
+
+func NewGetRevocationResultRequestFromDict(data map[string]interface{}) GetRevocationResultRequest {
+	return GetRevocationResultRequest{
+		NamespaceName: func() *string {
+			v, ok := data["namespaceName"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["namespaceName"])
+		}(),
+		ScheduleKey: func() *string {
+			v, ok := data["scheduleKey"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["scheduleKey"])
+		}(),
+	}
+}
+
+func (p GetRevocationResultRequest) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"namespaceName": p.NamespaceName,
+		"scheduleKey":   p.ScheduleKey,
+	}
+}
+
+func (p GetRevocationResultRequest) Pointer() *GetRevocationResultRequest {
 	return &p
 }
 

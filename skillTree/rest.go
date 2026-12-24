@@ -3368,6 +3368,9 @@ func (p Gs2SkillTreeRestClient) MarkResetByUserIdAsync(
 
 	replacer := strings.NewReplacer()
 	var bodies = core.Bodies{}
+	if request.ExpectedRevision != nil {
+		bodies["expectedRevision"] = *request.ExpectedRevision
+	}
 	if request.ContextStack != nil {
 		bodies["contextStack"] = *request.ContextStack
 	}

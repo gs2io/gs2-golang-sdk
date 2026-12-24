@@ -5036,6 +5036,7 @@ type MarkResetByUserIdRequest struct {
 	NamespaceName      *string `json:"namespaceName"`
 	UserId             *string `json:"userId"`
 	PropertyId         *string `json:"propertyId"`
+	ExpectedRevision   *int64  `json:"expectedRevision"`
 	TimeOffsetToken    *string `json:"timeOffsetToken"`
 	DryRun             *bool   `json:"dryRun"`
 }
@@ -5131,6 +5132,9 @@ func (p *MarkResetByUserIdRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["expectedRevision"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.ExpectedRevision)
+		}
 		if v, ok := d["timeOffsetToken"]; ok && v != nil {
 			var temp interface{}
 			if err := json.Unmarshal(*v, &temp); err == nil {
@@ -5190,6 +5194,13 @@ func NewMarkResetByUserIdRequestFromDict(data map[string]interface{}) MarkResetB
 			}
 			return core.CastString(data["propertyId"])
 		}(),
+		ExpectedRevision: func() *int64 {
+			v, ok := data["expectedRevision"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt64(data["expectedRevision"])
+		}(),
 		TimeOffsetToken: func() *string {
 			v, ok := data["timeOffsetToken"]
 			if !ok || v == nil {
@@ -5202,10 +5213,11 @@ func NewMarkResetByUserIdRequestFromDict(data map[string]interface{}) MarkResetB
 
 func (p MarkResetByUserIdRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
-		"namespaceName":   p.NamespaceName,
-		"userId":          p.UserId,
-		"propertyId":      p.PropertyId,
-		"timeOffsetToken": p.TimeOffsetToken,
+		"namespaceName":    p.NamespaceName,
+		"userId":           p.UserId,
+		"propertyId":       p.PropertyId,
+		"expectedRevision": p.ExpectedRevision,
+		"timeOffsetToken":  p.TimeOffsetToken,
 	}
 }
 

@@ -1668,6 +1668,62 @@ func (p CancelDeletionByUserIdResult) Pointer() *CancelDeletionByUserIdResult {
 	return &p
 }
 
+type ExecuteDeletionResult struct {
+	Item     *Account             `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type ExecuteDeletionAsyncResult struct {
+	result *ExecuteDeletionResult
+	err    error
+}
+
+func NewExecuteDeletionResultFromJson(data string) ExecuteDeletionResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewExecuteDeletionResultFromDict(dict)
+}
+
+func NewExecuteDeletionResultFromDict(data map[string]interface{}) ExecuteDeletionResult {
+	return ExecuteDeletionResult{
+		Item: func() *Account {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewAccountFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p ExecuteDeletionResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p ExecuteDeletionResult) Pointer() *ExecuteDeletionResult {
+	return &p
+}
+
 type ExecuteDeletionByUserIdResult struct {
 	Item     *Account             `json:"item"`
 	Metadata *core.ResultMetadata `json:"metadata"`
@@ -2421,6 +2477,118 @@ func (p UpdateTakeOverByUserIdResult) ToDict() map[string]interface{} {
 }
 
 func (p UpdateTakeOverByUserIdResult) Pointer() *UpdateTakeOverByUserIdResult {
+	return &p
+}
+
+type UpdateTakeOverOpenIdConnectResult struct {
+	Item     *TakeOver            `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type UpdateTakeOverOpenIdConnectAsyncResult struct {
+	result *UpdateTakeOverOpenIdConnectResult
+	err    error
+}
+
+func NewUpdateTakeOverOpenIdConnectResultFromJson(data string) UpdateTakeOverOpenIdConnectResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewUpdateTakeOverOpenIdConnectResultFromDict(dict)
+}
+
+func NewUpdateTakeOverOpenIdConnectResultFromDict(data map[string]interface{}) UpdateTakeOverOpenIdConnectResult {
+	return UpdateTakeOverOpenIdConnectResult{
+		Item: func() *TakeOver {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewTakeOverFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p UpdateTakeOverOpenIdConnectResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p UpdateTakeOverOpenIdConnectResult) Pointer() *UpdateTakeOverOpenIdConnectResult {
+	return &p
+}
+
+type UpdateTakeOverOpenIdConnectByUserIdResult struct {
+	Item     *TakeOver            `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type UpdateTakeOverOpenIdConnectByUserIdAsyncResult struct {
+	result *UpdateTakeOverOpenIdConnectByUserIdResult
+	err    error
+}
+
+func NewUpdateTakeOverOpenIdConnectByUserIdResultFromJson(data string) UpdateTakeOverOpenIdConnectByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewUpdateTakeOverOpenIdConnectByUserIdResultFromDict(dict)
+}
+
+func NewUpdateTakeOverOpenIdConnectByUserIdResultFromDict(data map[string]interface{}) UpdateTakeOverOpenIdConnectByUserIdResult {
+	return UpdateTakeOverOpenIdConnectByUserIdResult{
+		Item: func() *TakeOver {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewTakeOverFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p UpdateTakeOverOpenIdConnectByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p UpdateTakeOverOpenIdConnectByUserIdResult) Pointer() *UpdateTakeOverOpenIdConnectByUserIdResult {
 	return &p
 }
 
@@ -3546,6 +3714,184 @@ func (p DeleteDataOwnerByUserIdResult) ToDict() map[string]interface{} {
 }
 
 func (p DeleteDataOwnerByUserIdResult) Pointer() *DeleteDataOwnerByUserIdResult {
+	return &p
+}
+
+type DescribeRevocationResultsResult struct {
+	Items         []RevocationResult   `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeRevocationResultsAsyncResult struct {
+	result *DescribeRevocationResultsResult
+	err    error
+}
+
+func NewDescribeRevocationResultsResultFromJson(data string) DescribeRevocationResultsResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeRevocationResultsResultFromDict(dict)
+}
+
+func NewDescribeRevocationResultsResultFromDict(data map[string]interface{}) DescribeRevocationResultsResult {
+	return DescribeRevocationResultsResult{
+		Items: func() []RevocationResult {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastRevocationResults(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeRevocationResultsResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastRevocationResultsFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeRevocationResultsResult) Pointer() *DescribeRevocationResultsResult {
+	return &p
+}
+
+type DescribeRevocationResultsByUserIdResult struct {
+	Items         []RevocationResult   `json:"items"`
+	NextPageToken *string              `json:"nextPageToken"`
+	Metadata      *core.ResultMetadata `json:"metadata"`
+}
+
+type DescribeRevocationResultsByUserIdAsyncResult struct {
+	result *DescribeRevocationResultsByUserIdResult
+	err    error
+}
+
+func NewDescribeRevocationResultsByUserIdResultFromJson(data string) DescribeRevocationResultsByUserIdResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewDescribeRevocationResultsByUserIdResultFromDict(dict)
+}
+
+func NewDescribeRevocationResultsByUserIdResultFromDict(data map[string]interface{}) DescribeRevocationResultsByUserIdResult {
+	return DescribeRevocationResultsByUserIdResult{
+		Items: func() []RevocationResult {
+			if data["items"] == nil {
+				return nil
+			}
+			return CastRevocationResults(core.CastArray(data["items"]))
+		}(),
+		NextPageToken: func() *string {
+			v, ok := data["nextPageToken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["nextPageToken"])
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p DescribeRevocationResultsByUserIdResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"items": CastRevocationResultsFromDict(
+			p.Items,
+		),
+		"nextPageToken": p.NextPageToken,
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p DescribeRevocationResultsByUserIdResult) Pointer() *DescribeRevocationResultsByUserIdResult {
+	return &p
+}
+
+type GetRevocationResultResult struct {
+	Item     *RevocationResult    `json:"item"`
+	Metadata *core.ResultMetadata `json:"metadata"`
+}
+
+type GetRevocationResultAsyncResult struct {
+	result *GetRevocationResultResult
+	err    error
+}
+
+func NewGetRevocationResultResultFromJson(data string) GetRevocationResultResult {
+	dict := map[string]interface{}{}
+	_ = json.Unmarshal([]byte(data), &dict)
+	return NewGetRevocationResultResultFromDict(dict)
+}
+
+func NewGetRevocationResultResultFromDict(data map[string]interface{}) GetRevocationResultResult {
+	return GetRevocationResultResult{
+		Item: func() *RevocationResult {
+			v, ok := data["item"]
+			if !ok || v == nil {
+				return nil
+			}
+			return NewRevocationResultFromDict(core.CastMap(data["item"])).Pointer()
+		}(),
+		Metadata: func() *core.ResultMetadata {
+			if data["metadata"] == nil {
+				return nil
+			}
+			v := core.NewResultMetadataFromDict(core.CastMap(data["metadata"]))
+			return &v
+		}(),
+	}
+}
+
+func (p GetRevocationResultResult) ToDict() map[string]interface{} {
+	return map[string]interface{}{
+		"item": func() map[string]interface{} {
+			if p.Item == nil {
+				return nil
+			}
+			return p.Item.ToDict()
+		}(),
+		"metadata": func() map[string]interface{} {
+			if p.Metadata == nil {
+				return nil
+			}
+			return p.Metadata.ToDict()
+		}(),
+	}
+}
+
+func (p GetRevocationResultResult) Pointer() *GetRevocationResultResult {
 	return &p
 }
 
