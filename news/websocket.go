@@ -184,6 +184,9 @@ func (p Gs2NewsWebSocketClient) CreateNamespaceAsync(
 	if request.Description != nil && *request.Description != "" {
 		bodies["description"] = *request.Description
 	}
+	if request.MaxPatternCount != nil {
+		bodies["maxPatternCount"] = *request.MaxPatternCount
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -453,6 +456,9 @@ func (p Gs2NewsWebSocketClient) UpdateNamespaceAsync(
 	}
 	if request.Description != nil && *request.Description != "" {
 		bodies["description"] = *request.Description
+	}
+	if request.MaxPatternCount != nil {
+		bodies["maxPatternCount"] = *request.MaxPatternCount
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()

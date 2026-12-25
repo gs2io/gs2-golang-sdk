@@ -154,11 +154,12 @@ func (p DescribeNamespacesRequest) Pointer() *DescribeNamespacesRequest {
 }
 
 type CreateNamespaceRequest struct {
-	ContextStack *string     `json:"contextStack"`
-	Name         *string     `json:"name"`
-	Description  *string     `json:"description"`
-	LogSetting   *LogSetting `json:"logSetting"`
-	DryRun       *bool       `json:"dryRun"`
+	ContextStack    *string     `json:"contextStack"`
+	Name            *string     `json:"name"`
+	Description     *string     `json:"description"`
+	MaxPatternCount *int32      `json:"maxPatternCount"`
+	LogSetting      *LogSetting `json:"logSetting"`
+	DryRun          *bool       `json:"dryRun"`
 }
 
 func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
@@ -229,6 +230,9 @@ func (p *CreateNamespaceRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["maxPatternCount"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.MaxPatternCount)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -261,6 +265,13 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 			}
 			return core.CastString(data["description"])
 		}(),
+		MaxPatternCount: func() *int32 {
+			v, ok := data["maxPatternCount"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["maxPatternCount"])
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -273,8 +284,9 @@ func NewCreateNamespaceRequestFromDict(data map[string]interface{}) CreateNamesp
 
 func (p CreateNamespaceRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
-		"name":        p.Name,
-		"description": p.Description,
+		"name":            p.Name,
+		"description":     p.Description,
+		"maxPatternCount": p.MaxPatternCount,
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
 				return nil
@@ -461,11 +473,12 @@ func (p GetNamespaceRequest) Pointer() *GetNamespaceRequest {
 }
 
 type UpdateNamespaceRequest struct {
-	ContextStack  *string     `json:"contextStack"`
-	NamespaceName *string     `json:"namespaceName"`
-	Description   *string     `json:"description"`
-	LogSetting    *LogSetting `json:"logSetting"`
-	DryRun        *bool       `json:"dryRun"`
+	ContextStack    *string     `json:"contextStack"`
+	NamespaceName   *string     `json:"namespaceName"`
+	Description     *string     `json:"description"`
+	MaxPatternCount *int32      `json:"maxPatternCount"`
+	LogSetting      *LogSetting `json:"logSetting"`
+	DryRun          *bool       `json:"dryRun"`
 }
 
 func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
@@ -536,6 +549,9 @@ func (p *UpdateNamespaceRequest) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["maxPatternCount"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.MaxPatternCount)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -568,6 +584,13 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 			}
 			return core.CastString(data["description"])
 		}(),
+		MaxPatternCount: func() *int32 {
+			v, ok := data["maxPatternCount"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["maxPatternCount"])
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -580,8 +603,9 @@ func NewUpdateNamespaceRequestFromDict(data map[string]interface{}) UpdateNamesp
 
 func (p UpdateNamespaceRequest) ToDict() map[string]interface{} {
 	return map[string]interface{}{
-		"namespaceName": p.NamespaceName,
-		"description":   p.Description,
+		"namespaceName":   p.NamespaceName,
+		"description":     p.Description,
+		"maxPatternCount": p.MaxPatternCount,
 		"logSetting": func() map[string]interface{} {
 			if p.LogSetting == nil {
 				return nil

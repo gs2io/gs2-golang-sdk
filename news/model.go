@@ -24,14 +24,15 @@ import (
 )
 
 type Namespace struct {
-	NamespaceId *string     `json:"namespaceId"`
-	Name        *string     `json:"name"`
-	Description *string     `json:"description"`
-	Version     *string     `json:"version"`
-	LogSetting  *LogSetting `json:"logSetting"`
-	CreatedAt   *int64      `json:"createdAt"`
-	UpdatedAt   *int64      `json:"updatedAt"`
-	Revision    *int64      `json:"revision"`
+	NamespaceId     *string     `json:"namespaceId"`
+	Name            *string     `json:"name"`
+	Description     *string     `json:"description"`
+	Version         *string     `json:"version"`
+	MaxPatternCount *int32      `json:"maxPatternCount"`
+	LogSetting      *LogSetting `json:"logSetting"`
+	CreatedAt       *int64      `json:"createdAt"`
+	UpdatedAt       *int64      `json:"updatedAt"`
+	Revision        *int64      `json:"revision"`
 }
 
 func (p *Namespace) UnmarshalJSON(data []byte) error {
@@ -148,6 +149,9 @@ func (p *Namespace) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["maxPatternCount"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.MaxPatternCount)
+		}
 		if v, ok := d["logSetting"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.LogSetting)
 		}
@@ -200,6 +204,13 @@ func NewNamespaceFromDict(data map[string]interface{}) Namespace {
 			}
 			return core.CastString(data["version"])
 		}(),
+		MaxPatternCount: func() *int32 {
+			v, ok := data["maxPatternCount"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastInt32(data["maxPatternCount"])
+		}(),
 		LogSetting: func() *LogSetting {
 			v, ok := data["logSetting"]
 			if !ok || v == nil {
@@ -244,6 +255,9 @@ func (p Namespace) ToDict() map[string]interface{} {
 	}
 	if p.Version != nil {
 		m["version"] = p.Version
+	}
+	if p.MaxPatternCount != nil {
+		m["maxPatternCount"] = p.MaxPatternCount
 	}
 	if p.LogSetting != nil {
 		m["logSetting"] = func() map[string]interface{} {

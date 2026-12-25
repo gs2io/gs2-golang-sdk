@@ -183,6 +183,9 @@ func (p Gs2NewsRestClient) CreateNamespaceAsync(
 	if request.Description != nil && *request.Description != "" {
 		bodies["description"] = *request.Description
 	}
+	if request.MaxPatternCount != nil {
+		bodies["maxPatternCount"] = *request.MaxPatternCount
+	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
 	}
@@ -461,6 +464,9 @@ func (p Gs2NewsRestClient) UpdateNamespaceAsync(
 	var bodies = core.Bodies{}
 	if request.Description != nil && *request.Description != "" {
 		bodies["description"] = *request.Description
+	}
+	if request.MaxPatternCount != nil {
+		bodies["maxPatternCount"] = *request.MaxPatternCount
 	}
 	if request.LogSetting != nil {
 		bodies["logSetting"] = request.LogSetting.ToDict()
