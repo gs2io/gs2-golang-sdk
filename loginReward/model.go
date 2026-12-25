@@ -318,6 +318,7 @@ type BonusModelMaster struct {
 	PeriodEventId                     *string         `json:"periodEventId"`
 	ResetHour                         *int32          `json:"resetHour"`
 	Repeat                            *string         `json:"repeat"`
+	ResetOnMissedDay                  *string         `json:"resetOnMissedDay"`
 	Rewards                           []Reward        `json:"rewards"`
 	MissedReceiveRelief               *string         `json:"missedReceiveRelief"`
 	MissedReceiveReliefVerifyActions  []VerifyAction  `json:"missedReceiveReliefVerifyActions"`
@@ -513,6 +514,29 @@ func (p *BonusModelMaster) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["resetOnMissedDay"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ResetOnMissedDay = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ResetOnMissedDay = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ResetOnMissedDay = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ResetOnMissedDay = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ResetOnMissedDay = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ResetOnMissedDay)
+				}
+			}
+		}
 		if v, ok := d["rewards"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Rewards)
 		}
@@ -622,6 +646,13 @@ func NewBonusModelMasterFromDict(data map[string]interface{}) BonusModelMaster {
 			}
 			return core.CastString(data["repeat"])
 		}(),
+		ResetOnMissedDay: func() *string {
+			v, ok := data["resetOnMissedDay"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["resetOnMissedDay"])
+		}(),
 		Rewards: func() []Reward {
 			if data["rewards"] == nil {
 				return nil
@@ -696,6 +727,9 @@ func (p BonusModelMaster) ToDict() map[string]interface{} {
 	}
 	if p.Repeat != nil {
 		m["repeat"] = p.Repeat
+	}
+	if p.ResetOnMissedDay != nil {
+		m["resetOnMissedDay"] = p.ResetOnMissedDay
 	}
 	if p.Rewards != nil {
 		m["rewards"] = CastRewardsFromDict(
@@ -888,6 +922,7 @@ type BonusModel struct {
 	PeriodEventId                     *string         `json:"periodEventId"`
 	ResetHour                         *int32          `json:"resetHour"`
 	Repeat                            *string         `json:"repeat"`
+	ResetOnMissedDay                  *string         `json:"resetOnMissedDay"`
 	Rewards                           []Reward        `json:"rewards"`
 	MissedReceiveRelief               *string         `json:"missedReceiveRelief"`
 	MissedReceiveReliefVerifyActions  []VerifyAction  `json:"missedReceiveReliefVerifyActions"`
@@ -1057,6 +1092,29 @@ func (p *BonusModel) UnmarshalJSON(data []byte) error {
 				}
 			}
 		}
+		if v, ok := d["resetOnMissedDay"]; ok && v != nil {
+			var temp interface{}
+			if err := json.Unmarshal(*v, &temp); err == nil {
+				switch v2 := temp.(type) {
+				case string:
+					p.ResetOnMissedDay = &v2
+				case float64:
+					strValue := strconv.FormatFloat(v2, 'f', -1, 64)
+					p.ResetOnMissedDay = &strValue
+				case int:
+					strValue := strconv.Itoa(v2)
+					p.ResetOnMissedDay = &strValue
+				case int32:
+					strValue := strconv.Itoa(int(v2))
+					p.ResetOnMissedDay = &strValue
+				case int64:
+					strValue := strconv.Itoa(int(v2))
+					p.ResetOnMissedDay = &strValue
+				default:
+					_ = json.Unmarshal(*v, &p.ResetOnMissedDay)
+				}
+			}
+		}
 		if v, ok := d["rewards"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.Rewards)
 		}
@@ -1150,6 +1208,13 @@ func NewBonusModelFromDict(data map[string]interface{}) BonusModel {
 			}
 			return core.CastString(data["repeat"])
 		}(),
+		ResetOnMissedDay: func() *string {
+			v, ok := data["resetOnMissedDay"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastString(data["resetOnMissedDay"])
+		}(),
 		Rewards: func() []Reward {
 			if data["rewards"] == nil {
 				return nil
@@ -1200,6 +1265,9 @@ func (p BonusModel) ToDict() map[string]interface{} {
 	}
 	if p.Repeat != nil {
 		m["repeat"] = p.Repeat
+	}
+	if p.ResetOnMissedDay != nil {
+		m["resetOnMissedDay"] = p.ResetOnMissedDay
 	}
 	if p.Rewards != nil {
 		m["rewards"] = CastRewardsFromDict(
@@ -1330,6 +1398,7 @@ type ReceiveStatus struct {
 	LastReceivedAt   *int64  `json:"lastReceivedAt"`
 	Receivable       *bool   `json:"receivable"`
 	NextReceivableAt *int64  `json:"nextReceivableAt"`
+	StreakBroken     *bool   `json:"streakBroken"`
 	CreatedAt        *int64  `json:"createdAt"`
 	UpdatedAt        *int64  `json:"updatedAt"`
 	Revision         *int64  `json:"revision"`
@@ -1438,6 +1507,9 @@ func (p *ReceiveStatus) UnmarshalJSON(data []byte) error {
 		if v, ok := d["nextReceivableAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.NextReceivableAt)
 		}
+		if v, ok := d["streakBroken"]; ok && v != nil {
+			_ = json.Unmarshal(*v, &p.StreakBroken)
+		}
 		if v, ok := d["createdAt"]; ok && v != nil {
 			_ = json.Unmarshal(*v, &p.CreatedAt)
 		}
@@ -1508,6 +1580,13 @@ func NewReceiveStatusFromDict(data map[string]interface{}) ReceiveStatus {
 			}
 			return core.CastInt64(data["nextReceivableAt"])
 		}(),
+		StreakBroken: func() *bool {
+			v, ok := data["streakBroken"]
+			if !ok || v == nil {
+				return nil
+			}
+			return core.CastBool(data["streakBroken"])
+		}(),
 		CreatedAt: func() *int64 {
 			v, ok := data["createdAt"]
 			if !ok || v == nil {
@@ -1556,6 +1635,9 @@ func (p ReceiveStatus) ToDict() map[string]interface{} {
 	}
 	if p.NextReceivableAt != nil {
 		m["nextReceivableAt"] = p.NextReceivableAt
+	}
+	if p.StreakBroken != nil {
+		m["streakBroken"] = p.StreakBroken
 	}
 	if p.CreatedAt != nil {
 		m["createdAt"] = p.CreatedAt

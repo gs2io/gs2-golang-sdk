@@ -1497,6 +1497,9 @@ func (p Gs2LoginRewardWebSocketClient) CreateBonusModelMasterAsync(
 	if request.Repeat != nil && *request.Repeat != "" {
 		bodies["repeat"] = *request.Repeat
 	}
+	if request.ResetOnMissedDay != nil && *request.ResetOnMissedDay != "" {
+		bodies["resetOnMissedDay"] = *request.ResetOnMissedDay
+	}
 	if request.Rewards != nil {
 		var _rewards []interface{}
 		for _, item := range request.Rewards {
@@ -1720,6 +1723,9 @@ func (p Gs2LoginRewardWebSocketClient) UpdateBonusModelMasterAsync(
 	}
 	if request.Repeat != nil && *request.Repeat != "" {
 		bodies["repeat"] = *request.Repeat
+	}
+	if request.ResetOnMissedDay != nil && *request.ResetOnMissedDay != "" {
+		bodies["resetOnMissedDay"] = *request.ResetOnMissedDay
 	}
 	if request.Rewards != nil {
 		var _rewards []interface{}
