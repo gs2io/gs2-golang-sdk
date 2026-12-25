@@ -4949,6 +4949,9 @@ func (p Gs2FriendWebSocketClient) addFriendAsyncHandler(
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.friend.targetUserId.duplicate" {
 				asyncResult.Err = gs2err.SetClientError(AlreadyFriend{})
 			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.blackList.targetUserId.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
+			}
 		}
 	}
 	callback <- AddFriendAsyncResult{
@@ -5054,6 +5057,9 @@ func (p Gs2FriendWebSocketClient) addFriendByUserIdAsyncHandler(
 		if ok {
 			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.friend.targetUserId.duplicate" {
 				asyncResult.Err = gs2err.SetClientError(AlreadyFriend{})
+			}
+			if len(gs2err.RequestErrors()) > 0 && gs2err.RequestErrors()[0].Code != nil && *gs2err.RequestErrors()[0].Code == "friend.blackList.targetUserId.blocked" {
+				asyncResult.Err = gs2err.SetClientError(BlockedByBlackList{})
 			}
 		}
 	}
